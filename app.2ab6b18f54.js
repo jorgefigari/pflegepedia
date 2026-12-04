@@ -4585,9 +4585,9 @@ const setLevel = l => { state.level = l; save(); syncLevels(); };
 const syncLevels = () => document.querySelectorAll(".levels button").forEach(x => x.setAttribute("aria-pressed", x.dataset.level === state.level));
 
 function theoryHtml(n) {
-  return n.theory.map(sec => {
-    let h = `<h3>${esc(sec.h)}</h3>`;
-    if (sec.warn) h = `<div class="warnsec"><h3>${esc(sec.h)}</h3>`;
+  return n.theory.map((sec, i) => {
+    let h = `<h3 id="t-${i}">${esc(sec.h)}</h3>`;
+    if (sec.warn) h = `<div class="warnsec"><h3 id="t-${i}">${esc(sec.h)}</h3>`;
     (sec.p || []).forEach(x => h += `<p>${esc(x)}</p>`);
     if (sec.list) h += `<ul>${sec.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
     if (sec.table) { const sc = sec.table.head[1] === "0 Punkte"; h += `<div class="tbl${sc ? " score" : ""}"><table><thead><tr>${sec.table.head.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${sec.table.rows.map(r => `<tr>${r.map((x, k) => `<td data-label="${esc(sec.table.head[k])}">${esc(x) || "<span class=\"nil\">·</span>"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
@@ -5165,6 +5165,12 @@ function fdtResult(p, c) {
   return `<div class="fdt-out ${ok ? "ok" : "no"}"><b>${ok ? "Richtig." : "Nicht ganz."}</b> ${esc(p.q.e || "")}</div><a class="more" href="#${p.n.id}">Mehr dazu im Nugget ${esc(p.n.title)} →</a>`;
 }
 
+function orientHtml(n) {
+  const hs = n.theory.map((s, i) => [s.h, i]).filter(([h]) => h && !/^Wichtig:/.test(h)).slice(0, 6);
+  return `<div class="orient"><p class="or-meta">${ui("clock").replace("<svg", '<svg width="16" height="16"')}<b>${n.min} Min.</b><span>Theorie, Quiz und Praxistransfer</span></p>
+    <p class="or-h">Darum geht es</p><ol class="or-list">${hs.map(([h, i]) => `<li><button type="button" data-t="t-${i}">${esc(h)}</button></li>`).join("")}</ol></div>`;
+}
+
 function renderNugget(n, sub) {
   const t = TOPIC[n.topic];
   const deep = deepShown(n, sub === "vertiefung");
@@ -5179,6 +5185,7 @@ function renderNugget(n, sub) {
       <div class="kick"><span class="tpk">${ico(n.topic)}${n.topic}</span>${lvsCard(n.levels)}</div>
       <h1>${esc(n.title)}</h1>
       <p class="lead">${esc(n.lead)}</p>
+      ${orientHtml(n)}
       ${toolsHtml(n)}
       ${fits ? "" : `<p class="warnbox">Hinweis: Dieses Nugget ist für ${n.levels.map(l => LEVEL_LABEL[l]).join(" und ")}. Die beschriebenen Tätigkeiten gehören nicht zu den Kompetenzen von ${LEVEL_LABEL[state.level]}.</p>`}
     </div>
@@ -5221,6 +5228,7 @@ function renderNugget(n, sub) {
   if (deep) bindDeep(n);
   enhanceNugget(n);
   document.querySelectorAll(".subnav button").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.s).scrollIntoView({ behavior: "smooth" })));
+  document.querySelectorAll(".or-list button").forEach(b => b.addEventListener("click", () => { const el = document.getElementById(b.dataset.t); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll(".subnav button").forEach(b => b.classList.toggle("on", b.dataset.s === e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll(".ncontent .panel[id]").forEach(el => io.observe(el));
@@ -5253,7 +5261,7 @@ function card(n) {
 function renderHeroBox() {
   const box = $("#herobox"); if (!box) return;
   if (state.level === "Alle") {
-    box.innerHTML = `<div class="choose"><h2>Welche Ausbildung machst du?</h2><p>Danach siehst du die passenden Nuggets, Kompetenzen und Quizfragen.</p>
+    box.innerHTML = `<div class="choose"><h2>Welche Ausbildung machst du?</h2><p>Danach siehst du die passenden Nuggets, Kompetenzen und Quizfragen. Wechseln kannst du jederzeit oben.</p>
       <div class="opts3">${["AGS", "FaGe", "HF"].map(l => `<button data-level="${l}"><span class="lv ${l}">${LEVEL_LABEL[l]}</span><span>${LEVEL_DESC[l]}</span></button>`).join("")}</div></div>`;
     box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { setLevel(b.dataset.level); refreshHome(); }));
   } else {

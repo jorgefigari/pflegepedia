@@ -340,6 +340,17 @@ section.block { padding: 56px 0 8px; }
 .mine .next b { font-family: var(--display); font-size: 15.5px; line-height: 1.3; }
 .mine .next .go { font-size: 20px; color: var(--brand); font-weight: 700; }
 .mine .alldone { margin: 12px 0 0; font-weight: 700; color: var(--ok); }
+.orient { margin: 18px 0 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.7); max-width: 620px; }
+.or-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; font-size: 14.5px; color: var(--muted); }
+.or-meta b { color: var(--brand); }
+.or-h { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.or-list { margin: 0; padding: 0; list-style: none; counter-reset: or; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+.or-list li { counter-increment: or; }
+.or-list button { display: flex; gap: 8px; width: 100%; text-align: left; border: 0; background: none; padding: 6px 0; min-height: 36px; font: inherit; font-size: 14.5px; line-height: 1.35; color: var(--brand); cursor: pointer; }
+.or-list button::before { content: counter(or); flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #f3ede3; color: var(--muted); font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.or-list button:hover { text-decoration: underline; }
+.theory h3 { scroll-margin-top: 150px; }
+@media (max-width: 760px) { .or-list { grid-template-columns: 1fr; } .orient { padding: 12px 14px; } .theory h3 { scroll-margin-top: 205px; } }
 .subnav { position: sticky; top: var(--hh, 68px); z-index: 4; background: #fff; border-bottom: 1px solid var(--line); }
 .subnav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .subnav .wrap::-webkit-scrollbar { display: none; }
@@ -958,7 +969,7 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
 <rect x="478" y="194" width="34" height="6" rx="3" fill="#e7dfd2"></rect><rect x="478" y="206" width="22" height="6" rx="3" fill="#efe6d8"></rect>
 </g>
 </svg></div>
-    <div id="herobox"><div class="choose"><h2>Welche Ausbildung machst du?</h2><p>Danach siehst du die passenden Nuggets, Kompetenzen und Quizfragen.</p>
+    <div id="herobox"><div class="choose"><h2>Welche Ausbildung machst du?</h2><p>Danach siehst du die passenden Nuggets, Kompetenzen und Quizfragen. Wechseln kannst du jederzeit oben.</p>
       <div class="opts3"><button data-level="AGS"><span class="lv AGS">AGS</span><span>Assistentin / Assistent Gesundheit und Soziales EBA</span></button><button data-level="FaGe"><span class="lv FaGe">FaGe</span><span>Fachfrau / Fachmann Gesundheit EFZ</span></button><button data-level="HF"><span class="lv HF">Pflege HF</span><span>Pflegefachfrau / Pflegefachmann HF in Ausbildung</span></button></div></div></div>
   </div></section>
   <div class="wrap">
@@ -1174,6 +1185,6 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
   <div class="legal">© 2026 Pflegepedia. Die Inhalte ersetzen keine betrieblichen Richtlinien, keine ärztlichen Verordnungen und keine Anleitung durch Fachpersonen.</div>
 </div></footer>
 
-<script src="/app.09a2dbc6d8.js"></script>
+<script src="/app.2ab6b18f54.js"></script>
 </body>
 </html>
