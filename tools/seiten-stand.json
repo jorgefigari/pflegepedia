@@ -1,15 +1,15 @@
 {
  "": {
-  "hash": "1bddf72215",
-  "lastmod": "2026-11-24"
+  "hash": "2bf75f7de7",
+  "lastmod": "2026-12-04"
  },
  "haendehygiene": {
   "hash": "790ef143c4",
   "lastmod": "2026-11-18"
  },
  "vitalzeichen": {
-  "hash": "35e9c5ccde",
-  "lastmod": "2026-11-18"
+  "hash": "e10ba7bde6",
+  "lastmod": "2026-12-04"
  },
  "dekubitus": {
   "hash": "5e0fe9419c",
@@ -104,12 +104,12 @@
   "lastmod": "2026-11-18"
  },
  "schmerz": {
-  "hash": "4cf5e6e27c",
-  "lastmod": "2026-11-18"
+  "hash": "423c7256d5",
+  "lastmod": "2026-12-04"
  },
  "ausscheidung": {
-  "hash": "72dc1cd12d",
-  "lastmod": "2026-11-18"
+  "hash": "b927bc3c3b",
+  "lastmod": "2026-12-04"
  },
  "mobilisation": {
   "hash": "767d847fc9",
@@ -132,8 +132,8 @@
   "lastmod": "2026-11-18"
  },
  "bls-aed": {
-  "hash": "e0f53dff8d",
-  "lastmod": "2026-11-18"
+  "hash": "ecb72b9ba5",
+  "lastmod": "2026-12-04"
  },
  "abcde": {
   "hash": "cd347e5474",
@@ -203,29 +203,49 @@
   "hash": "51f1014996",
   "lastmod": "2026-11-18"
  },
+ "koerperpflege": {
+  "hash": "21e3c14640",
+  "lastmod": "2026-12-04"
+ },
+ "ernaehrung": {
+  "hash": "03a4be4543",
+  "lastmod": "2026-12-04"
+ },
+ "positionierung": {
+  "hash": "36385b8f9a",
+  "lastmod": "2026-12-04"
+ },
+ "wundversorgung": {
+  "hash": "990eb731d2",
+  "lastmod": "2026-12-04"
+ },
+ "palliative-care": {
+  "hash": "5e321f365f",
+  "lastmod": "2026-12-04"
+ },
  "heute": {
-  "hash": "0781cb6231",
-  "lastmod": "2026-11-24"
+  "hash": "4758516127",
+  "lastmod": "2026-12-04"
  },
  "funktionen": {
   "hash": "aa848e6d5f",
   "lastmod": "2026-11-24"
  },
  "lernpfade": {
-  "hash": "d75c1dfd8a",
-  "lastmod": "2026-11-18"
+  "hash": "84a50488d7",
+  "lastmod": "2026-12-04"
  },
  "berufsbildner": {
-  "hash": "9081f4a3be",
-  "lastmod": "2026-11-18"
+  "hash": "2058e47be4",
+  "lastmod": "2026-12-04"
  },
  "ueber": {
-  "hash": "7ed9a37b5d",
-  "lastmod": "2026-11-24"
+  "hash": "020d77efa7",
+  "lastmod": "2026-12-04"
  },
  "quellen": {
-  "hash": "5be51b4a6f",
-  "lastmod": "2026-11-18"
+  "hash": "15675ee1ed",
+  "lastmod": "2026-12-04"
  },
  "impressum": {
   "hash": "cb18649745",
