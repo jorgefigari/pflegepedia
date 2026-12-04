@@ -1261,7 +1261,7 @@ const NUGGETS = [
     facts: ["Die internationale IDDSI-Skala beschreibt Kostformen und Trinkkonsistenzen in Stufen von 0 bis 7, damit alle dieselbe Sprache sprechen.", "Den Kopf nach hinten zu kippen erhöht das Aspirationsrisiko. Leicht nach vorne ist sicherer.", "Auch Menschen mit PEG-Sonde brauchen Mundpflege, weil Speichel aspiriert werden kann."],
     comp: {
       AGS: { do: ["Beim Essen sicher positionieren und unterstützen", "Konsistenz nach Vorgabe einhalten", "Husten, gurgelnde Stimme oder Verschlucken melden", "Mundpflege"], no: ["Schluckscreening durchführen", "Konsistenz selbst verändern"] },
-      FaGe: { do: ["Schluckscreening nach Betriebsstandard, wenn geschult", "Warnzeichen beobachten und dokumentieren", "Medikamente in geeigneter Form geben, Rücksprache bei Schluckproblemen"], no: ["Kostform festlegen: Das macht die Logopädie mit der Ärzteschaft"] },
+      FaGe: { do: ["Kau- und Schluckakt beobachten, Sitzposition und Konsistenz nach Vorgabe einhalten", "Warnzeichen beobachten und dokumentieren", "Medikamente in geeigneter Form geben, Rücksprache bei Schluckproblemen"], no: ["Kostform festlegen: Das macht die Logopädie mit der Ärzteschaft"] },
       HF: { do: ["Aspirationsrisiko einschätzen und Massnahmen planen", "Logopädie einbeziehen, stille Aspiration bedenken", "Aspirationspneumonie erkennen"], no: ["Als Studierende HF: unter Anleitung"] }
     },
     quiz: {
@@ -1422,7 +1422,7 @@ const NUGGETS = [
     facts: ["Bei funktioneller Inkontinenz hilft oft schon ein Toilettentraining mit festen Zeiten oder ein Nachtstuhl neben dem Bett.", "Ein Harnverhalt kann bei älteren Menschen ein Delir auslösen.", "Rote Bete kann den Urin rot färben, ohne dass Blut vorhanden ist."],
     comp: {
       AGS: { do: ["Bei der Ausscheidung unterstützen, Privatsphäre wahren", "Urin und Stuhl beobachten, Auffälligkeiten melden", "Trinkmengen nach Auftrag notieren"], no: ["Katheter legen oder pflegen", "Abführmittel geben"] },
-      FaGe: { do: ["Flüssigkeitsbilanz erstellen", "Ausscheidung mit Bristol-Skala beobachten und dokumentieren", "Abführmittel nach Verordnung, Einmalkatheter und Katheterpflege nach Betriebsregel"], no: ["Diagnose eines Harnwegsinfekts stellen"] },
+      FaGe: { do: ["Flüssigkeitsbilanz erstellen", "Ausscheidung mit Bristol-Skala beobachten und dokumentieren", "Abführmittel und Klistier nach Verordnung, Blasenkatheter einlegen, entfernen und pflegen, Stomabeutel wechseln nach Betriebsregel"], no: ["Diagnose eines Harnwegsinfekts stellen"] },
       HF: { do: ["Bilanz und Ausscheidung im Gesamtbild interpretieren", "Inkontinenzform einschätzen und Kontinenzförderung planen", "Ursachen wie Harnverhalt oder Medikamente erkennen"], no: ["Als Studierende HF: unter Anleitung"] }
     },
     quiz: {
@@ -2778,7 +2778,7 @@ const NUGGETS = [
     merke: "Eine Wunde heilt nicht durch den Verband allein. Die Ursache muss mitbehandelt werden: beim Dekubitus die Druckentlastung, beim Ulcus cruris venosum meist die Kompression nach Verordnung.",
     facts: ["Die Farben rot, gelb und schwarz helfen, den Wundgrund schnell zu beschreiben.", "Unnötig häufige Verbandwechsel kühlen die Wunde ab und können die Heilung stören.", "Rauchen, Mangelernährung und Diabetes verzögern die Wundheilung deutlich."],
     comp: {
-      FaGe: { do: ["Verbandwechsel bei akuten und chronischen Wunden nach Wundprotokoll und Verordnung durchführen", "Wunde beobachten, beschreiben und dokumentieren", "Infektzeichen erkennen und sofort melden"], no: ["Wundauflage oder Wundbehandlung ohne Verordnung ändern"] },
+      FaGe: { do: ["Verbandwechsel bei regelrechtem Wundheilungsverlauf nach Wundprotokoll und Verordnung durchführen, auch Kompressionsverband bei Ulcus cruris", "Wunde beobachten, beschreiben und dokumentieren", "Infektzeichen erkennen und sofort melden"], no: ["Wundauflage oder Wundbehandlung ohne Verordnung ändern"] },
       HF: { do: ["Wunden systematisch einschätzen und den Verlauf beurteilen", "Wundbehandlung mit Ärzteschaft und Wundexpertise planen und anpassen", "Einflussfaktoren wie Druck, Ernährung oder Durchblutung einbeziehen und Patientinnen und Patienten schulen"], no: ["Als Studierende HF: unter Anleitung"] }
     },
     quiz: {
@@ -2832,7 +2832,7 @@ const NUGGETS = [
     facts: ["Die moderne Hospizbewegung geht auf Cicely Saunders zurück. Sie eröffnete 1967 in London das St Christopher's Hospice.", "Viele Menschen in der Schweiz möchten zu Hause sterben. Die meisten sterben jedoch im Spital oder im Pflegeheim.", "Ein kleiner Handventilator, der Luft ins Gesicht bläst, lindert das Gefühl von Atemnot nachweislich."],
     comp: {
       AGS: { do: ["Grund- und Mundpflege bei Menschen in der letzten Lebensphase übernehmen", "Veränderungen wie Unruhe, Schmerzen oder Atemnot beobachten und melden", "Da sein, zuhören und Fragen von Angehörigen an die Fachperson weiterleiten"], no: ["Angehörigen Auskunft über Prognose oder Medikamente geben"] },
-      FaGe: { do: ["Symptome erfassen und Massnahmen nach Plan umsetzen, Reservemedikation nach Verordnung und Rücksprache verabreichen", "Menschen in der Sterbephase und ihre Angehörigen begleiten", "Verstorbene nach Betriebsvorgabe versorgen"], no: ["Therapieziele oder Reanimationsstatus festlegen"] },
+      FaGe: { do: ["Symptome erfassen und Massnahmen nach Plan umsetzen, Reservemedikation nach Verordnung und Rücksprache verabreichen", "Menschen in der Sterbephase und ihre Angehörigen begleiten", "Bei der Versorgung Verstorbener nach Betriebsvorgabe mitwirken"], no: ["Therapieziele oder Reanimationsstatus festlegen"] },
       HF: { do: ["Palliative Situationen einschätzen, zum Beispiel mit dem ESAS, und die Pflege planen", "Gespräche zu Wünschen und Zielen mit Angehörigen und dem interprofessionellen Team mitgestalten", "Symptomkontrolle evaluieren und bei Bedarf spezialisierte Palliativdienste beiziehen"], no: ["Als Studierende HF: unter Anleitung"] }
     },
     quiz: {
@@ -2920,7 +2920,7 @@ const OVERLAY = {
     levels: ["AGS","FaGe","HF"],
     comp: {
       AGS: { do: ["Positionswechsel nach Plan unterstützen", "Haut bei der Körperpflege beobachten und Rötungen sofort melden", "Haut trocken halten und pflegen", "Bewegung im Alltag fördern"], no: ["Braden-Einschätzung und Massnahmenplanung: Das machen FaGe und HF"] },
-      FaGe: { do: ["Braden-Einschätzung durchführen", "Fingertest und Hautinspektion, Befunde dokumentieren", "Geplante Massnahmen und Hilfsmittel umsetzen", "Verbandwechsel bei bestehender Wunde nach Verordnung"], no: ["Behandlungsplan für einen Dekubitus festlegen: Das erfolgt durch HF und Ärzteschaft, oft mit der Wundexpertin"] },
+      FaGe: { do: ["Braden-Einschätzung durchführen", "Fingertest und Hautinspektion, Befunde dokumentieren", "Geplante Massnahmen und Hilfsmittel umsetzen", "Verbandwechsel bei regelrechtem Verlauf nach Verordnung und Wundprotokoll"], no: ["Behandlungsplan für einen Dekubitus festlegen: Das erfolgt durch HF und Ärzteschaft, oft mit der Wundexpertin"] },
       HF: { do: ["Risiko im Gesamtbild beurteilen", "Massnahmen interprofessionell planen und evaluieren", "Dekubitus kategorisieren und Wundexpertise beiziehen"], no: ["Als Studierende HF unter Anleitung: Planungen mit der diplomierten Fachperson besprechen"] }
     },
     quiz: {
@@ -3023,7 +3023,7 @@ const OVERLAY = {
   },
   "6r": {
     comp: {
-      FaGe: { do: ["Medikamente richten und verabreichen nach Verordnung und 6R", "Subkutane und intramuskuläre Injektionen", "Wirkung und Nebenwirkungen beobachten und melden"], no: ["Intravenöse Medikamente verabreichen", "Verordnungen ändern oder Reservemedikamente ohne Rücksprache geben, je nach Betriebsregel"] },
+      FaGe: { do: ["Medikamente richten und verabreichen nach Verordnung und 6R", "Subkutane und intramuskuläre Injektionen", "Wirkung und Nebenwirkungen beobachten und melden"], no: ["Intravenöse Injektionen geben oder einer Infusion Medikamente beimischen", "Verordnungen ändern oder Reservemedikamente ohne Rücksprache geben, je nach Betriebsregel"] },
       HF: { do: ["Verordnungen auf Plausibilität prüfen", "Wechselwirkungen und Kontraindikationen erkennen", "Intravenöse Medikation nach Betriebsregel", "Doppelkontrollen bei Hochrisikomedikamenten"], no: ["Als Studierende HF: Medikamente nur unter Aufsicht nach Ausbildungsstand"] }
     },
     quiz: {
@@ -3076,7 +3076,7 @@ const OVERLAY = {
   schlaganfall: {
     comp: {
       AGS: { do: ["Warnzeichen nach BE FAST erkennen und sofort Hilfe holen", "Bei der Körperpflege und Mobilisation nach Konzept unterstützen", "Mit Menschen mit Aphasie geduldig kommunizieren"], no: ["Essen und Trinken anbieten, solange die Schluckfähigkeit nicht geklärt ist", "Am gelähmten Arm ziehen"] },
-      FaGe: { do: ["Schluckscreening nach Betriebsstandard, wenn geschult", "Pflege nach Konzept, z. B. Bobath, und Selbständigkeit fördern", "Vitalzeichen, Bewusstsein und neue Ausfälle beobachten"], no: ["Diagnostik und Therapieentscheide"] },
+      FaGe: { do: ["Kau- und Schluckakt beobachten, Konsistenz nach Vorgabe einhalten", "Pflege nach Konzept, z. B. Bobath, und Selbständigkeit fördern", "Vitalzeichen, Bewusstsein und neue Ausfälle beobachten"], no: ["Diagnostik und Therapieentscheide"] },
       HF: { do: ["Pflege interprofessionell planen", "Komplikationen erkennen: Aspiration, Depression, Schulterschmerz", "Person und Angehörige zur Sekundärprävention schulen"], no: ["Als Studierende HF: Planungen unter Anleitung"] }
     },
     quiz: {
@@ -3898,7 +3898,7 @@ const DEEP = {
       { h: "Der Medikationsprozess und deine Rolle", min: 8, b: [
         { p: "Medikation ist Teamarbeit. Die Ärztin oder der Arzt verordnet, die Apotheke liefert, die Pflege richtet, kontrolliert, verabreicht, dokumentiert und beobachtet. Als FaGe richtest und verabreichst du Medikamente, dokumentierst und beobachtest. Die Kontrolle der gerichteten Medikamente macht nach Bildungsverordnung eine diplomierte Pflegefachperson. Fehler entstehen besonders oft an Übergängen: bei Eintritt oder Verlegung, beim Schichtwechsel und wenn eine Verordnung geändert wird." },
         { fig: "medprozess", cap: "Sechs Schritte, sechs typische Fehlerquellen. Blau markiert, wo du als FaGe beteiligt bist." },
-        { comp: { do: ["Medikamente nach gültiger Verordnung richten und verabreichen: oral, rektal, transdermal, subkutan, intramuskulär, inhalativ, in Augen und Ohren", "Reservemedikamente geben, wenn alle Kriterien der Verordnung erfüllt sind und die Betriebsregel es erlaubt", "Wirkung und Nebenwirkungen beobachten, dokumentieren und melden", "Die Person über ihre Medikamente informieren und ihre Fragen ernst nehmen"], no: ["Verordnungen ändern, Dosierungen anpassen oder Medikamente absetzen", "Intravenöse Medikamente verabreichen, ausser Betriebsregel und Zusatzausbildung erlauben es ausdrücklich", "Mündliche Verordnungen entgegennehmen, wenn dein Betrieb das nicht vorsieht", "Gerichtete Medikamente kontrollieren oder Doppelkontrollen als kontrollierende Person durchführen: Das ist Aufgabe der diplomierten Pflegefachperson"] } },
+        { comp: { do: ["Medikamente nach gültiger Verordnung richten und verabreichen: oral, rektal, transdermal, subkutan, intramuskulär, inhalativ, in Augen und Ohren", "Reservemedikamente geben, wenn alle Kriterien der Verordnung erfüllt sind und die Betriebsregel es erlaubt", "Wirkung und Nebenwirkungen beobachten, dokumentieren und melden", "Die Person über ihre Medikamente informieren und ihre Fragen ernst nehmen"], no: ["Verordnungen ändern, Dosierungen anpassen oder Medikamente absetzen", "Intravenöse Injektionen geben oder einer Infusion Medikamente beimischen, ausser Betriebsregel und Zusatzausbildung erlauben es ausdrücklich", "Mündliche Verordnungen entgegennehmen, wenn dein Betrieb das nicht vorsieht", "Gerichtete Medikamente kontrollieren oder Doppelkontrollen als kontrollierende Person durchführen: Das ist Aufgabe der diplomierten Pflegefachperson"] } },
         { warn: "Betäubungsmittel", p: "Opioide wie Morphin, Oxycodon oder Fentanyl unterstehen in der Schweiz dem Betäubungsmittelgesetz. Sie werden verschlossen gelagert, und jede Entnahme wird lückenlos dokumentiert: Datum, Person, Menge und Visum. Stimmt der Bestand nicht, meldest du das sofort." },
         { think: "In welchem der sechs Schritte passieren auf deiner Station wohl die meisten Fehler? Halte deine Vermutung fest und frag im Team nach, ob andere es ähnlich sehen." }
       ] },
