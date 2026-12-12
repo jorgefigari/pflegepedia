@@ -19,3 +19,8 @@ Genutzt wird die Sprachausgabe des jeweiligen Geräts (Web Speech API). Es werde
 - Newsreader, Production Type, SIL Open Font License 1.1 (über Fontsource)
 - Plus Jakarta Sans, Tokotype, SIL Open Font License 1.1
 - Atkinson Hyperlegible, Braille Institute, SIL Open Font License 1.1
+
+## Szenen-Illustrationen (unDraw)
+
+- `assets/illustrations/undraw-haendedesinfektion.svg`: basiert auf «Medical care» von unDraw (https://undraw.co), von Katerina Limpitsouni. Für Pflegepedia umgefärbt und ergänzt (Desinfektionsmittel-Spender, Mund-Nasen-Schutz).
+- Lizenz: unDraw License, frei für kommerzielle und private Nutzung, ohne Namensnennung. Keine Weitergabe als Sammlung.
