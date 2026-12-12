@@ -4505,7 +4505,12 @@ const ILLU = (() => {
   const care = (p, n, extra = "") => seated(p) + extra + N(n);
   const inbed = (p, n, extra = "") => bed(p) + extra + N(n);
   return {
-    haendehygiene: () => N({ x: 300, skin: SK.c, hair: HR.blk, hs: "pony", arm: "up", tablet: false, r: "up", top: sc.petrol, trim: "#7fb0b5", pants: "#2b6d77" }) + chip("clean-hands-outline", 70, 120, 96) + chip("ppe-sanitizer-outline", 70, 236, 74) + card(402, 126, 112, 66, `<text x="458" y="168" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="26" fill="${NV}">30 s</text>`),
+    haendehygiene: () => {
+      const disp = `<rect x="448" y="92" width="68" height="104" rx="14" fill="#c9d8cd"/><rect x="456" y="100" width="52" height="76" rx="10" fill="#fff"/><rect x="456" y="116" width="52" height="15" fill="#9fd8c3"/><path d="M468 142h28M468 154h18" stroke="#d9cfbf" stroke-width="4" stroke-linecap="round"/><path d="M466 176h14v8h-14z" fill="#8ea0b2"/><path d="M473 186c-3 5-5 7-5 10a5 5 0 0 0 10 0c0-3-2-5-5-10z" fill="#7cc4e8"/>`;
+      const spark = (x, y, r) => `<path d="M${x} ${y - r}l${r * .3} ${r * .7} ${r * .7} ${r * .3}-${r * .7} ${r * .3}-${r * .3} ${r * .7}-${r * .3}-${r * .7}-${r * .7}-${r * .3} ${r * .7}-${r * .3}z" fill="${GD}"/>`;
+      const timer = card(84, 104, 136, 76, `<circle cx="122" cy="142" r="22" fill="none" stroke="#e7eee8" stroke-width="7"/><circle cx="122" cy="142" r="22" fill="none" stroke="#3f9b7c" stroke-width="7" stroke-linecap="round" stroke-dasharray="104 139" transform="rotate(-90 122 142)"/><text x="178" y="151" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="25" fill="${NV}">30 s</text>`);
+      return inbed({ skin: SK.b, hair: HR.aub, hs: "short", blanket: "#9fc2ad", top: "#e9a07e" }, { x: 400, skin: SK.f, hair: HR.blk, hs: "pony", tablet: false, r: "up", top: sc.petrol, trim: "#7fb0b5", pants: "#2b6d77" }, disp) + timer + spark(498, 200, 9) + spark(442, 214, 6) + spark(486, 230, 5);
+    },
     vitalzeichen: () => care({ skin: SK.f, hair: HR.blk, hs: "short", top: "#d9a441", pants: "#3d4b5e" }, { skin: SK.a, hair: HR.bln, hs: "bun" }, `<g transform="rotate(58 236 262)"><rect x="220" y="248" width="34" height="28" rx="7" fill="${NV}"/></g><path d="M246 268c2-22 4-36 12-43" fill="none" stroke="#2f5684" stroke-width="3"/><circle cx="258" cy="210" r="17" fill="#fff"/><circle cx="258" cy="210" r="12" fill="none" stroke="${GD}" stroke-width="3"/><path d="M258 210l6-6" stroke="${NV}" stroke-width="3" stroke-linecap="round"/>`) + chip("heartbeat-outline", 470, 100, 64) + chip("thermometer-digital-outline", 478, 186, 64) + chip("pulse-oximeter-outline", 470, 272, 64),
     dekubitus: () => inbed({ skin: SK.d, hair: HR.gry, hs: "grey", blanket: "#c9a7b8", top: "#efe4d6" }, { skin: SK.e, hair: HR.blk, hs: "curly", top: sc.sage, trim: "#a8c3b1", pants: "#4a6b58" }) + card(90, 110, 150, 96, checks(116, 136, 3)) + chip("hospitalized-outline", 470, 120, 64),
     sturz: () => stand({ x: 222, role: "person", skin: SK.b, hair: HR.slv, hs: "bald", top: "#7f9c86", pants: "#55606e", arm: "down", tablet: false, r: "down" }) + walker(160) + N({ x: 400, skin: SK.f, hair: HR.blk, hs: "short", arm: "reach", tablet: false, r: "down", top: sc.wine, trim: "#c98a9c", pants: "#6e2f44" }) + chip("warning-outline", 70, 110, 70) + plant(486),
@@ -4947,11 +4952,15 @@ function ttsBind(n) {
 const ANIM = {
   haendehygiene: n => {
     const pts = n.points.map(p => p.replace(/^Moment \d+:\s*/, "").replace(/\s*\(.*\)$/, ""));
-    const wrap = t => { const w = t.split(" "), out = [""]; w.forEach(x => { if ((out[out.length - 1] + " " + x).trim().length > 24) out.push(x); else out[out.length - 1] = (out[out.length - 1] + " " + x).trim(); }); return out; };
-    const pos = [[110, 60], [330, 60], [550, 60], [550, 236], [110, 236]];
-    return { cap: "Die 5 Momente nacheinander. Grün: Hände desinfizieren.", svg: `<svg viewBox="0 0 660 330" class="anim a-5m" role="img" aria-label="Animation der 5 Momente der Händehygiene">
-      <rect x="230" y="146" width="200" height="96" rx="16" fill="#e8eef4"/><rect x="250" y="186" width="160" height="38" rx="10" fill="#fff"/><circle cx="282" cy="178" r="17" fill="#e6bfa3"/><path d="M302 172h96v16H302z" fill="#8fa9c4"/><text x="330" y="266" text-anchor="middle" class="a-lbl">Patientenumgebung</text>
-      ${pos.map(([x, y], i) => `<g class="a-step" style="--i:${i}"><circle cx="${x}" cy="${y}" r="22" class="a-dot"/><text x="${x}" y="${y + 6}" text-anchor="middle" class="a-num">${i + 1}</text><text x="${x}" y="${y + 46}" text-anchor="middle" class="a-txt">${wrap(pts[i] || "").map((l, k) => `<tspan x="${x}" dy="${k ? 17 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`).join("")}
+    const wrap = t => { const w = t.split(" "), out = [""]; w.forEach(x => { if ((out[out.length - 1] + " " + x).trim().length > 22) out.push(x); else out[out.length - 1] = (out[out.length - 1] + " " + x).trim(); }); return out; };
+    const pos = [[110, 64], [330, 64], [550, 64], [560, 270], [100, 270]];
+    const ico = ["people-outline", "syringe-outline", "blood-drop-outline", "walking-outline", "hospitalized-outline"];
+    const bedScene = IL.bed({ skin: IL.SK.b, hair: IL.HR.aub, hs: "short", blanket: "#9fc2ad", top: "#e9a07e" });
+    return { cap: "Die 5 Momente nacheinander. Grün: Hände desinfizieren.", svg: `<svg viewBox="0 0 660 400" class="anim a-5m" role="img" aria-label="Animation der 5 Momente der Händehygiene">
+      <ellipse cx="330" cy="262" rx="158" ry="96" fill="#e7eee8" stroke="#9fc2ad" stroke-width="2.5" stroke-dasharray="8 8"/>
+      <g transform="translate(222 92) scale(.56)">${bedScene}</g>
+      <rect x="252" y="320" width="156" height="28" rx="14" fill="#fff"/><text x="330" y="339" text-anchor="middle" class="a-lbl">Patientenumgebung</text>
+      ${pos.map(([x, y], i) => `<g class="a-step" style="--i:${i}"><rect x="${x - 30}" y="${y - 24}" width="60" height="60" rx="18" fill="#14304f" opacity=".07"/><rect x="${x - 30}" y="${y - 30}" width="60" height="60" rx="18" fill="#fff" stroke="#e7dfd2" stroke-width="1.5"/>${IL.ICO(ico[i], x - 17, y - 17, 34, "#14304f")}<circle cx="${x + 28}" cy="${y - 28}" r="14" class="a-dot"/><text x="${x + 28}" y="${y - 23}" text-anchor="middle" class="a-num" style="font-size:14px">${i + 1}</text><text x="${x}" y="${y + 56}" text-anchor="middle" class="a-txt">${wrap(pts[i] || "").map((l, k) => `<tspan x="${x}" dy="${k ? 18 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`).join("")}
     </svg>` };
   },
   abcde: () => {
