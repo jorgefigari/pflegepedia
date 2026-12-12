@@ -5307,18 +5307,19 @@ function refreshHome() { renderHeroBox(); renderList(); fixLinks(); reveal(); }
 
 function renderHome(scrollTo) {
   $("#app").innerHTML = `<div class="home">
-  <section class="hero compact ed-hero"><div class="wrap">
-    <div class="ed-copy">
-      <p class="ed-mast"><span>Lernnuggets · Pflegeausbildung Schweiz</span><span>AGS · FaGe · Pflege HF</span></p>
-      <h1>Pflegewissen<br> in <em>kleinen</em><br> <em>Einheiten</em></h1>
+  <section class="hero compact mx-hero"><div class="wrap"><div class="mx-stage">
+    <div class="mx-copy">
+      <span class="mx-kicker"><i aria-hidden="true"></i>Für AGS, FaGe und Pflege HF</span>
+      <h1>Pflegewissen in <em>kleinen Einheiten</em></h1>
       <p class="intro">Kurze Lernnuggets für die Pflegeausbildung in der Schweiz.</p>
-      <ul class="facts"><li><b>${NUGGETS.length}</b>Lernnuggets</li><li><b>${TOPICS.length}</b>Themen</li><li><b>3</b>Stufen, getrennt</li><li><b>0 CHF</b>ohne Anmeldung</li></ul>
+      <div class="mx-cta"><button type="button" class="mx-btn" data-go="inhalt">Nuggets entdecken <span aria-hidden="true">→</span></button><a class="mx-btn ghost" href="#heute">Frage des Tages</a></div>
+      <ul class="facts"><li><b>${NUGGETS.length}</b> Lernnuggets</li><li><b>${TOPICS.length}</b> Themen</li><li><b>0 CHF</b> ohne Anmeldung</li></ul>
     </div>
     <div class="hero-art">${HERO_ART}</div>
-  </div></section>
+  </div></div></section>
   <div class="wrap">
     <div id="herobox"></div>
-    <section class="toolbar ed-index" aria-labelledby="inhalt-h"><div class="ed-index-head"><h2 id="inhalt-h">Inhalt</h2><label for="search" style="position:absolute;left:-9999px">Suchen</label><input id="search" type="search" placeholder="Nugget suchen, z. B. Braden, SBAR, Insulin" value="${esc(state.q)}"></div><div class="jump" id="jump"></div></section>
+    <section class="toolbar mx-index" id="inhalt" aria-labelledby="inhalt-h"><div class="mx-index-head"><h2 id="inhalt-h">Themen</h2><label for="search" style="position:absolute;left:-9999px">Suchen</label><input id="search" type="search" placeholder="Nugget suchen, z. B. Braden, SBAR, Insulin" value="${esc(state.q)}"></div><div class="jump" id="jump"></div></section>
     <div id="list"></div>
     <section class="about rv" id="ueber">
       <div><h2>Über Pflegepedia</h2>
@@ -5328,6 +5329,7 @@ function renderHome(scrollTo) {
     </section>
   </div></div>`;
   $("#search").addEventListener("input", e => { state.q = e.target.value; renderList(); reveal(); });
+  const goBtn = document.querySelector("[data-go]"); if (goBtn) goBtn.addEventListener("click", () => document.getElementById(goBtn.dataset.go).scrollIntoView({ behavior: "smooth" }));
   refreshHome();
   if (scrollTo) setTimeout(() => { const el = document.getElementById(scrollTo); if (el) el.scrollIntoView(); }, 30);
 }
