@@ -5295,9 +5295,9 @@ function renderList() {
   const groups = TOPICS.map(t => [t, list.filter(n => n.topic === t)]).filter(([, ns]) => ns.length);
   $("#jump").innerHTML = groups.map(([t, ns], i) => { const big = ""; return `<button class="rv${big}" style="--d:${(i % 4) * 0.05}s;--tint:${TOPIC[t].bg}" data-t="${t}"><i>${ico(t)}</i><b>${t}</b><small>${ns.length} Nuggets</small>${big ? `<span class="d">${TOPIC_DESC[t] || ""}</span>` : ""}</button>`; }).join("");
   $("#jump").querySelectorAll("button").forEach(b => b.addEventListener("click", () => document.getElementById("t-" + b.dataset.t).scrollIntoView({ behavior: "smooth" })));
-  box.innerHTML = groups.map(([t, ns]) => `<section class="topic" id="t-${t}">
+  box.innerHTML = groups.map(([t, ns], gi) => `<section class="topic" id="t-${t}">
     <div class="topic-head rv"><i>${ico(t)}</i><div><h2>${t}</h2><p>${TOPIC_DESC[t] || ""}</p></div><span class="count">${ns.length} Nuggets</span></div>
-    <div class="grid ${ns.length === 3 ? "g3" : "g4"}">${ns.map((n, i) => (i < 4 ? card(n) : card(n).replace('<a class="card"', '<a class="card extra"')).replace('<a class="card', `<a style="--d:${(i % 4) * 0.07}s" class="rv card`)).join("")}</div>
+    <div class="grid ${ns.length === 3 ? "g3" : gi % 2 === 0 ? "g4 alt" : "g4"}">${ns.map((n, i) => (i < 4 ? card(n) : card(n).replace('<a class="card"', '<a class="card extra"')).replace('<a class="card', `<a style="--d:${(i % 4) * 0.07}s" class="rv card`)).join("")}</div>
     ${ns.length > 4 ? `<button class="showall" data-n="${ns.length}">Alle ${ns.length} Nuggets anzeigen</button>` : ""}</section>`).join("");
   box.querySelectorAll(".showall").forEach(b => b.addEventListener("click", () => { const sec = b.closest(".topic"); const open = sec.classList.toggle("open"); b.textContent = open ? "Weniger anzeigen" : `Alle ${b.dataset.n} Nuggets anzeigen`; if (!open) sec.scrollIntoView({ block: "start" }); }));
   fixLinks();
@@ -5312,6 +5312,7 @@ function renderHome(scrollTo) {
       <span class="eyebrow">AGS · FaGe · Pflege HF</span>
       <h1>Pflegewissen in <em>kleinen Einheiten</em></h1>
       <p class="intro">Kurze Lernnuggets für die Pflegeausbildung in der Schweiz.</p>
+      <ul class="facts"><li><b>${NUGGETS.length}</b>Lernnuggets</li><li><b>${TOPICS.length}</b>Themen</li><li><b>3</b>Stufen, getrennt</li><li><b>0 CHF</b>ohne Anmeldung</li></ul>
     </div>
     <div class="hero-art">${HERO_ART}</div>
     <div id="herobox"></div>
