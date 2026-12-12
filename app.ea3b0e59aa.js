@@ -4573,6 +4573,7 @@ const ILLU = (() => {
 })();
 
 function art(n) {
+  if (HERO_SCENE[n.id]) return IL.svg(n, `<image href="${HERO_SCENE[n.id].src}" x="76" y="100" width="432" height="301"/>`);
   if (ILLU[n.id]) return IL.svg(n, ILLU[n.id]());
   /* Rückfall für neue Nuggets ohne eigene Szene: Pflegefachperson mit Lernkarte */
   return IL.svg(n, IL.stand({ x: 400, skin: IL.SK.d, hair: IL.HR.blk, hs: "bun", steth: true, arm: "up" }) + IL.card(80, 120, 220, 170, `<rect x="104" y="146" width="120" height="12" rx="6" fill="#14304f"/>` + IL.lines(104, 180, 4, 160)));
@@ -4959,10 +4960,9 @@ const ANIM = {
     const wrap = t => { const w = t.split(" "), out = [""]; w.forEach(x => { if ((out[out.length - 1] + " " + x).trim().length > 22) out.push(x); else out[out.length - 1] = (out[out.length - 1] + " " + x).trim(); }); return out; };
     const pos = [[110, 64], [330, 64], [550, 64], [560, 270], [100, 270]];
     const ico = ["people-outline", "syringe-outline", "blood-drop-outline", "walking-outline", "hospitalized-outline"];
-    const bedScene = IL.bed({ skin: IL.SK.b, hair: IL.HR.aub, hs: "short", blanket: "#9fc2ad", top: "#e9a07e" });
     return { cap: "Die 5 Momente nacheinander. Grün: Hände desinfizieren.", svg: `<svg viewBox="0 0 660 400" class="anim a-5m" role="img" aria-label="Animation der 5 Momente der Händehygiene">
       <ellipse cx="330" cy="262" rx="158" ry="96" fill="#e7eee8" stroke="#9fc2ad" stroke-width="2.5" stroke-dasharray="8 8"/>
-      <g transform="translate(222 92) scale(.56)">${bedScene}</g>
+      <clipPath id="a5m-clip"><ellipse cx="330" cy="262" rx="157" ry="95"/></clipPath><image href="/assets/illustrations/undraw-patientenkontakt.svg" x="250" y="164" width="160" height="164" clip-path="url(#a5m-clip)" aria-hidden="true"/>
       <rect x="252" y="320" width="156" height="28" rx="14" fill="#fff"/><text x="330" y="339" text-anchor="middle" class="a-lbl">Patientenumgebung</text>
       ${pos.map(([x, y], i) => `<g class="a-step" style="--i:${i}"><rect x="${x - 30}" y="${y - 24}" width="60" height="60" rx="18" fill="#14304f" opacity=".07"/><rect x="${x - 30}" y="${y - 30}" width="60" height="60" rx="18" fill="#fff" stroke="#e7dfd2" stroke-width="1.5"/>${IL.ICO(ico[i], x - 17, y - 17, 34, "#14304f")}<circle cx="${x + 28}" cy="${y - 28}" r="14" class="a-dot"/><text x="${x + 28}" y="${y - 23}" text-anchor="middle" class="a-num" style="font-size:14px">${i + 1}</text><text x="${x}" y="${y + 56}" text-anchor="middle" class="a-txt">${wrap(pts[i] || "").map((l, k) => `<tspan x="${x}" dy="${k ? 18 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`).join("")}
     </svg>` };
