@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-labelledby="hd-t"><title id="hd-t">Hände werden mit Desinfektionsmittel eingerieben</title>
+<ellipse cx="150" cy="248" rx="86" ry="7" fill="#14304f" opacity=".08"/>
+<g id="r">
+<path d="M150 50c0-8 8-13 17-13s17 5 17 13l1 78 9-10c4-5 11-5 14 0 2 4 1 8-2 12l-15 24c-3 6-5 11-5 17v21h-36z" fill="#e6bfa3"/>
+<path d="M184 62h-7M184.5 84h-7M185 106h-7" stroke="#cf9f7e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="146" y="190" width="46" height="58" rx="6" fill="#1f5a63"/><rect x="146" y="188" width="46" height="12" rx="5" fill="#2b6d77"/>
+</g>
+<g transform="translate(300 0) scale(-1 1)">
+<path d="M150 50c0-8 8-13 17-13s17 5 17 13l1 78 9-10c4-5 11-5 14 0 2 4 1 8-2 12l-15 24c-3 6-5 11-5 17v21h-36z" fill="#d9ab8a"/>
+<path d="M184 62h-7M184.5 84h-7M185 106h-7" stroke="#c8987a" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="146" y="190" width="46" height="58" rx="6" fill="#1f5a63"/><rect x="146" y="188" width="46" height="12" rx="5" fill="#2b6d77"/>
+</g>
+<path d="M150 50v140" stroke="#c4946f" stroke-width="2" opacity=".6"/>
+<g fill="#fff" stroke="#cfe6dc" stroke-width="2"><circle cx="150" cy="84" r="9"/><circle cx="141" cy="104" r="6"/><circle cx="160" cy="122" r="7"/><circle cx="146" cy="142" r="5"/></g>
+<path d="M232 40c-6 10-10 15-10 20a10 10 0 0 0 20 0c0-5-4-10-10-20z" fill="#7cc4e8"/>
+<path d="M76 70c-4 7-7 10-7 14a7 7 0 0 0 14 0c0-4-3-7-7-14z" fill="#9fd8c3"/>
+<path d="M92 28l3.5 8 8 3.5-8 3.5-3.5 8-3.5-8-8-3.5 8-3.5z" fill="#b48a4c"/>
+<path d="M214 104l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#b48a4c"/>
+</svg>
