@@ -5293,11 +5293,11 @@ function renderList() {
   }
   $("#jump").style.display = "";
   const groups = TOPICS.map(t => [t, list.filter(n => n.topic === t)]).filter(([, ns]) => ns.length);
-  $("#jump").innerHTML = groups.map(([t, ns], i) => { const big = ""; return `<button class="rv${big}" style="--d:${(i % 4) * 0.05}s;--tint:${TOPIC[t].bg}" data-t="${t}"><i>${ico(t)}</i><b>${t}</b><small>${ns.length} Nuggets</small>${big ? `<span class="d">${TOPIC_DESC[t] || ""}</span>` : ""}</button>`; }).join("");
+  $("#jump").innerHTML = groups.map(([t, ns], i) => { const big = ""; return `<button class="rv${big}" style="--d:${(i % 4) * 0.05}s;--tint:${TOPIC[t].bg}" data-t="${t}"><i>${ico(t)}</i><span class="no">${String(i + 1).padStart(2, "0")}</span><b>${t}</b><small>${ns.length} Nuggets</small>${big ? `<span class="d">${TOPIC_DESC[t] || ""}</span>` : ""}</button>`; }).join("");
   $("#jump").querySelectorAll("button").forEach(b => b.addEventListener("click", () => document.getElementById("t-" + b.dataset.t).scrollIntoView({ behavior: "smooth" })));
-  box.innerHTML = groups.map(([t, ns], gi) => `<section class="topic" id="t-${t}">
+  box.innerHTML = groups.map(([t, ns], gi) => `<section class="topic${ns.length === 3 ? " lay-feat" : gi % 2 ? " lay-side band" : " lay-alt"}" style="--tint:${TOPIC[t].bg};--tint-d:${TOPIC[t].d}" id="t-${t}">
     <div class="topic-head rv"><i>${ico(t)}</i><div><h2>${t}</h2><p>${TOPIC_DESC[t] || ""}</p></div><span class="count">${ns.length} Nuggets</span></div>
-    <div class="grid ${ns.length === 3 ? "g3" : gi % 2 === 0 ? "g4 alt" : "g4"}">${ns.map((n, i) => (i < 4 ? card(n) : card(n).replace('<a class="card"', '<a class="card extra"')).replace('<a class="card', `<a style="--d:${(i % 4) * 0.07}s" class="rv card`)).join("")}</div>
+    <div class="grid ${ns.length === 3 ? "g3" : gi % 2 === 0 ? "g4 alt" : "g4 g2"}">${ns.map((n, i) => (i < 4 ? card(n) : card(n).replace('<a class="card"', '<a class="card extra"')).replace('<a class="card', `<a style="--d:${(i % 4) * 0.07}s" class="rv card`)).join("")}</div>
     ${ns.length > 4 ? `<button class="showall" data-n="${ns.length}">Alle ${ns.length} Nuggets anzeigen</button>` : ""}</section>`).join("");
   box.querySelectorAll(".showall").forEach(b => b.addEventListener("click", () => { const sec = b.closest(".topic"); const open = sec.classList.toggle("open"); b.textContent = open ? "Weniger anzeigen" : `Alle ${b.dataset.n} Nuggets anzeigen`; if (!open) sec.scrollIntoView({ block: "start" }); }));
   fixLinks();
@@ -5306,19 +5306,19 @@ function renderList() {
 function refreshHome() { renderHeroBox(); renderList(); fixLinks(); reveal(); }
 
 function renderHome(scrollTo) {
-  $("#app").innerHTML = `
-  <section class="hero compact"><div class="wrap">
-    <div>
-      <span class="eyebrow">AGS · FaGe · Pflege HF</span>
-      <h1>Pflegewissen in <em>kleinen Einheiten</em></h1>
+  $("#app").innerHTML = `<div class="home">
+  <section class="hero compact ed-hero"><div class="wrap">
+    <div class="ed-copy">
+      <p class="ed-mast"><span>Lernnuggets · Pflegeausbildung Schweiz</span><span>AGS · FaGe · Pflege HF</span></p>
+      <h1>Pflegewissen<br> in <em>kleinen</em><br> <em>Einheiten</em></h1>
       <p class="intro">Kurze Lernnuggets für die Pflegeausbildung in der Schweiz.</p>
       <ul class="facts"><li><b>${NUGGETS.length}</b>Lernnuggets</li><li><b>${TOPICS.length}</b>Themen</li><li><b>3</b>Stufen, getrennt</li><li><b>0 CHF</b>ohne Anmeldung</li></ul>
     </div>
     <div class="hero-art">${HERO_ART}</div>
-    <div id="herobox"></div>
   </div></section>
   <div class="wrap">
-    <div class="toolbar"><label for="search" style="position:absolute;left:-9999px">Suchen</label><input id="search" type="search" placeholder="Nugget suchen, z. B. Braden, SBAR, Insulin" value="${esc(state.q)}"><div class="jump" id="jump"></div></div>
+    <div id="herobox"></div>
+    <section class="toolbar ed-index" aria-labelledby="inhalt-h"><div class="ed-index-head"><h2 id="inhalt-h">Inhalt</h2><label for="search" style="position:absolute;left:-9999px">Suchen</label><input id="search" type="search" placeholder="Nugget suchen, z. B. Braden, SBAR, Insulin" value="${esc(state.q)}"></div><div class="jump" id="jump"></div></section>
     <div id="list"></div>
     <section class="about rv" id="ueber">
       <div><h2>Über Pflegepedia</h2>
@@ -5326,7 +5326,7 @@ function renderHome(scrollTo) {
         <p>Die Inhalte stützen sich auf die Bildungsverordnungen, anerkannte Leitlinien und Fachliteratur. Sie ersetzen nicht die Richtlinien deines Betriebs.</p></div>
       <ul><li>Kostenlos und ohne Anmeldung</li><li>Kompetenzen klar nach Stufe getrennt</li><li>Keine Werbung, kein Tracking</li><li>Lernstand bleibt auf deinem Gerät</li></ul>
     </section>
-  </div>`;
+  </div></div>`;
   $("#search").addEventListener("input", e => { state.q = e.target.value; renderList(); reveal(); });
   refreshHome();
   if (scrollTo) setTimeout(() => { const el = document.getElementById(scrollTo); if (el) el.scrollIntoView(); }, 30);
