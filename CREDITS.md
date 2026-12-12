@@ -3,8 +3,11 @@
 ## Illustrationen
 Alle Illustrationen (Startseite und Nuggets) sind eigene Werke von Pflegepedia, als SVG im Code gezeichnet (`IL` und `ILLU` in `index.html`, Startseite zusätzlich `icons/illu-begleitung.svg`).
 
-## Icons in den Illustrationen
+## Icons in den Illustrationen und Themenkacheln
 Health Icons, https://healthicons.org, Lizenz CC0 1.0 (gemeinfrei). Eingebunden aus dem Paket `@iconify-json/healthicons` (Iconify, MIT).
+
+## Avatare auf der Startseite
+Open Peeps von Pablo Stanley, https://www.openpeeps.com, Lizenz CC0 1.0 (gemeinfrei). Erzeugt mit DiceBear (`@dicebear/open-peeps`), Dateien in `assets/illustrations/peep-*.svg`.
 
 ## QR-Codes
 qrcode-generator von Kazuhiko Arase, MIT-Lizenz. «QR Code» ist eine eingetragene Marke der DENSO WAVE INCORPORATED.
