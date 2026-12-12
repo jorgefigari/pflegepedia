@@ -25,3 +25,4 @@ Genutzt wird die Sprachausgabe des jeweiligen Geräts (Web Speech API). Es werde
 - `assets/illustrations/undraw-haendedesinfektion.svg`: basiert auf «Medical care» von unDraw (https://undraw.co), von Katerina Limpitsouni. Für Pflegepedia umgefärbt und ergänzt (Desinfektionsmittel-Spender, Mund-Nasen-Schutz).
 - Lizenz: unDraw License, frei für kommerzielle und private Nutzung, ohne Namensnennung. Keine Weitergabe als Sammlung.
 - `assets/illustrations/haende-desinfizieren.svg`: eigene Illustration für Pflegepedia im Stil der unDraw-Szenen (Diagramm der 5 Momente).
+- `assets/illustrations/undraw-vitalzeichen.svg`: basiert auf «Medicine» von unDraw, für Pflegepedia umgefärbt und angepasst (Pflegekleidung, Karten für Vitalzeichen).
