@@ -5407,6 +5407,7 @@ function renderHome(scrollTo) {
       <h1>Pflegewissen in <em>kleinen Einheiten</em></h1>
       <p class="intro">Kurze Lernnuggets für die Pflegeausbildung in der Schweiz.</p>
       <div class="mx-cta"><button type="button" class="mx-btn" data-go="inhalt">Nuggets entdecken <span aria-hidden="true">→</span></button><a class="mx-btn ghost" href="#heute">Frage des Tages</a></div>
+      <a class="mx-start" href="#vitalzeichen"><img src="/assets/illustrations/pflege/vitalzeichen.webp" width="64" height="48" alt="" loading="eager" decoding="async"><span><small>Neu hier? Starte mit</small><b>Vitalzeichen</b><em>9 Min. · Theorie, Quiz, Praxistransfer</em></span><i aria-hidden="true">→</i></a>
       <ul class="facts"><li><b>${NUGGETS.length}</b> Lernnuggets</li><li><b>${TOPICS.length}</b> Themen</li><li><b>0 CHF</b> ohne Anmeldung</li></ul>
     </div>
     ${heroVisual()}
