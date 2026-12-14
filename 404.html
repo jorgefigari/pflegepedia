@@ -1064,6 +1064,9 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
 .home .mx-stack { display: flex; }
 .home .mx-stack img { width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid #fff; margin-left: -12px; display: block; }
 .home .mx-stack img:first-child { margin-left: 0; }
+.home .mx-stack .lvd { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #fff; margin-left: -10px; display: grid; place-items: center; font: 700 14px/1 var(--display, serif); font-style: normal; color: #fff; }
+.home .mx-stack .lvd:first-child { margin-left: 0; }
+.home .mx-stack .lvd-ags { background: var(--ags); } .home .mx-stack .lvd-fage { background: var(--fage); } .home .mx-stack .lvd-hf { background: var(--hf); }
 .home .mx-pulse { left: 16%; bottom: 30%; width: 56px; height: 56px; padding: 0; border-radius: 18px; justify-content: center; background: var(--mint); color: #0f2238; transform: rotate(8deg); animation-delay: .55s; }
 @media (max-width: 900px) { .home .mx-hero .mx-visual { max-width: 460px; width: 100%; place-items: center; padding-right: 0; } }
 @media (max-width: 760px) {
@@ -1080,8 +1083,10 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
   .home .mx-float small { font-size: 10.5px; }
   .home .mx-nug { display: none !important; }
   .home .mx-nug-art { width: 48px; height: 40px; border-radius: 10px; }
-  .home .mx-peeps { right: 50%; transform: translateX(50%); bottom: -14px; white-space: nowrap; }
+  .home .mx-peeps { right: auto; left: 14px; transform: none; bottom: -14px; white-space: nowrap; }
   .home .mx-stack img { width: 30px; height: 30px; margin-left: -10px; border-width: 2px; }
+  .home .mx-stack .lvd { width: 28px; height: 28px; font-size: 12px; border-width: 2px; margin-left: -8px; }
+  .home .mx-stack .lvd:first-child { margin-left: 0; }
   .home .mx-pulse { width: 46px; height: 46px; border-radius: 15px; left: auto; bottom: auto; right: 4%; top: 2%; }
 }
 @media (min-width: 901px) and (max-width: 1180px) { .home .mx-pulse { left: 0; } }
@@ -1127,7 +1132,7 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
       <p class="mx-e">Bei Injektionen, Verbandwechseln und Blutentnahmen gelangen Keime sonst direkt in den Körper.</p>
     </div></div>
     <div class="mx-float mx-nug"><span class="mx-nug-art"><svg data-photo="" viewBox="28 86 528 330" preserveAspectRatio="xMidYMid meet" style="background:#fbf8f3" aria-hidden="true" focusable="false"><image href="/assets/illustrations/pflege/vitalzeichen.webp" x="72" y="86" width="440" height="330"></image></svg></span><span><small>Beobachten · 9 Min.</small><b>Vitalzeichen</b></span></div>
-    <div class="mx-float mx-peeps"><span class="mx-stack"><img src="/assets/illustrations/peep-elias.svg" width="40" height="40" alt=""><img src="/assets/illustrations/peep-lina.svg" width="40" height="40" alt=""><img src="/assets/illustrations/peep-mia.svg" width="40" height="40" alt=""><img src="/assets/illustrations/peep-sara.svg" width="40" height="40" alt=""></span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
+    <div class="mx-float mx-peeps"><span class="mx-stack" aria-hidden="true"><i class="lvd lvd-ags">A</i><i class="lvd lvd-fage">F</i><i class="lvd lvd-hf">H</i></span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
     <div class="mx-float mx-pulse"><svg viewBox="0 0 48 48" width="26" height="26" fill="currentColor" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23.581 11.867a2.5 2.5 0 0 1 4.756-.254l3.75 9.887h2.582a5 5 0 1 1 0 5h-4.307a2.5 2.5 0 0 1-2.337-1.613l-1.587-4.183l-4.036 15.429a2.5 2.5 0 0 1-4.765.23l-4.713-12.824l-.597 1.52A2.5 2.5 0 0 1 10 26.647H4v-2h6a.5.5 0 0 0 .466-.317l2.519-6.421l6.529 17.765a.5.5 0 0 0 .953-.046l5.62-21.486l3.808 10.036a.5.5 0 0 0 .467.323h5.68a3 3 0 1 0 0-1h-5.335l-4.24-11.177a.5.5 0 0 0-.95.05l-5.614 21.459l-6.434-17.504a.5.5 0 0 0-.934-.01l-2.876 7.328H4v-2h4.295l2.378-6.06a2.5 2.5 0 0 1 4.674.052l4.234 11.521z" clip-rule="evenodd"></path></svg></div>
   </div>
   </div></div></section>
@@ -1346,6 +1351,6 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
   <div class="legal">© 2026 Pflegepedia. Die Inhalte ersetzen keine betrieblichen Richtlinien, keine ärztlichen Verordnungen und keine Anleitung durch Fachpersonen.</div>
 </div></footer>
 
-<script src="/app.28dec21a3b.js"></script>
+<script src="/app.022799d989.js"></script>
 </body>
 </html>

@@ -5395,7 +5395,7 @@ function heroVisual() {
       <p class="mx-e">${esc(q.e)}</p>
     </div></div>
     <div class="mx-float mx-nug"><span class="mx-nug-art">${art(cn)}</span><span><small>${cn.topic} · ${cn.min} Min.</small><b>${esc(cn.title.split(":")[0])}</b></span></div>
-    <div class="mx-float mx-peeps"><span class="mx-stack">${["elias", "lina", "mia", "sara"].map(p => `<img src="/assets/illustrations/peep-${p}.svg" width="40" height="40" alt="">`).join("")}</span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
+    <div class="mx-float mx-peeps"><span class="mx-stack" aria-hidden="true"><i class="lvd lvd-ags">A</i><i class="lvd lvd-fage">F</i><i class="lvd lvd-hf">H</i></span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
     <div class="mx-float mx-pulse">${hico("_puls", 26)}</div>
   </div>`;
 }
