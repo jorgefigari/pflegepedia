@@ -1,247 +1,247 @@
 {
  "": {
-  "hash": "baf19a5030",
-  "lastmod": "2026-12-12"
+  "hash": "f81f6eb545",
+  "lastmod": "2026-12-14"
  },
  "haendehygiene": {
-  "hash": "5e1e91489f",
-  "lastmod": "2026-12-12"
+  "hash": "e8ddb319fd",
+  "lastmod": "2026-12-14"
  },
  "vitalzeichen": {
-  "hash": "1aeca9e538",
-  "lastmod": "2026-12-12"
+  "hash": "221c0a69e1",
+  "lastmod": "2026-12-14"
  },
  "dekubitus": {
-  "hash": "917ab86f3f",
-  "lastmod": "2026-12-04"
+  "hash": "59687021d6",
+  "lastmod": "2026-12-14"
  },
  "sturz": {
-  "hash": "8c9faa5361",
-  "lastmod": "2026-12-04"
+  "hash": "9b81653bc9",
+  "lastmod": "2026-12-14"
  },
  "pflegeprozess": {
-  "hash": "1f8753a630",
-  "lastmod": "2026-12-04"
+  "hash": "6622d81f8b",
+  "lastmod": "2026-12-14"
  },
  "lernbegleitung": {
-  "hash": "218da851a4",
-  "lastmod": "2026-12-04"
+  "hash": "a14c328daf",
+  "lastmod": "2026-12-14"
  },
  "rollen": {
-  "hash": "60f7acb932",
-  "lastmod": "2026-12-04"
+  "hash": "aa915756f3",
+  "lastmod": "2026-12-14"
  },
  "delegation": {
-  "hash": "929a56ef21",
-  "lastmod": "2026-12-04"
+  "hash": "632a74e4e3",
+  "lastmod": "2026-12-14"
  },
  "konflikte": {
-  "hash": "724cd62958",
-  "lastmod": "2026-12-04"
+  "hash": "5a599fac7f",
+  "lastmod": "2026-12-14"
  },
  "interprofessionell": {
-  "hash": "81251e5885",
-  "lastmod": "2026-12-04"
+  "hash": "2558adc9bb",
+  "lastmod": "2026-12-14"
  },
  "fehlerkultur": {
-  "hash": "e1eba62bdc",
-  "lastmod": "2026-12-04"
+  "hash": "a283eeb0c8",
+  "lastmod": "2026-12-14"
  },
  "sbar": {
-  "hash": "ad2f2b55ba",
-  "lastmod": "2026-12-04"
+  "hash": "0a46f6bc97",
+  "lastmod": "2026-12-14"
  },
  "6r": {
-  "hash": "58704917a8",
-  "lastmod": "2026-12-12"
+  "hash": "a4a5567a61",
+  "lastmod": "2026-12-14"
  },
  "lagerung": {
-  "hash": "bea8f8c453",
-  "lastmod": "2026-12-12"
+  "hash": "4798aebfd9",
+  "lastmod": "2026-12-14"
  },
  "feedback": {
-  "hash": "2c280af09e",
-  "lastmod": "2026-12-04"
+  "hash": "21dc5013ce",
+  "lastmod": "2026-12-14"
  },
  "schlaganfall": {
-  "hash": "d8744b3e9a",
-  "lastmod": "2026-12-04"
+  "hash": "951f14e5c8",
+  "lastmod": "2026-12-14"
  },
  "sht": {
-  "hash": "1814e5f079",
-  "lastmod": "2026-12-04"
+  "hash": "f78dc707e6",
+  "lastmod": "2026-12-14"
  },
  "herzinsuffizienz": {
-  "hash": "aac554511a",
-  "lastmod": "2026-12-04"
+  "hash": "99a47349cb",
+  "lastmod": "2026-12-14"
  },
  "epilepsie": {
-  "hash": "5fd13baa36",
-  "lastmod": "2026-12-04"
+  "hash": "6ad899491a",
+  "lastmod": "2026-12-14"
  },
  "diabetes": {
-  "hash": "6f7b7cfa71",
-  "lastmod": "2026-12-04"
+  "hash": "4b92d1dbb7",
+  "lastmod": "2026-12-14"
  },
  "delir": {
-  "hash": "0a6b766140",
-  "lastmod": "2026-12-04"
+  "hash": "6814b1f781",
+  "lastmod": "2026-12-14"
  },
  "demenz": {
-  "hash": "575104c7d8",
-  "lastmod": "2026-12-04"
+  "hash": "e8765c9de1",
+  "lastmod": "2026-12-14"
  },
  "thrombose": {
-  "hash": "9ce9a3567d",
-  "lastmod": "2026-12-04"
+  "hash": "64fde6f0a7",
+  "lastmod": "2026-12-14"
  },
  "aspiration": {
-  "hash": "d2eaeda75a",
-  "lastmod": "2026-12-04"
+  "hash": "4992ec5549",
+  "lastmod": "2026-12-14"
  },
  "kontrakturen": {
-  "hash": "56430269ed",
-  "lastmod": "2026-12-04"
+  "hash": "e5b2938f26",
+  "lastmod": "2026-12-14"
  },
  "schmerz": {
-  "hash": "fcd13587db",
-  "lastmod": "2026-12-12"
+  "hash": "d7650dba97",
+  "lastmod": "2026-12-14"
  },
  "ausscheidung": {
-  "hash": "e3843af624",
-  "lastmod": "2026-12-12"
+  "hash": "6f14b940cd",
+  "lastmod": "2026-12-14"
  },
  "mobilisation": {
-  "hash": "0d35a4b3f8",
-  "lastmod": "2026-12-04"
+  "hash": "8909e517da",
+  "lastmod": "2026-12-14"
  },
  "sc-injektion": {
-  "hash": "f7bbd1562d",
-  "lastmod": "2026-12-12"
+  "hash": "2f1b2ef073",
+  "lastmod": "2026-12-14"
  },
  "peg": {
-  "hash": "7768286c67",
-  "lastmod": "2026-12-04"
+  "hash": "80ab762731",
+  "lastmod": "2026-12-14"
  },
  "blut-kapillaer": {
-  "hash": "7aa6b03271",
-  "lastmod": "2026-12-04"
+  "hash": "5a2742b04c",
+  "lastmod": "2026-12-14"
  },
  "blut-venoes": {
-  "hash": "7e941e204c",
-  "lastmod": "2026-12-04"
+  "hash": "456aee55ea",
+  "lastmod": "2026-12-14"
  },
  "bls-aed": {
-  "hash": "0ff3623ffc",
-  "lastmod": "2026-12-04"
+  "hash": "0099a52f6d",
+  "lastmod": "2026-12-14"
  },
  "abcde": {
-  "hash": "d1eea61bd9",
-  "lastmod": "2026-12-04"
+  "hash": "c5e05ea1ce",
+  "lastmod": "2026-12-14"
  },
  "notfall-erkennen": {
-  "hash": "aec4921704",
-  "lastmod": "2026-12-04"
+  "hash": "b277912e76",
+  "lastmod": "2026-12-14"
  },
  "atemnot": {
-  "hash": "135999df28",
-  "lastmod": "2026-12-04"
+  "hash": "b4374cfd0c",
+  "lastmod": "2026-12-14"
  },
  "blutung": {
-  "hash": "b1dfb3f8c9",
-  "lastmod": "2026-12-04"
+  "hash": "bae58faf82",
+  "lastmod": "2026-12-14"
  },
  "verschlucken": {
-  "hash": "35dc4d23bd",
-  "lastmod": "2026-12-04"
+  "hash": "71bb5535d3",
+  "lastmod": "2026-12-14"
  },
  "bewusstlos": {
-  "hash": "72a6bceafe",
-  "lastmod": "2026-12-04"
+  "hash": "fbc5d5bb06",
+  "lastmod": "2026-12-14"
  },
  "isolation": {
-  "hash": "50e138d76f",
-  "lastmod": "2026-12-12"
+  "hash": "b072871ee2",
+  "lastmod": "2026-12-14"
  },
  "psa": {
-  "hash": "744bcbb1c8",
-  "lastmod": "2026-12-12"
+  "hash": "373ebd155c",
+  "lastmod": "2026-12-14"
  },
  "aphasie": {
-  "hash": "3b61d7823c",
-  "lastmod": "2026-12-04"
+  "hash": "613141f4dc",
+  "lastmod": "2026-12-14"
  },
  "angehoerige": {
-  "hash": "3bf4391c35",
-  "lastmod": "2026-12-04"
+  "hash": "1d7e02c76f",
+  "lastmod": "2026-12-14"
  },
  "deeskalation": {
-  "hash": "ca16c7a47e",
-  "lastmod": "2026-12-04"
+  "hash": "a7795c27a5",
+  "lastmod": "2026-12-14"
  },
  "transkulturell": {
-  "hash": "1d50caea49",
-  "lastmod": "2026-12-04"
+  "hash": "240a6f5d64",
+  "lastmod": "2026-12-14"
  },
  "lernen": {
-  "hash": "4c9012d0ae",
-  "lastmod": "2026-12-04"
+  "hash": "bfec87a8e7",
+  "lastmod": "2026-12-14"
  },
  "dokumentation": {
-  "hash": "82dd1f2352",
-  "lastmod": "2026-12-04"
+  "hash": "1efa644b25",
+  "lastmod": "2026-12-14"
  },
  "datenschutz": {
-  "hash": "2be071c581",
-  "lastmod": "2026-12-04"
+  "hash": "57f4f52e14",
+  "lastmod": "2026-12-14"
  },
  "resilienz": {
-  "hash": "00652bb114",
-  "lastmod": "2026-12-04"
+  "hash": "8f1221a1e0",
+  "lastmod": "2026-12-14"
  },
  "ipa": {
-  "hash": "9967ed2513",
-  "lastmod": "2026-12-04"
+  "hash": "9268c9e389",
+  "lastmod": "2026-12-14"
  },
  "koerperpflege": {
-  "hash": "69540b6460",
-  "lastmod": "2026-12-04"
+  "hash": "833b2a4d51",
+  "lastmod": "2026-12-14"
  },
  "ernaehrung": {
-  "hash": "5e3a546fed",
-  "lastmod": "2026-12-12"
+  "hash": "38e37b5bcd",
+  "lastmod": "2026-12-14"
  },
  "positionierung": {
-  "hash": "9cd224735b",
-  "lastmod": "2026-12-04"
+  "hash": "dcebf5a531",
+  "lastmod": "2026-12-14"
  },
  "wundversorgung": {
-  "hash": "2de7143aff",
-  "lastmod": "2026-12-04"
+  "hash": "4dcd049b73",
+  "lastmod": "2026-12-14"
  },
  "palliative-care": {
-  "hash": "282dc03f6d",
-  "lastmod": "2026-12-04"
+  "hash": "97fa71e7a4",
+  "lastmod": "2026-12-14"
  },
  "heute": {
-  "hash": "30db67560c",
-  "lastmod": "2026-12-12"
+  "hash": "affba6fe5e",
+  "lastmod": "2026-12-14"
  },
  "funktionen": {
   "hash": "aa848e6d5f",
   "lastmod": "2026-11-24"
  },
  "lernpfade": {
-  "hash": "789b3d5e02",
-  "lastmod": "2026-12-12"
+  "hash": "4755c24dc4",
+  "lastmod": "2026-12-14"
  },
  "berufsbildner": {
   "hash": "2058e47be4",
   "lastmod": "2026-12-04"
  },
  "ueber": {
-  "hash": "d60f5ee0e4",
-  "lastmod": "2026-12-12"
+  "hash": "0dc826f410",
+  "lastmod": "2026-12-14"
  },
  "quellen": {
   "hash": "15675ee1ed",
