@@ -1,0 +1,13 @@
+{
+  "id": "klinik-beispiel",
+  "name": "Beispielklinik (erfunden)",
+  "nuggets": [
+    {
+      "slug": "sturzprotokoll",
+      "titel": "Vorgehen nach Sturz (Beispiel)",
+      "stand": "2026-12",
+      "kontakt": "Bildungsverantwortliche Pflege",
+      "html": "<p>Erfundener Beispielinhalt. Hier stünde das interne Protokoll der Institution.</p><ol><li>Person nicht sofort aufrichten, Bewusstsein und Verletzungen prüfen.</li><li>Vitalzeichen messen und dokumentieren.</li><li>Dipl. Pflegefachperson informieren.</li></ol>"
+    }
+  ]
+}

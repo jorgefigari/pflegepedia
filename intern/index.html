@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interne Lernnuggets · Pflegepedia</title>
+<meta name="description" content="Für Institutionen: Mit dem Institutionscode erhalten Sie Zugriff auf die internen Lernnuggets Ihres Betriebs.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#fbf8f3">
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-display: swap; src: url("fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: swap; src: url("fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+:root { --bg:#fbf8f3; --ink:#16202c; --brand:#14304f; --line:#e7dfd2; --gold:#b48a4c; --gold-soft:#f5ecdc; --gold-ink:#85601f; --bad:#b23b2c; --bad-bg:#fbebe7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif; }
+a { color: var(--brand); }
+.top { border-bottom: 1px solid var(--line); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.top .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+.brand { font: 800 1.2rem "Plus Jakarta Sans", sans-serif; color: var(--brand); text-decoration: none; }
+main { padding: 48px 0 80px; }
+h1, h2 { font-family: "Plus Jakarta Sans", sans-serif; color: var(--brand); line-height: 1.2; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 .4em; }
+.lead { color: #3d4856; margin: 0 0 1.8em; max-width: 56ch; }
+form { display: flex; gap: 10px; flex-wrap: wrap; }
+input { flex: 1 1 240px; font: inherit; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btn { font: 700 1rem "Plus Jakarta Sans", sans-serif; padding: 14px 24px; border: 0; border-radius: 14px; background: var(--brand); color: #fff; cursor: pointer; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.link { background: none; border: 0; padding: 0; font: inherit; color: var(--brand); text-decoration: underline; cursor: pointer; }
+#msg { min-height: 1.6em; margin: .8em 0 0; color: var(--bad); font-weight: 700; }
+.note { margin-top: 2.4em; padding: 14px 18px; border-radius: 14px; background: var(--gold-soft); color: var(--gold-ink); font-size: .95rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin: 14px 0; }
+.card h2 { font-size: 1.2rem; margin: 0 0 .15em; }
+.meta { font-size: .88rem; color: #5b6573; }
+.body { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.body ol, .body ul { padding-left: 1.3em; }
+.who { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 1em; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Pflegepedia</a></div></header>
+<main><div class="wrap">
+  <h1>Interne Lernnuggets</h1>
+  <div id="login">
+    <p class="lead">Für Institutionen: Geben Sie den Code ein, den Sie von Ihrer Bildungsverantwortlichen erhalten haben. Danach sehen Sie die internen Lernnuggets Ihres Betriebs.</p>
+    <form id="f" autocomplete="off">
+      <input id="code" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false">
+      <button class="btn" id="go">Freischalten</button>
+    </form>
+    <p id="msg" role="alert"></p>
+    <p class="note">Die internen Inhalte werden nur nach gültigem Code ausgeliefert und nicht öffentlich gespeichert. Es werden keine Namen oder persönlichen Daten erfasst.</p>
+  </div>
+  <div id="out" hidden>
+    <div class="who"><strong id="inst"></strong><button class="link" id="logout">Abmelden</button></div>
+    <div id="list"></div>
+  </div>
+</div></main>
+<script>
+const API = "https://pflegepedia-intern.rapid-water-3007.workers.dev";
+const KEY = "pp_intern";
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const get = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
+const call = (path, opts = {}) => {
+  const s = get();
+  return fetch(API + path, { ...opts, headers: { "Content-Type": "application/json", ...(s ? { Authorization: "Bearer " + s.token } : {}) } });
+};
+async function show() {
+  const s = get(); if (!s) return;
+  const r = await call("/api/nuggets");
+  if (!r.ok) { sessionStorage.removeItem(KEY); return; }
+  const list = await r.json();
+  $("#login").hidden = true; $("#out").hidden = false; $("#inst").textContent = s.institution;
+  $("#list").innerHTML = list.map(n => '<article class="card"><h2>' + esc(n.titel) + '</h2><div class="meta">Stand ' + esc(n.stand) + '</div><div data-slug="' + esc(n.slug) + '"><button class="link">Öffnen</button></div></article>').join("") || "<p>Für Ihre Institution gibt es noch keine Nuggets.</p>";
+}
+$("#list").addEventListener("click", async e => {
+  const box = e.target.closest("[data-slug]"); if (!box || e.target.tagName !== "BUTTON") return;
+  const r = await call("/api/nuggets?slug=" + encodeURIComponent(box.dataset.slug));
+  if (!r.ok) { sessionStorage.removeItem(KEY); location.reload(); return; }
+  const n = await r.json();
+  box.innerHTML = '<div class="body">' + n.html + '<p class="meta">Kontakt: ' + esc(n.kontakt || "-") + '</p></div>';
+});
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault(); $("#msg").textContent = ""; $("#go").disabled = true;
+  try {
+    const r = await call("/api/login", { method: "POST", body: JSON.stringify({ code: $("#code").value }) });
+    const d = await r.json();
+    if (!r.ok) { $("#msg").textContent = d.fehler || "Etwas ist schiefgelaufen."; return; }
+    sessionStorage.setItem(KEY, JSON.stringify({ institution: d.institution, token: d.token }));
+    $("#code").value = ""; await show();
+  } catch { $("#msg").textContent = "Keine Verbindung. Bitte später erneut versuchen."; }
+  finally { $("#go").disabled = false; }
+});
+$("#logout").addEventListener("click", () => { sessionStorage.removeItem(KEY); location.reload(); });
+show();
+</script>
+</body>
+</html>

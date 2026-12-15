@@ -1,0 +1,9 @@
+name = "pflegepedia-intern"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Der KV-Namespace wird beim Veröffentlichen per GitHub Action automatisch ergänzt.
+
+[vars]
+ALLOWED_ORIGIN = "https://www.pflegepedia.ch"
+# SESSION_KEY als Secret setzen: npx wrangler secret put SESSION_KEY
