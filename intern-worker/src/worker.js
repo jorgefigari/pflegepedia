@@ -6,7 +6,7 @@
 // Bindings (wrangler.toml / Cloudflare-Dashboard):
 //   CONTENT       KV-Namespace mit
 //                   inst:<sha256(code)>  -> {"id":"klinik-a","name":"Klinik A"}
-//                   nuggets:<id>         -> [{ "slug", "titel", "stand", "kontakt", "html" }, ...]
+//                   nuggets:<id>         -> [{ id, topic, levels, min, title, teaser, lead, theory, points, merke, facts, levelNotes, comp, quiz, transfer, src, scene, stand, kontakt }, ...]
 //                   rl:<sha256(ip)>      -> Zähler für Fehlversuche (läuft nach 15 Min. ab)
 //   SESSION_KEY   Secret (mind. 32 zufällige Zeichen) zum Signieren der Sitzung
 //   ALLOWED_ORIGIN z. B. https://www.pflegepedia.ch
@@ -116,11 +116,12 @@ async function nuggets(request, env) {
   const url = new URL(request.url);
   const slug = url.searchParams.get("slug");
   if (slug) {
-    const n = list.find((x) => x.slug === slug);
+    const n = list.find((x) => x.id === slug);
     return n ? json(env, 200, n) : json(env, 404, { fehler: "Nicht gefunden." });
   }
   // Übersicht ohne Inhalt
-  return json(env, 200, list.map(({ slug, titel, stand, kurz, dauer }) => ({ slug, titel, stand, kurz, dauer })));
+  // Übersicht ohne Inhalt: nur, was für die Karten nötig ist
+  return json(env, 200, list.map(({ id, topic, levels, min, title, teaser, scene, stand }) => ({ id, topic, levels, min, title, teaser, scene, stand })));
 }
 
 export default {

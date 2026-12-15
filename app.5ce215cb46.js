@@ -5246,14 +5246,14 @@ function orientHtml(n) {
 function renderNugget(n, sub) {
   const t = TOPIC[n.topic];
   const deep = deepShown(n, sub === "vertiefung");
-  const more = NUGGETS.filter(x => x !== n && (state.level === "Alle" || x.levels.includes(state.level)) && (x.topic === n.topic || x.levels.some(l => n.levels.includes(l)))).sort((a, b) => (b.topic === n.topic) - (a.topic === n.topic)).slice(0, 3);
+  const more = n.intern ? [] : NUGGETS.filter(x => x !== n && (state.level === "Alle" || x.levels.includes(state.level)) && (x.topic === n.topic || x.levels.some(l => n.levels.includes(l)))).sort((a, b) => (b.topic === n.topic) - (a.topic === n.topic)).slice(0, 3);
   const ls = quizLevels(n);
   const ql = ls.includes(state.level) ? state.level : (ls.includes(state.qlevel) ? state.qlevel : ls[0]);
   const fits = state.level === "Alle" || n.levels.includes(state.level);
   $("#app").innerHTML = `
   <section class="nhero"><div class="wrap">
     <div>
-      <a class="back" href="#">← Alle Nuggets</a>
+      ${n.intern ? '<a class="back" href="#intern">← Interne Lernnuggets</a>' : '<a class="back" href="#">← Alle Nuggets</a>'}
       <div class="kick"><span class="tpk">${ico(n.topic)}${n.topic}</span>${lvsCard(n.levels)}</div>
       <h1>${esc(n.title)}</h1>
       <p class="lead">${esc(n.lead)}</p>
@@ -5286,7 +5286,7 @@ function renderNugget(n, sub) {
         <div><dt>Quiz</dt><dd>5 Fragen pro Stufe</dd></div>
         <div class="st"><dt>Status</dt><dd id="status">${statusHtml(n)}</dd></div>
       </dl></div>
-      ${qrPanel(n)}
+      ${n.intern ? "" : qrPanel(n)}
       ${deep ? `<div class="panel dp-aside"><h2 style="font-size:17px;margin-bottom:8px">Vertiefung ${LEVEL_LABEL[DEEP[n.id].level]}</h2><p>Vertiefung mit Grafiken, Fallarbeit, Rechenaufgaben und Selbstcheck. Ca. ${DEEP[n.id].min} Minuten.</p><a class="btn" href="#${n.id}/vertiefung">Zur Vertiefung</a></div>` : ""}
       ${more.length ? `<div class="panel"><h2 style="font-size:17px;margin-bottom:10px">Weitere Nuggets</h2>
         ${more.map(m => `<a class="mini" href="#${m.id}"><span class="art">${art(m)}</span><span>${esc(m.title)}<small>${m.topic} · ${m.min} Min.</small></span></a>`).join("")}
@@ -5516,8 +5516,64 @@ function renderPage(k) {
   if (r) r.addEventListener("click", () => { done = {}; try { localStorage.removeItem("pp-done"); localStorage.removeItem("pp-level"); } catch (e) {} state.level = "Alle"; syncLevels(); $("#resetmsg").textContent = "Gelöscht."; });
 }
 
+/* Interne Lernnuggets: Der Inhalt liegt nicht in dieser Datei, sondern auf einem Server und kommt erst nach gültigem Institutionscode */
+const INTERN_API = "https://pflegepedia-intern.rapid-water-3007.workers.dev";
+const INTERN = { list: null, map: {} };
+const internSession = () => { try { return JSON.parse(sessionStorage.getItem("pp_intern")); } catch (e) { return null; } };
+const internCall = (path, opts) => { const s = internSession(); return fetch(INTERN_API + path, Object.assign({}, opts, { headers: Object.assign({ "Content-Type": "application/json" }, s ? { Authorization: "Bearer " + s.token } : {}) })); };
+function internPrepare(raw) {
+  const n = Object.assign({}, raw); n.slug = raw.id; n.id = "intern-" + raw.id; n.intern = true;
+  if (n.quiz) Object.keys(n.quiz).forEach(l => { n.quiz[l] = n.quiz[l].map(q => Array.isArray(q) ? { q: q[0], o: q[1], a: q[2], e: q[3] } : q); });
+  if (n.scene && HERO_SCENE[n.scene]) HERO_SCENE[n.id] = HERO_SCENE[n.scene];
+  return n;
+}
+function internReset() { try { sessionStorage.removeItem("pp_intern"); } catch (e) {} INTERN.list = null; INTERN.map = {}; }
+async function internLoad(slug) {
+  try {
+    if (!INTERN.list) { const r = await internCall("/api/nuggets"); if (!r.ok) throw new Error("auth"); INTERN.list = (await r.json()).map(internPrepare); }
+    if (slug && !INTERN.map[slug]) {
+      const r = await internCall("/api/nuggets?slug=" + encodeURIComponent(slug));
+      if (r.status === 404) { go("intern"); return; }
+      if (!r.ok) throw new Error("auth");
+      INTERN.map[slug] = internPrepare(await r.json());
+    }
+  } catch (e) { internReset(); }
+  route();
+}
+function renderIntern(slug) {
+  const s = internSession(), app = $("#app");
+  if (!s) {
+    app.innerHTML = `<article class="page"><a class="back" href="#">← Startseite</a><span class="eyebrow">Für Institutionen</span><h1>Interne Lernnuggets</h1>
+      <p class="lead">Geben Sie den Code ein, den Sie von Ihrer Bildungsverantwortlichen erhalten haben. Danach sehen Sie die internen Lernnuggets Ihres Betriebs, im gleichen Aufbau wie alle Nuggets auf Pflegepedia.</p>
+      <form class="icode" id="icode-f" autocomplete="off"><input id="icode" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false" maxlength="14"><button class="btn" id="icode-go">Freischalten</button></form>
+      <p class="imsg" id="imsg" role="alert"></p>
+      <p class="note">Die internen Inhalte werden nur nach gültigem Code ausgeliefert und sind nicht öffentlich gespeichert. Es werden keine Namen oder persönlichen Daten erfasst.</p></article>`;
+    $("#icode").addEventListener("input", e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); e.target.value = v.replace(/(.{4})(?=.)/g, "$1-"); });
+    $("#icode-f").addEventListener("submit", async e => {
+      e.preventDefault(); const msg = $("#imsg"), go_ = $("#icode-go"); msg.textContent = ""; go_.disabled = true;
+      try {
+        const r = await internCall("/api/login", { method: "POST", body: JSON.stringify({ code: $("#icode").value }) });
+        const d = await r.json();
+        if (!r.ok) { msg.textContent = d.fehler || "Etwas ist schiefgelaufen."; return; }
+        INTERN.list = null; INTERN.map = {};
+        sessionStorage.setItem("pp_intern", JSON.stringify({ institution: d.institution, token: d.token }));
+        route();
+      } catch (err) { msg.textContent = "Keine Verbindung. Bitte später erneut versuchen."; }
+      finally { go_.disabled = false; }
+    });
+    return;
+  }
+  if (!INTERN.list || (slug && !INTERN.map[slug])) { app.innerHTML = `<article class="page"><p class="note">Wird geladen …</p></article>`; internLoad(slug); return; }
+  app.innerHTML = `<article class="page wide"><a class="back" href="#">← Startseite</a><span class="eyebrow">${esc(s.institution)}</span><h1>Interne Lernnuggets</h1>
+    <p class="lead">Lernnuggets, die Ihre Institution für Ihre Lernenden und Mitarbeitenden bereitstellt.</p>
+    <div class="grid">${INTERN.list.map(n => card(n).replace('href="#' + n.id + '"', 'href="#intern/' + n.slug + '"')).join("")}</div>
+    <p class="note"><button type="button" class="linkbtn" id="ilogout">Abmelden</button></p></article>`;
+  $("#ilogout").addEventListener("click", () => { internReset(); route(); });
+  fixLinks();
+}
+
 const USE_PATH = /^https?:$/.test(location.protocol);
-const isRoute = h => !!h && (NUGGETS.some(x => x.id === h.split("/")[0]) || !!PAGES[h] || h === "ueber");
+const isRoute = h => !!h && (NUGGETS.some(x => x.id === h.split("/")[0]) || !!PAGES[h] || h === "ueber" || h.split("/")[0] === "intern");
 function curRoute() {
   if (USE_PATH) { const p = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, ""); if (p) return p; }
   return location.hash.slice(1);
@@ -5561,11 +5617,13 @@ function route() {
   if (dpRun) dpStop();
   if (TTS.on) ttsStop();
   const h = curRoute(), [hid, sub] = h.split("/");
-  const n = NUGGETS.find(x => x.id === hid);
-  if (n) renderNugget(n, sub);
+  const isI = hid === "intern";
+  const n = isI ? (sub && INTERN.map[sub]) : NUGGETS.find(x => x.id === hid);
+  if (n) renderNugget(n, isI ? undefined : sub);
+  else if (isI) renderIntern(sub);
   else if (PAGES[h]) renderPage(h);
   else renderHome(h === "ueber" ? "ueber" : null);
-  document.title = n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "heute" ? "Frage des Tages · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
+  document.title = isI && !n ? "Interne Lernnuggets · Pflegepedia" : n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "heute" ? "Frage des Tages · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
   if (h !== "ueber") window.scrollTo(0, 0);
   if (n && sub === "vertiefung" && $("#s-vertiefung")) setTimeout(() => $("#s-vertiefung").scrollIntoView(), 30);
   setMeta(n, n || PAGES[h] || h === "ueber" ? h : "");
@@ -5585,7 +5643,7 @@ document.querySelector(".levels").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   setLevel(b.dataset.level);
   const h = curRoute();
-  if (NUGGETS.some(x => x.id === h.split("/")[0]) || h === "lernpfade" || h === "berufsbildner" || h === "heute") route(); else if ($("#herobox")) { refreshHome(); fixLinks(); }
+  if (NUGGETS.some(x => x.id === h.split("/")[0]) || h.split("/")[0] === "intern" || h === "lernpfade" || h === "berufsbildner" || h === "heute") route(); else if ($("#herobox")) { refreshHome(); fixLinks(); }
 });
 document.querySelector("footer").addEventListener("click", e => {
   const a = e.target.closest("[data-lv]"); if (!a) return;
