@@ -4748,6 +4748,7 @@ const state = { level: "Alle", topic: "Alle", q: "", qlevel: null };
 let done = {};
 try { done = JSON.parse(localStorage.getItem("pp-done") || "{}"); } catch (e) { done = {}; }
 try { const l = localStorage.getItem("pp-level"); if (l) state.level = l; } catch (e) {}
+try { localStorage.removeItem("pp-fdt"); } catch (e) {} // alte Daten der entfernten «Frage des Tages»
 const save = () => { try { localStorage.setItem("pp-done", JSON.stringify(done)); localStorage.setItem("pp-level", state.level); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5300,47 +5301,6 @@ function howHtml() {
     <div class="howgrid">${it.map(([ic, t, d, h, l]) => `<div class="howtile"><i>${ui(ic)}</i><b>${t}</b><p>${d}</p>${h ? `<a href="${h}">${l} →</a>` : ""}</div>`).join("")}</div></section>`;
 }
 
-/* Frage des Tages: wechselt jeden Tag automatisch, aus den bestehenden Quizfragen der gewählten Stufe */
-const FDT_CASE = q => /(Was tust du|Was ist (jetzt )?richtig|Wie reagierst|Was machst du|Was ist zu tun|Was sagst du|Wie gehst du vor|Was ist jetzt wichtig)/i.test(q.q) || (/^(Du |Ein |Eine |Bei |Frau |Herr |Während |Nach |Im |In der |Dein |Deine |Die Patientin|Der Patient)/.test(q.q) && q.q.length > 55);
-const fdtHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-function fdtToday() { const d = new Date(); return { key: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), day: Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5) }; }
-function fdtPick() {
-  const t = fdtToday(), l = state.level !== "Alle" ? state.level : ["AGS", "FaGe", "HF"][((t.day % 3) + 3) % 3];
-  const pool = []; NUGGETS.forEach(n => (n.quiz[l] || []).forEach(q => pool.push({ n, q, c: FDT_CASE(q) })));
-  if (!pool.length) return null;
-  /* Fälle und Wissensfragen gemischt, feste Reihenfolge: jeden Tag die nächste Frage, Wiederholung erst nach dem ganzen Durchgang */
-  const cases = pool.filter(p => p.c).sort((a, b) => fdtHash(a.q.q) - fdtHash(b.q.q)), rest = pool.filter(p => !p.c).sort((a, b) => fdtHash(a.q.q) - fdtHash(b.q.q));
-  const order = []; let ci = 0, ri = 0; while (ci < cases.length || ri < rest.length) { if (ci < cases.length) order.push(cases[ci++]); for (let k = 0; k < 2 && ri < rest.length; k++) order.push(rest[ri++]); }
-  const p = order[((t.day % order.length) + order.length) % order.length];
-  return Object.assign({ l, key: t.key + "-" + l }, p);
-}
-function fdtStore() { try { return JSON.parse(localStorage.getItem("pp-fdt")) || {}; } catch (e) { return {}; } }
-function fdtSave(v) { try { localStorage.setItem("pp-fdt", JSON.stringify(v)); } catch (e) {} }
-function renderFdt() {
-  const box = $("#fdt"); if (!box) return;
-  if (state.q) { box.innerHTML = ""; return; }
-  const p = fdtPick(); if (!p) { box.innerHTML = ""; return; }
-  const st = fdtStore(), ans = st.answers && st.answers[p.key];
-  const date = new Date().toLocaleDateString("de-CH", { weekday: "long", day: "numeric", month: "long" });
-  const opts = p.q.o.map((o, i) => ({ o, i })).sort((a, b) => fdtHash(p.key + a.o) - fdtHash(p.key + b.o));
-  const streak = st.streak && (st.last === fdtToday().key || st.last === fdtYesterday()) ? st.streak : 0;
-  box.innerHTML = `<section class="fdt rv" aria-labelledby="fdt-h"><div class="fdt-head"><div><span class="eyebrow">${p.c ? "Fall des Tages" : "Frage des Tages"} · ${date}</span><h2 id="fdt-h">${esc(p.q.q)}</h2></div><div class="fdt-meta"><span class="lv ${p.l}">${LEVEL_LABEL[p.l]}</span>${streak > 1 ? `<span class="fdt-streak" title="Tage in Folge beantwortet">${streak} Tage in Folge</span>` : ""}</div></div>
-    <div class="fdt-opts" role="group" aria-label="Antworten">${opts.map(({ o, i }) => `<button type="button" data-i="${i}"${ans ? " disabled" : ""} class="${ans ? (i === p.q.a ? "ok" : i === ans.c ? "no" : "") : ""}">${esc(o)}</button>`).join("")}</div>
-    <div class="fdt-res" aria-live="polite">${ans ? fdtResult(p, ans.c) : `<p class="fdt-hint">Jeden Tag eine neue Frage aus den Nuggets. Morgen kommt die nächste.</p>`}</div></section>`;
-  box.querySelectorAll(".fdt-opts button").forEach(b => b.addEventListener("click", () => {
-    const c = +b.dataset.i, s = fdtStore(), today = fdtToday().key;
-    s.answers = s.answers || {}; s.answers[p.key] = { c };
-    if (s.last !== today) { s.streak = s.last === fdtYesterday() ? (s.streak || 0) + 1 : 1; s.last = today; }
-    const keep = Object.keys(s.answers).sort().slice(-30); s.answers = Object.fromEntries(keep.map(k => [k, s.answers[k]]));
-    fdtSave(s); renderFdt(); fixLinks(); const sec = $("#fdt .fdt"); if (sec) sec.classList.add("in"); const r = $("#fdt .fdt-res"); if (r) r.focus && r.setAttribute("tabindex", "-1");
-  }));
-}
-function fdtYesterday() { const d = new Date(Date.now() - 864e5); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-function fdtResult(p, c) {
-  const ok = c === p.q.a;
-  return `<div class="fdt-out ${ok ? "ok" : "no"}"><b>${ok ? "Richtig." : "Nicht ganz."}</b> ${esc(p.q.e || "")}</div><a class="more" href="#${p.n.id}">Mehr dazu im Nugget ${esc(p.n.title)} →</a>`;
-}
-
 function orientHtml(n) {
   const hs = n.theory.map((s, i) => [s.h, i]).filter(([h]) => h && !/^Wichtig:/.test(h)).slice(0, 6);
   return `<div class="orient"><p class="or-meta">${ui("clock").replace("<svg", '<svg width="16" height="16"')}<b>${n.min} Min.</b><span>Theorie, Quiz und Praxistransfer</span></p>
@@ -5510,7 +5470,7 @@ function renderHome(scrollTo) {
       <span class="mx-kicker"><i aria-hidden="true"></i>Für AGS, FaGe und Pflege HF</span>
       <h1>Pflegewissen in <em>kleinen Einheiten</em></h1>
       <p class="intro">Kurze Lernnuggets für die Pflegeausbildung in der Schweiz.</p>
-      <div class="mx-cta"><button type="button" class="mx-btn" data-go="inhalt">Nuggets entdecken <span aria-hidden="true">→</span></button><a class="mx-btn ghost" href="#heute">Frage des Tages</a></div>
+      <div class="mx-cta"><button type="button" class="mx-btn" data-go="inhalt">Nuggets entdecken <span aria-hidden="true">→</span></button></div>
       <a class="mx-start" href="#vitalzeichen"><img src="/assets/illustrations/pflege/vitalzeichen.webp" width="64" height="48" alt="" loading="eager" decoding="async"><span><small>Neu hier? Starte mit</small><b>Vitalzeichen</b><em>9 Min. · Theorie, Quiz, Praxistransfer</em></span><i aria-hidden="true">→</i></a>
       <ul class="facts"><li><b>${NUGGETS.length}</b> Lernnuggets</li><li><b>${TOPICS.length}</b> Themen</li><li><b>0 CHF</b> ohne Anmeldung</li></ul>
     </div>
@@ -5590,7 +5550,6 @@ function quellenPage() {
     ${groups.filter(([, l]) => l.length).map(([t, l]) => `<h3>${t}</h3><ul class="srclist all">${l.map(it => srcLi(it).replace("</li>", ` <span class="usedin">${all.get(it).map(n => `<a href="#${n.id}">${esc(n.title)}</a>`).join(", ")}</span></li>`)).join("")}</ul>`).join("")}`;
 }
 const PAGES = {
-  heute: () => `<span class="eyebrow">Täglich neu</span><h1>Frage des Tages</h1><p class="lead">Jeden Tag eine neue Frage oder ein kurzer Fall aus den Nuggets, passend zu deiner Stufe.</p><div id="fdt"></div><div id="paths"></div>`,
   funktionen: () => howHtml().replace('<section class="how rv">', '<section class="how in">').replace(/<div class="toolbar-head">[\s\S]*?<\/div><\/div>/, '<span class="eyebrow">So funktioniert es</span><h1>So lernst du mit Pflegepedia</h1>'),
   lernpfade: lernpfadePage,
   berufsbildner: berufsbildnerPage,
@@ -5615,7 +5574,6 @@ function renderPage(k) {
   $("#app").innerHTML = `<article class="page${k === "lernpfade" || k === "berufsbildner" ? " wide" : ""}"><a class="back" href="#">← Startseite</a>${PAGES[k]()}</article>`;
   document.querySelectorAll(".lp-tabs button").forEach(b => b.addEventListener("click", () => { LP_LEVEL = b.dataset.l; renderPage("lernpfade"); fixLinks(); }));
   if (k === "lernpfade" && LP_FOCUS) { const f = LP_FOCUS; LP_FOCUS = null; setTimeout(() => { const el = document.getElementById(f); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); } }, 60); }
-  if (k === "heute") { state.q = ""; renderFdt(); renderPaths(); const f = $("#fdt .fdt"); if (f) f.classList.add("in"); }
   const r = $("#reset");
   if (r) r.addEventListener("click", () => { done = {}; try { localStorage.removeItem("pp-done"); localStorage.removeItem("pp-level"); } catch (e) {} state.level = "Alle"; syncLevels(); $("#resetmsg").textContent = "Gelöscht."; });
 }
@@ -5746,7 +5704,7 @@ function route() {
   else renderHome(h === "ueber" ? "ueber" : null);
   if (isI && n) internDecorate(n);
   internLegal(isI);
-  document.title = isI && !n ? "Interne Lernnuggets · Pflegepedia" : n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "heute" ? "Frage des Tages · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
+  document.title = isI && !n ? "Interne Lernnuggets · Pflegepedia" : n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
   if (h !== "ueber") window.scrollTo(0, 0);
   if (n && (isI ? sub2 : sub) === "vertiefung" && $("#s-vertiefung")) setTimeout(() => $("#s-vertiefung").scrollIntoView(), 30);
   setMeta(n, n || PAGES[h] || h === "ueber" ? h : "");
@@ -5766,7 +5724,7 @@ document.querySelector(".levels").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   setLevel(b.dataset.level);
   const h = curRoute();
-  if (NUGGETS.some(x => x.id === h.split("/")[0]) || h.split("/")[0] === "intern" || h === "lernpfade" || h === "berufsbildner" || h === "heute") route(); else if ($("#herobox")) { refreshHome(); fixLinks(); }
+  if (NUGGETS.some(x => x.id === h.split("/")[0]) || h.split("/")[0] === "intern" || h === "lernpfade" || h === "berufsbildner") route(); else if ($("#herobox")) { refreshHome(); fixLinks(); }
 });
 document.querySelector("footer").addEventListener("click", e => {
   const a = e.target.closest("[data-lv]"); if (!a) return;
