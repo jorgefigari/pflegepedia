@@ -121,7 +121,7 @@ async function nuggets(request, env) {
   }
   // Übersicht ohne Inhalt
   // Übersicht ohne Inhalt: nur, was für die Karten nötig ist
-  return json(env, 200, list.map(({ id, topic, levels, min, title, teaser, scene, stand }) => ({ id, topic, levels, min, title, teaser, scene, stand })));
+  return json(env, 200, list.map(({ id, topic, levels, min, title, teaser, scene, stand, deep }) => ({ id, topic, levels, min, title, teaser, scene, stand, deep: deep ? { level: deep.level, min: deep.min } : undefined })));
 }
 
 export default {
