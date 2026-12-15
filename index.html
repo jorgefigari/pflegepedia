@@ -4660,52 +4660,47 @@ const ui = k => `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" f
 /* Schemazeichnungen für Nuggets */
 const FIG = {
   druckstellen: () => {
-    const body = "#9db0c4", mat = "#e3e8ee", red = "#c0463b";
-    const dot = (x, y, n) => `<circle cx="${x}" cy="${y}" r="11" fill="${red}" opacity=".18"/><circle cx="${x}" cy="${y}" r="7.5" fill="${red}"/><text x="${x}" y="${y + 3.6}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">${n}</text>`;
-    const title = (x, t) => `<text x="${x}" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#1b2a3a" font-family="Plus Jakarta Sans,sans-serif">${t}</text>`;
-    const legend = (x, items) => items.map((t, i) => `<g transform="translate(${x} ${248 + i * 19})"><circle cx="7" cy="-4" r="7" fill="${red}"/><text x="7" y="-0.6" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">${i + 1}</text><text x="20" y="0" font-size="12.5" fill="#1b2a3a" font-family="Atkinson Hyperlegible,sans-serif">${t}</text></g>`).join("");
-    const L = (x1, y1, x2, y2, w) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${body}" stroke-width="${w}" stroke-linecap="round"/>`;
-    const rueck = `<rect x="12" y="196" width="216" height="14" rx="7" fill="${mat}"/><rect x="14" y="182" width="44" height="14" rx="7" fill="#eef2f6"/>
-      <circle cx="34" cy="172" r="15" fill="${body}"/>${L(62, 178, 128, 182, 30)}${L(80, 192, 118, 192, 9)}${L(132, 185, 208, 187, 18)}${L(208, 187, 214, 168, 10)}
-      ${dot(30, 192, 1)}${dot(70, 196, 2)}${dot(102, 199, 3)}${dot(134, 199, 4)}${dot(214, 196, 5)}`;
-    const seite = `<rect x="252" y="196" width="216" height="14" rx="7" fill="${mat}"/><rect x="254" y="178" width="44" height="18" rx="8" fill="#eef2f6"/>
-      <circle cx="276" cy="164" r="15" fill="${body}"/>${L(302, 172, 360, 176, 28)}<circle cx="374" cy="178" r="18" fill="${body}"/>${L(388, 182, 424, 184, 15)}${L(424, 184, 456, 188, 12)}
-      ${dot(276, 184, 1)}${dot(310, 191, 2)}${dot(374, 197, 3)}${dot(424, 196, 4)}${dot(456, 198, 5)}`;
-    const sitz = `<path d="M530 186h80M536 186v30M606 186v30M530 100v86" stroke="#c7d2de" stroke-width="7" stroke-linecap="round"/><rect x="612" y="214" width="50" height="7" rx="3.5" fill="${mat}"/>
-      <circle cx="556" cy="84" r="15" fill="${body}"/>${L(554, 106, 552, 166, 28)}${L(556, 172, 608, 172, 22)}${L(608, 172, 624, 206, 15)}${L(620, 210, 648, 210, 10)}${L(560, 122, 588, 144, 10)}
-      ${dot(540, 124, 1)}${dot(542, 180, 2)}${dot(570, 186, 3)}${dot(622, 216, 4)}`;
-    return `<svg viewBox="0 0 720 330" role="img" aria-label="Gefährdete Körperstellen in Rückenlage, Seitenlage und im Sitzen">
-      <rect width="720" height="330" fill="#fff"/>
-      ${title(120, "Rückenlage")}${title(360, "Seitenlage")}${title(600, "Sitzen")}
-      <g transform="translate(0 10)">${rueck}${seite}${sitz}</g>
-      ${legend(26, ["Hinterkopf", "Schulterblätter", "Ellbogen", "Kreuzbein (Sakrum)", "Fersen"])}
-      ${legend(266, ["Ohr", "Schulter", "Rollhügel (Trochanter)", "Knie, Innenseite", "Knöchel"])}
-      ${legend(506, ["Schulterblätter, Wirbelsäule", "Steissbein", "Sitzbeinhöcker", "Fersen"])}
-      <path d="M240 40v280M480 40v280" stroke="#e3e8ee" stroke-width="2"/>
-    </svg>`;
+    const F = "Atkinson Hyperlegible,sans-serif", D = "Plus Jakarta Sans,sans-serif", red = "#c0463b";
+    const IMG = "/assets/illustrations/dekubitus/";
+    /* Zeilen: Bild, Zuschnitt im Originalbild (Anzeigekoordinaten), Punkte, Titel, Legende */
+    const rows = [
+      { f: "rueckenlage", w: 1300, h: 506, box: [100, 480, 1900, 1180], dots: [[383, 720], [585, 830], [800, 872], [997, 835], [1712, 820]], t: "Rückenlage", l: ["Hinterkopf", "Schulterblätter", "Ellbogen", "Kreuzbein (Sakrum)", "Fersen"] },
+      { f: "seitenlage", w: 1300, h: 664, box: [100, 380, 1900, 1300], dots: [[413, 590], [528, 770], [944, 895], [1290, 670], [1592, 818]], t: "Seitenlage", l: ["Ohr", "Schulter", "Rollhügel (Trochanter)", "Knie, Innenseite", "Knöchel"] },
+      { f: "sitzen", w: 700, h: 758, box: [420, 100, 1620, 1400], dots: [[704, 570], [748, 832], [937, 933], [1283, 1277]], t: "Sitzen", l: ["Schulterblätter, Wirbelsäule", "Steissbein", "Sitzbeinhöcker", "Fersen"] }
+    ];
+    let y = 12, out = "";
+    rows.forEach((r, ri) => {
+      const ih = ri === 2 ? 210 : (ri === 0 ? 168 : 214), iw = ih * r.w / r.h, ix = ri === 2 ? 10 + (430 - iw) / 2 : 10;
+      const sw = ri === 2 ? iw : 430, sh = ri === 2 ? ih : 430 * r.h / r.w;
+      out += `<image href="${IMG}${r.f}.webp" x="${ix}" y="${y}" width="${sw}" height="${sh}" preserveAspectRatio="xMidYMid meet"/>`;
+      const [x0, y0, x1, y1] = r.box;
+      r.dots.forEach(([dx, dy], i) => {
+        const cx = ix + (dx - x0) / (x1 - x0) * sw, cy = y + (dy - y0) / (y1 - y0) * sh;
+        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10.5" fill="${red}" stroke="#fff" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy + 3.8).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="${D}">${i + 1}</text>`;
+      });
+      out += `<text x="470" y="${y + 24}" font-size="16" font-weight="800" fill="#1b2a3a" font-family="${D}">${r.t}</text>`;
+      out += r.l.map((t, i) => `<g transform="translate(470 ${y + 48 + i * 25})"><circle cx="9" cy="-5" r="9" fill="${red}"/><text x="9" y="-1.4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="${D}">${i + 1}</text><text x="26" y="0" font-size="13.5" fill="#1b2a3a" font-family="${F}">${t}</text></g>`).join("");
+      y += sh + 18;
+      if (ri < 2) out += `<path d="M10 ${y - 9}H710" stroke="#e3e8ee" stroke-width="2"/>`;
+    });
+    return `<svg viewBox="0 0 720 ${Math.round(y)}" role="img" aria-label="Gefährdete Körperstellen in Rückenlage, Seitenlage und im Sitzen"><rect width="720" height="${Math.round(y)}" fill="#fbf8f3"/>${out}</svg>`;
   },
   kategorien: () => {
     const F = "Atkinson Hyperlegible,sans-serif", D = "Plus Jakarta Sans,sans-serif";
-    const layers = [["Oberhaut", 56, 64, "#f6d9c4"], ["Lederhaut", 64, 96, "#efbfa6"], ["Fettgewebe", 96, 140, "#f7e4a6"], ["Muskel", 140, 184, "#d98f86"], ["Knochen", 184, 220, "#e6e2da"]];
-    const col = (x, k) => {
-      const w = 140, cx = x + w / 2;
-      let s = layers.map(([, y1, y2, f]) => `<rect x="${x}" y="${y1}" width="${w}" height="${y2 - y1}" fill="${f}"/>`).join("");
-      s += `<path d="M${x} 196c30-8 110-8 ${w} 0v24h-${w}z" fill="#cfc8bb"/>`;
-      const wound = "#b23b2c";
-      if (k === 1) s += `<rect x="${cx - 38}" y="56" width="76" height="22" rx="4" fill="#d9534f" opacity=".55"/><path d="M${cx - 38} 56h76" stroke="#1b2a3a" stroke-width="2"/>`;
-      if (k === 2) s += `<path d="M${cx - 34} 56c4 26 64 26 68 0z" fill="${wound}" opacity=".85"/><path d="M${cx - 34} 56c4 26 64 26 68 0" fill="none" stroke="#7a2318" stroke-width="2"/>`;
-      if (k === 3) s += `<path d="M${cx - 40} 56c2 72 78 72 80 0z" fill="${wound}" opacity=".88"/><path d="M${cx - 40} 56c2 72 78 72 80 0" fill="none" stroke="#7a2318" stroke-width="2"/>`;
-      if (k === 4) s += `<path d="M${cx - 44} 56c-2 150 90 150 88 0z" fill="${wound}" opacity=".9"/><path d="M${cx - 44} 56c-2 150 90 150 88 0" fill="none" stroke="#7a2318" stroke-width="2"/><ellipse cx="${cx}" cy="198" rx="22" ry="8" fill="#f3efe7" stroke="#7a2318" stroke-width="1.5"/>`;
-      s += `<rect x="${x}" y="56" width="${w}" height="164" fill="none" stroke="#c7d2de" stroke-width="1.5"/>`;
-      const cap = { 1: ["Nicht wegdrückbare", "Rötung, Haut intakt"], 2: ["Teilverlust der Haut,", "Blase oder flache Wunde"], 3: ["Alle Hautschichten weg,", "Fettgewebe sichtbar"], 4: ["Knochen, Sehne oder", "Muskel liegen frei"] }[k];
-      s += `<text x="${cx}" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#1b2a3a" font-family="${D}">Kategorie ${k}</text>`;
-      s += cap.map((t, i) => `<text x="${cx}" y="${244 + i * 17}" text-anchor="middle" font-size="12.5" fill="#1b2a3a" font-family="${F}">${t}</text>`).join("");
-      return s;
-    };
-    const labels = layers.map(([t, y1, y2]) => `<text x="88" y="${(y1 + y2) / 2 + 4}" text-anchor="end" font-size="12" fill="#5d6b7a" font-family="${F}">${t}</text>`).join("");
-    return `<svg viewBox="0 0 720 290" role="img" aria-label="Dekubitus Kategorie 1 bis 4 im Hautschnitt">
-      <rect width="720" height="290" fill="#fff"/>${labels}${col(96, 1)}${col(252, 2)}${col(408, 3)}${col(564, 4)}
-    </svg>`;
+    const ix = 86, iw = 628, ih = iw * 506 / 1300, iy = 40;
+    const X = d => ix + (d - 50) / 1900 * iw, Y = d => iy + (d - 380) / 740 * ih;
+    const labels = [["Oberhaut", 612], ["Lederhaut", 745], ["Fettgewebe", 862], ["Muskel", 972], ["Knochen", 1075]];
+    const caps = [["Nicht wegdrückbare", "Rötung, Haut intakt"], ["Teilverlust der Haut,", "Blase oder flache Wunde"], ["Alle Hautschichten weg,", "Fettgewebe sichtbar"], ["Knochen, Sehne oder", "Muskel liegen frei"]];
+    const centers = [285, 760, 1237, 1714];
+    let o = `<image href="/assets/illustrations/dekubitus/kategorien.webp" x="${ix}" y="${iy}" width="${iw}" height="${ih.toFixed(1)}"/>`;
+    o += labels.map(([t, d]) => `<text x="${ix - 8}" y="${(Y(d) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#5d6b7a" font-family="${F}">${t}</text>`).join("");
+    centers.forEach((c, i) => {
+      const cx = X(c).toFixed(1);
+      o += `<text x="${cx}" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#1b2a3a" font-family="${D}">Kategorie ${i + 1}</text>`;
+      o += caps[i].map((t, j) => `<text x="${cx}" y="${(iy + ih + 22 + j * 17).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="#1b2a3a" font-family="${F}">${t}</text>`).join("");
+    });
+    const H = Math.round(iy + ih + 64);
+    return `<svg viewBox="0 0 720 ${H}" role="img" aria-label="Dekubitus Kategorie 1 bis 4 im Hautschnitt"><rect width="720" height="${H}" fill="#fbf8f3"/>${o}</svg>`;
   }
 };
 
@@ -4971,7 +4966,7 @@ const RL = (() => {
   };
   return { essen, inj };
 })();
-Object.assign(FIG, { kategorien: DK.kat, injektionsstellen: RL.inj });
+Object.assign(FIG, { injektionsstellen: RL.inj });
 Object.assign(FIG, {
   normwerte: () => {
     const rows = [
