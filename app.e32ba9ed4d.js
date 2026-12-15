@@ -3370,14 +3370,15 @@ Object.assign(FIG, {
     </svg>`;
   },
   virchow: () => {
-    const corner = (x, y, title, l1, l2) => `<circle cx="${x}" cy="${y}" r="42" fill="#fff" stroke="${NV}" stroke-width="3"/>${T(x, y + 64, title, { s: 14, w: 800, c: NV, f: FD })}${T(x, y + 82, l1, { s: 12, c: "#5b6878" })}${T(x, y + 98, l2, { s: 12, c: "#5b6878" })}`;
-    return `<svg viewBox="0 0 720 350" role="img" aria-label="Virchow-Trias und Muskelpumpe"><rect width="720" height="350" fill="#fbf8f3"/><g transform="translate(0 22)">
-      <path d="M200 58L80 222H320Z" fill="${SF}" stroke="${LN}" stroke-width="4" stroke-linejoin="round"/>${T(200, 168, "Thrombose", { s: 15, w: 800, c: RD, f: FD })}<circle cx="200" cy="186" r="7" fill="${RD}"/>
-      ${corner(200, 58, "", "", "")}<path d="M180 52h40M180 64h40" stroke="${NV}" stroke-width="3"/><path d="M186 58h28" stroke="${NV}" stroke-width="2" stroke-dasharray="2 5"/>${T(200, 4, "Langsamer Blutfluss", { s: 13.5, w: 800, c: NV, f: FD })}
-      ${corner(80, 222, "Gefässwand", "geschädigt, z. B.", "nach Operation")}<path d="M60 216c10-4 14 6 22 2s12-8 20-2" fill="none" stroke="${NV}" stroke-width="3"/><path d="M78 226l6 8" stroke="${RD}" stroke-width="3"/>
-      ${corner(320, 222, "Gerinnbarkeit", "erhöht, z. B. bei", "Flüssigkeitsmangel")}<circle cx="310" cy="216" r="7" fill="${RD}"/><circle cx="326" cy="226" r="6" fill="${RD}"/><circle cx="318" cy="210" r="5" fill="${RD}" opacity=".7"/>
-      </g>
-      </g><g><path d="M440 20v310" stroke="${LN}" stroke-width="2"/>
+    const v = gimg("thrombose-virchow", 10, 10, 420, 262);
+    const P = (fx, fy) => gpt(v, fx, fy);
+    const [tx, ty] = P(.625, .253), [lx, ly] = P(.2775, .917), [rx, ry] = P(.725, .917), [cx, cy] = P(.5, .575);
+    const lab = (x, y, t1, l1, l2) => T(x, y, t1, { s: 14, w: 800, c: NV, f: FD }) + T(x, y + 17, l1, { s: 12, c: "#5b6878" }) + (l2 ? T(x, y + 33, l2, { s: 12, c: "#5b6878" }) : "");
+    return `<svg viewBox="0 0 720 350" role="img" aria-label="Virchow-Trias und Muskelpumpe"><rect width="720" height="350" fill="#fbf8f3"/>${v.svg}
+      ${T(tx + 12, ty - 4, "Langsamer", { a: "start", s: 14, w: 800, c: NV, f: FD })}${T(tx + 12, ty + 14, "Blutfluss", { a: "start", s: 14, w: 800, c: NV, f: FD })}
+      ${T(cx, cy + 36, "Thrombose", { s: 13.5, w: 800, c: RD, f: FD })}
+      ${lab(lx, ly + 22, "Gefässwand", "geschädigt, z. B.", "nach Operation")}${lab(rx, ry + 22, "Gerinnbarkeit", "erhöht, z. B. bei", "Flüssigkeitsmangel")}
+      <g><path d="M440 20v310" stroke="${LN}" stroke-width="2"/>
       ${T(590, 26, "Muskelpumpe", { s: 15, w: 800, c: NV, f: FD })}${(() => {
         const m = gimg("thrombose-muskelpumpe", 470, 40, 240, 276), [vx, vy] = gpt(m, .455, .09), [wx, wy] = gpt(m, .4, .43);
         return m.svg + `<path d="M${vx.toFixed(1)} ${(vy + 14).toFixed(1)}v-24" stroke="${GR}" stroke-width="4"/><path d="M${(vx - 8).toFixed(1)} ${(vy - 2).toFixed(1)}l8-10 8 10" fill="none" stroke="${GR}" stroke-width="4" stroke-linejoin="round"/>` + T(vx + 14, vy + 2, "zum Herzen", { a: "start", s: 12.5, w: 700, c: GR }) + GLN(wx, wy, 466, wy, "#5b6878") + T(462, wy + 4, "Wade", { a: "end", s: 12.5, c: "#5b6878" });
@@ -4404,7 +4405,7 @@ const GLYPH = {
 /* Szenen aus unDraw (frei nutzbar), in der Pflegepedia-Palette umgefärbt */
 /* Szenen für die Nugget-Karten und -Köpfe: Gemini-Illustrationen (flach, Pflegepedia-Palette), photo: true = ganze Fläche in Seitenfarbe */
 /* Gemini-Illustrationen in Schemafiguren (Text und Nummern liegen als Vektor darüber) */
-const GI = {"bls-kompressionen":[1100,721,0.08,0.12,0.95,0.88],"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95]};
+const GI = {"thrombose-virchow":[1100,954,0.12,0.06,0.88,0.94],"bls-kompressionen":[1100,721,0.08,0.12,0.95,0.88],"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95]};
 const gimg = (n, x, y, w, h) => {
   const [iw, ih] = GI[n], s = Math.min(w / iw, h / ih), dw = iw * s, dh = ih * s, dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
   return { x: dx, y: dy, w: dw, h: dh, c: GI[n].slice(2), svg: `<image href="/assets/illustrations/nuggets/${n}.webp" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}"/>` };
