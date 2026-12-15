@@ -14,6 +14,8 @@
 // Datenschutz: keine Konten, keine Namen, keine E-Mails. IP-Adressen werden
 // nur gehasht und nur für die Sperre nach Fehlversuchen kurz gespeichert.
 
+import { DEMO_HTML } from "./demo.js";
+
 const SESSION_HOURS = 8;
 const MAX_FAILS = 5;
 const LOCK_SECONDS = 15 * 60;
@@ -123,6 +125,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: headers(env) });
+    if (url.pathname === "/" && request.method === "GET") {
+      return new Response(DEMO_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });
+    }
     if (url.pathname === "/api/login" && request.method === "POST") return login(request, env);
     if (url.pathname === "/api/nuggets" && request.method === "GET") return nuggets(request, env);
     if (url.pathname === "/api/logout" && request.method === "POST") {
