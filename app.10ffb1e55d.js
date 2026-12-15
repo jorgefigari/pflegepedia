@@ -5234,7 +5234,7 @@ const ANIM = {
     show(0); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { c.textContent = "30"; return; }
     let raf = 0, t0 = 0, vis = false; const total = 30 * T + 2.5;
     const tick = now => { if (!document.body.contains(el)) return; if (!vis) { raf = 0; return; } if (!t0) t0 = now; const t = ((now - t0) / 1000) % total;
-      if (t >= 30 * T) { show(0); c.textContent = "2"; l.textContent = "Beatmungen"; el.classList.add("breath"); } else { show(Math.floor(((t % T) / T) * N)); c.textContent = Math.min(30, Math.floor(t / T) + 1); l.textContent = "Kompressionen"; el.classList.remove("breath"); }
+      if (t >= 30 * T) { show(0); c.textContent = "2"; l.textContent = "Beatmungen"; el.classList.add("breath"); } else { show((Math.floor(((t % T) / T) * N) + 11) % N); c.textContent = Math.min(30, Math.floor(t / T) + 1); l.textContent = "Kompressionen"; el.classList.remove("breath"); }
       raf = requestAnimationFrame(tick); };
     const run = on => { vis = on; if (on && !raf) { t0 = 0; raf = requestAnimationFrame(tick); } };
     if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => run(e.isIntersecting)), { threshold: .2 }).observe(el); else run(true); } })
