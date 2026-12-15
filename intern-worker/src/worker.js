@@ -52,10 +52,12 @@ async function makeSession(env, instId) {
 }
 
 async function readSession(env, request) {
+  const auth = request.headers.get("Authorization") || "";
   const cookie = request.headers.get("Cookie") || "";
   const m = cookie.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
-  if (!m) return null;
-  const parts = m[1].split(".");
+  const raw = auth.startsWith("Bearer ") ? auth.slice(7) : m && m[1];
+  if (!raw) return null;
+  const parts = raw.split(".");
   if (parts.length !== 3) return null;
   const [instId, exp, sig] = parts;
   if (!/^[a-z0-9-]+$/.test(instId) || Number(exp) < Date.now() / 1000) return null;
@@ -70,7 +72,7 @@ function headers(env, extra = {}) {
     "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN,
     "Access-Control-Allow-Credentials": "true",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "X-Robots-Tag": "noindex, nofollow",
     Vary: "Origin",
     ...extra,
@@ -104,7 +106,7 @@ async function login(request, env) {
   }
 
   const session = await makeSession(env, inst.id);
-  return json(env, 200, { institution: inst.name }, { "Set-Cookie": cookieHeader(session, SESSION_HOURS * 3600) });
+  return json(env, 200, { institution: inst.name, token: session }, { "Set-Cookie": cookieHeader(session, SESSION_HOURS * 3600) });
 }
 
 async function nuggets(request, env) {

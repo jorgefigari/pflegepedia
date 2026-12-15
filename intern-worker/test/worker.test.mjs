@@ -68,3 +68,12 @@ test("nach 5 Fehlversuchen gesperrt, auch mit richtigem Code", async () => {
   const other = await login(env, CODE, "9.9.9.9");
   assert.equal(other.status, 200, "andere IP nicht betroffen");
 });
+
+test("Sitzung funktioniert auch per Authorization-Header (für die Hauptseite)", async () => {
+  const env = makeEnv();
+  const { token } = await (await login(env, CODE)).json();
+  const r = await worker.fetch(req("/api/nuggets", { headers: { Authorization: "Bearer " + token } }), env);
+  assert.equal(r.status, 200);
+  const bad = await worker.fetch(req("/api/nuggets", { headers: { Authorization: "Bearer x.1.y" } }), env);
+  assert.equal(bad.status, 401);
+});
