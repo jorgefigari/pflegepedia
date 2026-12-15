@@ -1,5 +1,5 @@
 /* Pflegepedia Service Worker: macht besuchte Seiten offline verfügbar und lädt wiederkehrende Dateien aus dem Speicher. */
-const VERSION = "pp-v1";
+const VERSION = "pp-v2";
 const CORE = ["/", "/lernpfade/", "/manifest.webmanifest", "/icons/favicon.svg", "/icons/icon-192.png",
   "/fonts/newsreader-latin-500-normal.woff2", "/fonts/newsreader-latin-500-italic.woff2", "/fonts/newsreader-latin-600-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
