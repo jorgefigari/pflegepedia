@@ -1830,10 +1830,10 @@ const NUGGETS = [
     src: "Resuscitation Council UK, The ABCDE Approach; European Resuscitation Council Guidelines 2025; Thim T. et al.: Initial assessment and treatment with the ABCDE approach, International Journal of General Medicine (2012); Stiftung Patientensicherheit Schweiz"
   },
   {
-    id: "notfall-erkennen", topic: "Notfälle", levels: ["AGS"], min: 7,
+    id: "notfall-erkennen", topic: "Notfälle", levels: ["AGS","FaGe","HF"], min: 7,
     title: "Notfall erkennen und Hilfe holen",
     teaser: "Woran du merkst, dass etwas nicht stimmt, wen du wie alarmierst und was du tust, bis Hilfe da ist.",
-    lead: "Ein Notfall kommt selten mit Ankündigung. Oft bist du als AGS die erste Person im Zimmer. Du musst nicht alles wissen und nicht alles können. Deine wichtigste Aufgabe ist: die Veränderung bemerken, sofort Hilfe holen und bei der Person bleiben.",
+    lead: "Ein Notfall kommt selten mit Ankündigung. Oft bist du als Lernende oder Lernender die erste Person im Zimmer. Du musst nicht alles wissen und nicht alles können. Deine wichtigste Aufgabe ist: die Veränderung bemerken, sofort Hilfe holen und bei der Person bleiben.",
     theory: [
       { h: "Schauen, denken, handeln", fig: "notfallablauf", figcap: "Die drei Schritte der Ersten Hilfe. Auch erfahrene Fachpersonen gehen so vor.",
         list: ["Schauen: Was ist passiert? Gibt es eine Gefahr für dich oder andere?", "Denken: Ist das ein Notfall? Wen brauche ich jetzt?", "Handeln: Hilfe rufen, bei der Person bleiben, das Nötigste tun"] },
@@ -1857,7 +1857,9 @@ const NUGGETS = [
     merke: "Du musst einen Notfall nicht allein lösen. Du musst ihn bemerken und sofort Hilfe holen.",
     facts: ["In der Schweiz erreichst du die Sanität über 144, die Polizei über 117, die Feuerwehr über 118 und Tox Info Suisse über 145.", "Die Notrufnummer 112 funktioniert in ganz Europa, auch in der Schweiz.", "Die Notrufzentrale kann dich am Telefon Schritt für Schritt anleiten, zum Beispiel bei der Herzdruckmassage."],
     comp: {
-      AGS: { do: ["Alarmzeichen erkennen und sofort melden", "Hilfe holen nach Betriebsregel oder über 144", "Bei der Person bleiben, beruhigen und beobachten", "Erste Hilfe leisten, so wie du sie gelernt hast", "Material bringen und das Team unterstützen", "Beobachtungen nach Auftrag dokumentieren"], no: ["Medikamente geben", "Allein entscheiden, dass «es schon nicht so schlimm ist»", "Die Person allein lassen, um selbst Material zu holen, wenn du jemanden rufen kannst"] }
+      AGS: { do: ["Alarmzeichen erkennen und sofort melden", "Hilfe holen nach Betriebsregel oder über 144", "Bei der Person bleiben, beruhigen und beobachten", "Erste Hilfe leisten, so wie du sie gelernt hast", "Material bringen und das Team unterstützen", "Beobachtungen nach Auftrag dokumentieren"], no: ["Medikamente geben", "Allein entscheiden, dass «es schon nicht so schlimm ist»", "Die Person allein lassen, um selbst Material zu holen, wenn du jemanden rufen kannst"] },
+      FaGe: { do: ["Veränderungen früh erkennen, einordnen und sofort Hilfe holen", "Alarmieren nach Betriebsregel oder über 144 und das Notfallteam einweisen", "Bis Hilfe kommt: bei der Person bleiben, Vitalzeichen erheben, Sofortmassnahmen nach Standard", "Mit SBAR informieren: Situation, Hintergrund, Beurteilung, Empfehlung", "Beobachtungen und Massnahmen mit Uhrzeit dokumentieren", "Lernende anleiten und nach dem Notfall zur Nachbesprechung anregen"], no: ["Eine medizinische Diagnose stellen", "Medikamente ohne ärztliche Verordnung geben", "Allein entscheiden, dass «es schon nicht so schlimm ist»"] },
+      HF: { do: ["Die Situation einschätzen, priorisieren und die nötige Hilfe gezielt aufbieten", "Das Team bis zum Eintreffen des Notfallteams koordinieren und Aufgaben verteilen", "Verschlechterungen früh erkennen und die Überwachung planen", "Die Übergabe an das Notfallteam strukturiert mit SBAR machen", "Nachbesprechung anregen und Belastung im Team ansprechen"], no: ["Als Studierende HF: Entscheide und Massnahmen nach Ausbildungsstand mit der diplomierten Fachperson absprechen"] }
     },
     quiz: {
       AGS: [
@@ -1866,13 +1868,27 @@ const NUGGETS = [
         ["Was gehört in eine Notfallmeldung?", ["Nur der Name und das Alter der Person", "Wer, wo, was passiert ist, wie es jetzt geht", "Die ganze Krankengeschichte und alle Medikamente"], 1, "Kurz und klar."],
         ["Bis Hilfe kommt, möchte die Person etwas trinken. Was ist richtig?", ["Ein grosses Glas Wasser, das beruhigt", "Nichts geben und ruhig erklären warum", "Einen Kaffee, damit sie wach bleibt"], 1, "Vielleicht braucht sie eine Untersuchung oder Operation, oder sie kann sich verschlucken."],
         ["Du hast ein komisches Gefühl bei einer Bewohnerin, kannst es aber nicht genau erklären. Was tust du?", ["Nichts sagen, ich bin mir nicht sicher", "Es der Fachperson sagen und beschreiben", "Bis zum Schichtwechsel warten und beobachten"], 1, "Lieber einmal zu viel melden."]
+      ],
+      FaGe: [
+        ["Du findest eine Bewohnerin blass, kaltschweissig und schwindlig. Was tust du zuerst?", ["Alle Vitalzeichen messen und erst danach Hilfe holen", "Hilfe holen, bei ihr bleiben und dann die Vitalzeichen erheben", "Sie kurz allein lassen und die Ärztin suchen"], 1, "Hilfe zuerst, die Person bleibt nicht allein. Dann beobachtest du strukturiert."],
+        ["Du informierst die Ärztin telefonisch über eine Verschlechterung. Wie gehst du vor?", ["Zuerst ausführlich den Hintergrund erzählen", "SBAR: Situation, Hintergrund, Beurteilung, Empfehlung", "Nur sagen, dass es dringend ist"], 1, "SBAR macht die Meldung kurz, vollständig und handlungsorientiert."],
+        ["Eine Person mit plötzlicher Verschlechterung hat Durst. Was gilt?", ["Kleine Schlucke Wasser sind unproblematisch", "Nichts geben, bis es ärztlich geklärt ist", "Ein süsses Getränk geben"], 1, "Es kann eine Untersuchung oder Operation nötig sein, oder die Person kann sich verschlucken."],
+        ["Wann wählst du direkt 144?", ["Immer zuerst, noch vor dem internen Alarm", "Ausserhalb des Betriebs oder wenn intern niemand kommt", "Nur nach Rücksprache mit der Leitung"], 1, "Im Betrieb gilt zuerst die interne Notfallregel."],
+        ["Eine Lernende war beim Notfall dabei und ist sehr aufgewühlt. Was tust du?", ["Nichts, das gehört zum Beruf", "Sie ansprechen, Raum zum Reden geben und eine Nachbesprechung anregen", "Sie sofort nach Hause schicken"], 1, "Notfälle können belasten, auch wenn alles gut ausgeht."]
+      ],
+      HF: [
+        ["Mehrere Personen stehen im Zimmer, niemand führt. Was tust du?", ["Alle Massnahmen selbst übernehmen", "Aufgaben klar verteilen: alarmieren, Material holen, bei der Person bleiben, dokumentieren", "Abwarten, bis das Notfallteam übernimmt"], 1, "Klare Aufgaben verhindern Doppelspurigkeit und Lücken."],
+        ["Eine Patientin wirkt «anders als sonst», die Vitalzeichen sind noch im Normbereich. Wie beurteilst du das?", ["Normale Werte schliessen eine Verschlechterung aus", "Das Gefühl ernst nehmen, engmaschig überwachen und die Fachperson informieren", "Warten, bis ein Wert abweicht"], 1, "Das Gefühl erkennt Veränderungen oft früher als einzelne Werte."],
+        ["Was gehört in die Empfehlung (R) deiner SBAR-Meldung?", ["Eine konkrete Bitte, zum Beispiel eine sofortige ärztliche Beurteilung", "Die ganze Krankengeschichte", "Eine Diagnose"], 0, "Die Empfehlung sagt klar, was du von der Person am Telefon brauchst."],
+        ["Eine Kollegin ruft: «Frau M. reagiert nicht!» Was prüfst du zuerst?", ["Den Blutdruck", "Reagiert sie? Atmet sie normal?", "Zuerst die Angehörigen informieren"], 1, "Diese zwei Fragen bestimmen den weiteren Weg."],
+        ["Wozu dient die Nachbesprechung nach einem Notfall?", ["Um Schuldige zu finden", "Um Abläufe zu lernen, Belastung aufzufangen und Verbesserungen abzuleiten", "Nur zur Dokumentation"], 1, "Eine Nachbesprechung macht das Team beim nächsten Mal sicherer."]
       ]
     },
     transfer: "Finde heraus, wie bei dir im Betrieb ein Notfall alarmiert wird: Welche Nummer, welcher Knopf, wo steht der Notfallwagen? Schreib es dir auf.",
     src: "Schweizerischer Samariterbund, Erste Hilfe; Interverband für Rettungswesen (IVR); Bildungsverordnung AGS EBA (SBFI)"
   },
   {
-    id: "atemnot", topic: "Notfälle", levels: ["AGS"], min: 7,
+    id: "atemnot", topic: "Notfälle", levels: ["AGS","FaGe","HF"], min: 7,
     title: "Atemnot (Dyspnoe)",
     teaser: "Atemnot erkennen, die Person richtig lagern und beruhigen und wissen, wann es sofort Hilfe braucht.",
     lead: "Atemnot ist für Betroffene eines der schlimmsten Gefühle überhaupt. Sie macht Angst, und Angst macht die Atmung noch schneller. Wenn du ruhig bleibst, richtig lagerst und sofort Hilfe holst, hilfst du der Person schon sehr.",
@@ -1892,7 +1908,9 @@ const NUGGETS = [
     merke: "Wer schlecht Luft bekommt, wird nie flach hingelegt.",
     facts: ["Eine gesunde erwachsene Person atmet in Ruhe etwa 12 bis 20 Mal pro Minute.", "Die Lippenbremse hält die kleinen Atemwege länger offen. So kann mehr verbrauchte Luft entweichen.", "Atemnot und Angst verstärken sich gegenseitig. Deine Ruhe überträgt sich auf die Person."],
     comp: {
-      AGS: { do: ["Zeichen von Atemnot erkennen und sofort melden", "Hilfe holen und bei der Person bleiben", "Atemerleichternd lagern und beruhigen", "Lippenbremse anleiten", "Atmung zählen und beobachten nach Auftrag"], no: ["Sauerstoff einstellen oder verändern", "Medikamente oder Notfallsprays verabreichen", "Die Person flach lagern"] }
+      AGS: { do: ["Zeichen von Atemnot erkennen und sofort melden", "Hilfe holen und bei der Person bleiben", "Atemerleichternd lagern und beruhigen", "Lippenbremse anleiten", "Atmung zählen und beobachten nach Auftrag"], no: ["Sauerstoff einstellen oder verändern", "Medikamente oder Notfallsprays verabreichen", "Die Person flach lagern"] },
+      FaGe: { do: ["Atemnot erkennen und einschätzen: Atemfrequenz, Sättigung, Hautfarbe, Atemhilfsmuskulatur", "Atemerleichternd lagern, Lippenbremse anleiten und beruhigen", "Sauerstoff nach ärztlicher Verordnung oder Notfallstandard verabreichen und die Sättigung überwachen", "Fachperson oder Notfallteam früh beiziehen und mit SBAR informieren", "Verlauf und Massnahmen dokumentieren"], no: ["Sauerstoff ohne Verordnung oder Notfallstandard verändern", "Medikamente ohne ärztliche Verordnung verabreichen", "Eine Diagnose zur Ursache stellen"] },
+      HF: { do: ["Atemnot einschätzen, den Schweregrad beurteilen und mögliche Ursachen eingrenzen", "Massnahmen priorisieren und die Überwachung planen: Atemfrequenz, Sättigung, Bewusstsein", "Den ärztlichen Dienst früh mit SBAR beiziehen", "Verordnete Sauerstofftherapie überwachen und die Wirkung beurteilen", "Betroffene und Angehörige beruhigen und anleiten"], no: ["Als Studierende HF: Sauerstoff und Medikamente nur nach Verordnung und unter Aufsicht"] }
     },
     quiz: {
       AGS: [
@@ -1901,13 +1919,27 @@ const NUGGETS = [
         ["Wie geht die Lippenbremse?", ["Schnell durch den Mund ein- und ausatmen", "Nase ein, langsam durch lockere Lippen aus", "Tief einatmen und die Luft lange anhalten"], 1, "Das langsame Ausatmen hält die Atemwege offen."],
         ["Ein Bewohner mit Sauerstoff hat Atemnot. Darfst du den Sauerstoff höher stellen?", ["Ja, mehr Sauerstoff hilft immer", "Nein. Fachperson holen, Schlauch prüfen", "Ja, wenn er ausdrücklich darum bittet"], 1, "Sauerstoff ist ein Medikament und wird ärztlich verordnet."],
         ["Eine Person mit starker Atemnot wird plötzlich sehr ruhig und schläfrig. Was bedeutet das?", ["Ein gutes Zeichen, es geht ihr besser", "Ein gefährliches Alarmzeichen: sofort melden", "Sie ist erschöpft, ich lasse sie schlafen"], 1, "Erschöpfung oder zu viel Kohlendioxid machen schläfrig."]
+      ],
+      FaGe: [
+        ["Ein Patient hat Atemnot und eine Sättigung von 87 %. Sauerstoff ist verordnet. Was tust du?", ["Oberkörper hoch, Hilfe holen, Sauerstoff nach Verordnung geben und die Sättigung überwachen", "Ihn flach lagern, damit er sich erholt", "In 30 Minuten nochmals messen"], 0, "Atemnot ist ein Notfall: lagern, Hilfe holen, verordneten Sauerstoff geben."],
+        ["Warum passt du Sauerstoff nicht selbständig an?", ["Weil Sauerstoff ein Medikament ist, das bei manchen Lungenkrankheiten auch schaden kann", "Weil das Material teuer ist", "Weil Sauerstoff nie wirkt"], 0, "Sauerstoff wird ärztlich verordnet."],
+        ["Welches Zeichen ist bei starker Atemnot besonders alarmierend?", ["Die Person wird plötzlich ruhig und schläfrig", "Die Person sitzt aufrecht", "Die Person hustet"], 0, "Das kann Erschöpfung oder zu viel Kohlendioxid bedeuten."],
+        ["Warum hilft die Lippenbremse?", ["Sie hält die kleinen Atemwege beim Ausatmen länger offen", "Sie erhöht den Sauerstoffgehalt der Luft", "Sie senkt den Blutdruck"], 0, "So kann verbrauchte Luft besser entweichen."],
+        ["Wie meldest du die Atemnot der Ärztin?", ["«Es geht ihm schlecht.»", "SBAR mit Atemfrequenz, Sättigung, Hautfarbe und klarer Bitte", "Erst nach 30 Minuten, wenn es nicht besser wird"], 1, "Messwerte und eine klare Bitte machen die Meldung wirksam."]
+      ],
+      HF: [
+        ["Ein Patient mit Herzinsuffizienz hat nachts plötzlich Atemnot, brodelnde Atemgeräusche und ist unruhig. Woran denkst du?", ["An eine harmlose Erkältung", "An eine Lungenstauung durch das schwache Herz: Oberkörper hoch und sofort ärztlich melden", "An Angst, die von selbst vergeht"], 1, "Das ist ein Notfall, der rasch behandelt werden muss."],
+        ["Warum ist die Atemfrequenz ein wichtiger Warnwert?", ["Sie ändert sich bei Verschlechterung oft früh", "Sie ist weniger aussagekräftig als die Temperatur", "Sie ändert sich nur bei Lungenkrankheiten"], 0, "Die Atemfrequenz wird oft zu wenig gemessen."],
+        ["Eine Patientin mit Atemnot wird ruhiger, atmet nur noch 8 Mal pro Minute und ist schläfrig. Was bedeutet das?", ["Es geht ihr besser", "Gefahr durch Erschöpfung: sofort als Notfall melden", "Sie schläft sich gesund"], 1, "Eine sinkende Atemfrequenz mit Schläfrigkeit ist ein Alarmzeichen."],
+        ["Was hilft bei der Angst, die Atemnot verstärkt?", ["Viele Fragen zur Vorgeschichte stellen", "Ruhige Präsenz, kurze klare Anweisungen, langsames Mitatmen", "Das Zimmer verlassen, damit sich die Person beruhigt"], 1, "Deine Ruhe überträgt sich auf die Person."],
+        ["Als Studierende HF möchtest du den Sauerstoff erhöhen. Was gilt?", ["Selbständig erhöhen, es kann nicht schaden", "Nach Verordnung oder Notfallstandard und in Absprache mit der Fachperson", "Nie Sauerstoff verabreichen"], 1, "Sauerstoff ist ein Medikament."]
       ]
     },
     transfer: "Üb die Lippenbremse selbst, bis du sie einfach und ruhig erklären kannst. Frag auf deiner Station, wer Sauerstoff bekommt und was du dabei kontrollieren sollst.",
     src: "Lungenliga Schweiz, Atemtechniken; Schweizerischer Samariterbund, Erste Hilfe; Bildungsverordnung AGS EBA (SBFI)"
   },
   {
-    id: "blutung", topic: "Notfälle", levels: ["AGS"], min: 7,
+    id: "blutung", topic: "Notfälle", levels: ["AGS","FaGe","HF"], min: 7,
     title: "Akute Blutung",
     teaser: "Starke Blutungen stoppen, Nasenbluten richtig behandeln und versteckte Blutungen erkennen.",
     lead: "Eine Blutung sieht oft schlimmer aus, als sie ist. Manche Blutungen sind aber lebensgefährlich, und einige sieht man gar nicht von aussen. Mit Druck, ein paar einfachen Handgriffen und schneller Meldung kannst du viel bewirken.",
@@ -1935,7 +1967,9 @@ const NUGGETS = [
     merke: "Druck stoppt Blut. Drücke fest und lass nicht zu früh los.",
     facts: ["Ein Erwachsener hat etwa 5 bis 6 Liter Blut. Schon ein Verlust von etwa einem Liter kann gefährlich werden.", "Wenig Blut sieht auf dem Boden oder auf einem Tuch nach viel mehr aus, als es ist. Deshalb gilt: ruhig bleiben und handeln.", "Der Kopf nach hinten bei Nasenbluten ist ein alter Fehler. Das Blut fliesst in den Rachen und kann Übelkeit auslösen."],
     comp: {
-      AGS: { do: ["Mit Handschuhen Erste Hilfe bei Blutungen leisten: Druck, hochhalten, Druckverband", "Nasenbluten richtig versorgen", "Zeichen von Schock und versteckten Blutungen erkennen und sofort melden", "Ausscheidungen mit Blut aufbewahren und zeigen"], no: ["Wunden selbst beurteilen und entscheiden, dass keine Behandlung nötig ist", "Fremdkörper aus Wunden ziehen", "Blutverdünner weglassen oder Medikamente geben"] }
+      AGS: { do: ["Mit Handschuhen Erste Hilfe bei Blutungen leisten: Druck, hochhalten, Druckverband", "Nasenbluten richtig versorgen", "Zeichen von Schock und versteckten Blutungen erkennen und sofort melden", "Ausscheidungen mit Blut aufbewahren und zeigen"], no: ["Wunden selbst beurteilen und entscheiden, dass keine Behandlung nötig ist", "Fremdkörper aus Wunden ziehen", "Blutverdünner weglassen oder Medikamente geben"] },
+      FaGe: { do: ["Starke Blutungen stoppen: Druck, Hochhalten, Druckverband", "Schockzeichen erkennen, lagern, zudecken und sofort melden", "Vitalzeichen erheben und den Verlauf beobachten", "Versteckte Blutungen erkennen und Ausscheidungen mit Blut zeigen", "Bei Blutverdünnern jede Blutung und jeden Sturz mit SBAR melden"], no: ["Fremdkörper aus Wunden ziehen", "Blutverdünner selbst absetzen oder Medikamente ohne Verordnung geben", "Die Ursache einer Blutung medizinisch beurteilen"] },
+      HF: { do: ["Das Blutungsrisiko einschätzen, auch unter Blutverdünnern", "Schweregrad und Schockzeichen beurteilen und Massnahmen priorisieren", "Ärztlichen Dienst und Notfallteam rechtzeitig aufbieten", "Die Überwachung planen: Vitalzeichen, Blutverlust, Bewusstsein", "Das Team anleiten und die Massnahmen dokumentieren"], no: ["Als Studierende HF: Entscheide zu Medikamenten wie Blutverdünnern nur nach ärztlicher Anordnung"] }
     },
     quiz: {
       AGS: [
@@ -1944,13 +1978,27 @@ const NUGGETS = [
         ["Wie behandelst du Nasenbluten?", ["Kopf nach hinten legen, damit kein Blut läuft", "Kopf nach vorne, Nasenflügel 10 Minuten zudrücken", "Flach hinlegen und die Nase kühlen"], 1, "Blut soll nicht in den Rachen fliessen."],
         ["Eine Bewohnerin hat schwarzen, glänzenden Stuhl. Was tust du?", ["Das ist normal nach Eisentabletten", "Sofort melden, Stuhl aufbewahren", "Am nächsten Tag nochmals beobachten"], 1, "Teerstuhl kann eine Blutung im Magen oder Darm bedeuten."],
         ["Nach einem Sturz hat ein Bewohner nur eine kleine Schürfung. Er nimmt Blutverdünner. Was gilt?", ["Nicht melden, es ist ja klein", "Sturz und Verletzung immer melden", "Selbst einen Verband machen und vergessen"], 1, "Mit Blutverdünnern können auch innere Blutungen entstehen."]
+      ],
+      FaGe: [
+        ["Ein Bewohner blutet stark aus einer Wunde am Unterarm. Was tust du?", ["Handschuhe, direkter Druck, Arm hochhalten, Hilfe rufen", "Die Wunde auswaschen, dann ein Pflaster kleben", "Eine Binde locker umwickeln und abwarten"], 0, "Druck stoppt die Blutung."],
+        ["Nach einer Blutung hat ein Patient Puls 120, Blutdruck 90/60 mmHg und kalte, feuchte Haut. Was bedeutet das?", ["Das ist normal nach Aufregung", "Hinweis auf einen Schock: flach lagern, zudecken, sofort melden", "Er hat zu wenig getrunken"], 1, "Schockzeichen sind ein Notfall."],
+        ["Eine Patientin unter Blutverdünner hat schwarzen, glänzenden Stuhl. Was tust du?", ["Sofort melden und den Stuhl aufbewahren", "Beobachten bis morgen", "Den Blutverdünner selbst weglassen"], 0, "Ob ein Medikament abgesetzt wird, entscheidet die Ärztin oder der Arzt."],
+        ["Wie behandelst du Nasenbluten?", ["Kopf nach hinten legen", "Kopf nach vorne, Nasenflügel etwa 10 Minuten zudrücken", "Flach hinlegen"], 1, "So fliesst das Blut nicht in den Rachen."],
+        ["In einer blutenden Wunde steckt ein Fremdkörper. Was tust du?", ["Sofort herausziehen", "Nicht herausziehen, rundherum polstern und melden", "Fest auf den Fremdkörper drücken"], 1, "Beim Herausziehen kann die Blutung stärker werden."]
+      ],
+      HF: [
+        ["Eine Patientin unter Blutverdünner stürzt und hat eine kleine Schürfung am Kopf und Kopfschmerzen. Wie beurteilst du das?", ["Harmlos, ein Pflaster genügt", "Mögliche innere Blutung: sofort ärztlich melden und Bewusstsein und Vitalzeichen engmaschig überwachen", "Bis zum nächsten Tag abwarten"], 1, "Mit Blutverdünnern können auch kleine Verletzungen gefährlich sein."],
+        ["Welche Zeichen weisen auf eine versteckte Blutung hin?", ["Blasse, kalte Haut, steigender Puls und sinkender Blutdruck ohne sichtbares Blut", "Ein roter Kopf", "Nur starker Durst"], 0, "Zeichen eines Volumenmangels."],
+        ["Warum steigt der Puls bei Blutverlust oft früher, als der Blutdruck sinkt?", ["Der Körper gleicht den Volumenmangel zunächst aus", "Der Blutdruck reagiert nie", "Das ist ein Messfehler"], 0, "Deshalb ist der Puls ein früher Hinweis."],
+        ["Nach einem Druckverband wird die Hand kalt, bläulich und taub. Was tust du?", ["Nichts, das ist normal", "Der Verband ist zu eng: Durchblutung prüfen, Verband neu anlegen und melden", "Einen zweiten Verband darüber legen"], 1, "Ein zu fester Verband kann die Durchblutung abschnüren."],
+        ["Wie koordinierst du die Hilfe bei einer starken Blutung im Team?", ["Alles selbst machen", "Aufgaben verteilen: Druck halten, Notfallteam aufbieten, Material holen, dokumentieren", "Auf Anweisungen warten"], 1, "Klare Aufgaben sparen Zeit."]
       ]
     },
     transfer: "Schau nach, wo auf deiner Station Kompressen und Binden für einen Druckverband liegen. Üb den Druckverband mit einer Kollegin oder einem Kollegen am Arm.",
     src: "Schweizerischer Samariterbund, Erste Hilfe; Interverband für Rettungswesen (IVR); Bildungsverordnung AGS EBA (SBFI)"
   },
   {
-    id: "verschlucken", topic: "Notfälle", levels: ["AGS"], min: 6,
+    id: "verschlucken", topic: "Notfälle", levels: ["AGS","FaGe","HF"], min: 6,
     title: "Verschlucken und Erstickungsgefahr",
     teaser: "Leichtes und schweres Verschlucken unterscheiden und mit Rückenschlägen und Oberbauchkompressionen richtig helfen.",
     lead: "Beim Essen verschluckt sich jemand, hustet und bekommt kaum Luft. Jetzt zählt die Frage: Kann die Person noch husten? Davon hängt ab, was du tust.",
@@ -1971,7 +2019,9 @@ const NUGGETS = [
     merke: "Wer hustet, bekommt noch Luft. Wer nicht mehr husten kann, braucht sofort deine Hilfe.",
     facts: ["Verschlucken ist bei älteren Menschen häufig, zum Beispiel nach einem Schlaganfall oder bei Demenz.", "Das Nugget «Aspirationsprophylaxe und Dysphagie» zeigt, wie du Verschlucken vorbeugst.", "Bei Schwangeren und sehr übergewichtigen Personen drückt man statt auf den Oberbauch auf die Mitte des Brustkorbs."],
     comp: {
-      AGS: { do: ["Leichte und schwere Verlegung unterscheiden", "Zum Husten auffordern und bei der Person bleiben", "Rückenschläge und Oberbauchkompressionen anwenden", "Hilfe holen und jedes Verschlucken melden"], no: ["Mit den Fingern blind im Mund nach dem Fremdkörper suchen", "Wasser geben, solange die Person sich verschluckt hat", "Nach Oberbauchkompressionen auf eine ärztliche Kontrolle verzichten"] }
+      AGS: { do: ["Leichte und schwere Verlegung unterscheiden", "Zum Husten auffordern und bei der Person bleiben", "Rückenschläge und Oberbauchkompressionen anwenden", "Hilfe holen und jedes Verschlucken melden"], no: ["Mit den Fingern blind im Mund nach dem Fremdkörper suchen", "Wasser geben, solange die Person sich verschluckt hat", "Nach Oberbauchkompressionen auf eine ärztliche Kontrolle verzichten"] },
+      FaGe: { do: ["Leichte und schwere Atemwegsverlegung unterscheiden und sofort handeln", "Rückenschläge und Oberbauchkompressionen anwenden, bei Bewusstlosigkeit mit BLS beginnen", "Alarmieren und jede Person nach Oberbauchkompressionen ärztlich untersuchen lassen", "Verschlucken beobachten und Zeichen einer Schluckstörung melden", "Aspirationsprophylaxe im Alltag umsetzen (siehe Nugget Aspiration)"], no: ["Blind mit den Fingern im Mund nach dem Fremdkörper suchen", "Kostform oder Schluckregeln ohne Absprache mit der Fachperson ändern", "Nach Oberbauchkompressionen auf die ärztliche Kontrolle verzichten"] },
+      HF: { do: ["Verschlucken einschätzen und Risikopersonen erkennen", "Notfallmassnahmen koordinieren und BLS einleiten", "Schluckstörungen beobachten, dokumentieren und die Abklärung anregen", "Massnahmen zur Aspirationsprophylaxe planen und das Team anleiten", "Betroffene und Angehörige beraten"], no: ["Als Studierende HF: Anpassungen der Kostform und Abklärungen mit der diplomierten Fachperson absprechen"] }
     },
     quiz: {
       AGS: [
@@ -1980,13 +2030,27 @@ const NUGGETS = [
         ["Die Rückenschläge helfen nicht. Was kommt dann?", ["Nochmals 20 Rückenschläge", "5 Oberbauchkompressionen", "Wasser trinken lassen"], 1, "Dann abwechseln: 5 Rückenschläge, 5 Kompressionen."],
         ["Die Person wird bewusstlos. Was tust du?", ["Weiter Oberbauchkompressionen im Stehen", "Hinlegen, alarmieren, Herzdruckmassage", "Seitenlage und Hilfe holen gehen"], 1, "Die Herzdruckmassage kann den Fremdkörper auch lösen."],
         ["Nach den Oberbauchkompressionen geht es der Person wieder gut. Was gilt?", ["Nichts mehr tun, es geht ihr gut", "Melden, ärztlich untersuchen lassen", "Sofort weiteressen lassen"], 1, "Mögliche innere Verletzungen."]
+      ],
+      FaGe: [
+        ["Eine Patientin kann nicht husten, nicht sprechen und wird blau. Was tust du?", ["Hilfe rufen, 5 Rückenschläge, dann 5 Oberbauchkompressionen im Wechsel", "Ihr Wasser zum Nachspülen geben", "Sie flach hinlegen und abwarten"], 0, "Schwere Verlegung: sofort handeln."],
+        ["Die Person wird bewusstlos. Was tust du?", ["Hinlegen, alarmieren und mit Herzdruckmassage beginnen", "In Seitenlage bringen", "Weiter Oberbauchkompressionen im Stehen"], 0, "Die Herzdruckmassage kann den Fremdkörper auch lösen."],
+        ["Nach den Oberbauchkompressionen geht es der Person wieder gut. Was gilt?", ["Ärztlich untersuchen lassen, innere Verletzungen sind möglich", "Nichts mehr tun", "Sofort weiteressen lassen"], 0, "Die Kompressionen können innere Verletzungen verursachen."],
+        ["Ein Patient hustet beim Trinken immer wieder. Was tust du?", ["Melden und als mögliche Schluckstörung beobachten", "Ihn ohne Rücksprache dickflüssig trinken lassen", "Nichts, das ist normal"], 0, "Wiederholtes Verschlucken kann auf eine Schluckstörung hinweisen."],
+        ["Wo drückst du bei einer schwangeren Person statt auf den Oberbauch?", ["Auf die Mitte des Brustkorbs", "Auf den Rücken", "Auf den Bauch noch fester"], 0, "Das steht bei den Fakten im Nugget."]
+      ],
+      HF: [
+        ["Wer hat ein erhöhtes Risiko, sich zu verschlucken?", ["Personen nach einem Schlaganfall oder mit Demenz", "Junge, gesunde Personen", "Personen mit Fieber"], 0, "Das Schlucken kann dabei gestört sein."],
+        ["Eine Bewohnerin hustet nach einem Bissen kräftig. Wie beurteilst du das?", ["Leichte Verlegung: husten lassen, bei ihr bleiben, danach melden", "Schwere Verlegung: sofort Oberbauchkompressionen", "Nichts tun und weggehen"], 0, "Kräftiges Husten ist am wirksamsten."],
+        ["Eine Kollegin versorgt eine Person mit schwerer Verlegung. Wie unterstützt du sie?", ["Klare kurze Anweisungen geben, Hilfe aufbieten und den Notfall dokumentieren", "Selbst übernehmen, ohne etwas zu sagen", "Abwarten"], 0, "Im Notfall hilft klare Kommunikation."],
+        ["Eine Patientin verschluckt sich wiederholt. Was sind sinnvolle nächste Schritte?", ["Beobachtungen dokumentieren, melden und die Abklärung der Schluckfunktion anregen", "Nichts, das ist Alterserscheinung", "Ihr das Essen verbieten"], 0, "Eine Abklärung hilft, Aspiration zu verhindern."],
+        ["Was empfiehlst du Angehörigen, die beim Essen helfen?", ["Aufrecht sitzen, kleine Bissen, Zeit lassen, bei Husten Essen unterbrechen", "Möglichst schnell essen lassen", "Flüssigkeiten vermeiden"], 0, "Das senkt das Risiko für Verschlucken."]
       ]
     },
     transfer: "Lass dir die Handposition für Rückenschläge und Oberbauchkompressionen von einer Fachperson zeigen und üb sie an einer Kollegin oder einem Kollegen, ohne zu drücken.",
     src: "European Resuscitation Council Guidelines 2025, Adult Basic Life Support (Fremdkörperverlegung); Schweizerischer Samariterbund; Bildungsverordnung AGS EBA (SBFI)"
   },
   {
-    id: "bewusstlos", topic: "Notfälle", levels: ["AGS"], min: 7,
+    id: "bewusstlos", topic: "Notfälle", levels: ["AGS","FaGe","HF"], min: 7,
     title: "Ohnmacht und Bewusstlosigkeit",
     teaser: "Was du tust, wenn eine Person umkippt, nicht reagiert oder plötzlich verändert ist: Seitenlage, Unterzucker, Krampfanfall.",
     lead: "Eine Person kippt beim Aufstehen weg oder liegt nicht ansprechbar im Bett. Zwei Fragen leiten dich: Reagiert sie? Atmet sie normal? Mit diesen Fragen weisst du immer, was als Nächstes kommt.",
@@ -2008,7 +2072,9 @@ const NUGGETS = [
     merke: "Einer Person, die nicht ganz wach ist, gibst du nichts zu essen oder zu trinken.",
     facts: ["Die Ohnmacht ist der häufigste Grund für einen kurzen Bewusstseinsverlust und meist harmlos. Sie muss trotzdem gemeldet werden.", "Bei Bewusstlosigkeit erschlafft die Zunge und kann die Atemwege verschliessen. Die Seitenlage verhindert das.", "Zum Krampfanfall gibt es ein eigenes Nugget: «Epilepsie»."],
     comp: {
-      AGS: { do: ["Bewusstsein und Atmung prüfen", "Hilfe holen und alarmieren", "Bei Ohnmacht flach lagern und Beine hochlagern", "Seitenlage anwenden und die Atmung beobachten", "Bei Krampfanfall schützen und Zeit messen"], no: ["Einer nicht ganz wachen Person etwas zu essen oder zu trinken geben", "Notfallmedikamente verabreichen", "Die Person allein lassen"] }
+      AGS: { do: ["Bewusstsein und Atmung prüfen", "Hilfe holen und alarmieren", "Bei Ohnmacht flach lagern und Beine hochlagern", "Seitenlage anwenden und die Atmung beobachten", "Bei Krampfanfall schützen und Zeit messen"], no: ["Einer nicht ganz wachen Person etwas zu essen oder zu trinken geben", "Notfallmedikamente verabreichen", "Die Person allein lassen"] },
+      FaGe: { do: ["Bewusstsein und Atmung prüfen, alarmieren und bei fehlender normaler Atmung mit BLS beginnen", "Seitenlage anwenden und die Atmung überwachen", "Bei Ohnmacht flach lagern und Vitalzeichen erheben", "Unterzucker erkennen, Blutzucker messen und nach Standard oder Verordnung handeln", "Bei Krampfanfall schützen und Zeit messen, danach Seitenlage und Beobachtung dokumentieren"], no: ["Einer nicht ganz wachen Person etwas in den Mund geben", "Notfallmedikamente ohne Verordnung verabreichen", "Die Ursache medizinisch diagnostizieren"] },
+      HF: { do: ["Ursachen einer Bewusstseinsveränderung eingrenzen und priorisieren, zum Beispiel Kreislauf, Blutzucker, Anfall", "Notfallteam aufbieten und die Massnahmen koordinieren", "Das Bewusstsein strukturiert beurteilen (z. B. AVPU) und den Verlauf überwachen", "Mit SBAR informieren und die Beobachtungen dokumentieren", "Team und Angehörige anleiten und begleiten"], no: ["Als Studierende HF: Notfallmedikamente nur nach Verordnung und unter Aufsicht"] }
     },
     quiz: {
       AGS: [
@@ -2017,6 +2083,20 @@ const NUGGETS = [
         ["Eine Bewohnerin mit Diabetes ist verwirrt, zittert und schwitzt, kann aber schlucken. Woran denkst du?", ["Müdigkeit nach einer unruhigen, schlechten Nacht", "Unterzucker: Fachperson holen, Zucker nach Standard", "Eine beginnende Erkältung mit leichtem Fieber"], 1, "Unterzucker ist ein Notfall."],
         ["Ein Bewohner hat einen Krampfanfall. Was ist richtig?", ["Ihn festhalten, damit er sich nicht verletzt", "Kopf schützen, Gegenstände weg, Zeit messen", "Einen Löffel zwischen die Zähne stecken"], 1, "Nicht festhalten, nichts in den Mund."],
         ["Eine Person reagiert nicht und macht nur seltene, schnappende Atemzüge. Was gilt?", ["Sie atmet, die Seitenlage reicht", "Keine normale Atmung: alarmieren und drücken", "Abwarten und die Atmung weiter beobachten"], 1, "Schnappatmung zeigt einen Kreislaufstillstand."]
+      ],
+      FaGe: [
+        ["Ein Patient reagiert nicht, atmet aber normal. Was tust du?", ["Hilfe rufen, Seitenlage, Atmung überwachen", "Mit der Herzdruckmassage beginnen", "Ihm Wasser geben"], 0, "Die Seitenlage hält die Atemwege frei."],
+        ["Eine Person reagiert nicht und atmet nicht normal. Was tust du?", ["Alarmieren, Herzdruckmassage und AED", "Seitenlage", "Eine Minute lang den Puls tasten"], 0, "Das ist ein Kreislaufstillstand."],
+        ["Eine Patientin mit Diabetes ist verwirrt und schwitzt, der Blutzucker beträgt 2,8 mmol/l, sie ist wach und kann schlucken. Was tust du?", ["Fachperson holen und nach Betriebsstandard rasch Zucker geben", "Insulin spritzen", "Sie schlafen lassen"], 0, "Das ist ein Unterzucker."],
+        ["Ein Krampfanfall dauert länger als 5 Minuten. Was tust du?", ["Sofort die Ärztin oder den Arzt holen, es ist ein Notfall", "Weiter abwarten", "Einen Löffel in den Mund stecken"], 0, "Ein langer Anfall ist gefährlich."],
+        ["Ein Bewohner wird beim Aufstehen kurz ohnmächtig. Was prüfst du zusätzlich?", ["Blutdruck liegend und stehend", "Nur die Temperatur", "Nichts, das ist normal"], 0, "Ein Blutdruckabfall beim Aufstehen kann die Ursache sein."]
+      ],
+      HF: [
+        ["Welche Ursachen ziehst du bei einer plötzlichen Bewusstseinsveränderung in Betracht?", ["Unterzucker, Kreislauf, Krampfanfall, Schlaganfall, Medikamente", "Nur Müdigkeit", "Nur zu wenig Trinken"], 0, "Die Ursachen sind vielfältig."],
+        ["Ein Patient hat plötzlich einen hängenden Mundwinkel, einen schwachen Arm und eine veränderte Sprache. Was tust du?", ["Verdacht auf Schlaganfall: sofort alarmieren und den Zeitpunkt festhalten", "Er ist müde, abwarten", "Ihm etwas zu trinken geben"], 0, "Beim Schlaganfall zählt jede Minute."],
+        ["Nach einem Krampfanfall ist die Person schläfrig und atmet normal. Was tust du?", ["Seitenlage, Atmung und Bewusstsein überwachen, melden", "Aufwecken und aufsetzen", "Wasser geben"], 0, "Nach dem Anfall ist Schläfrigkeit häufig."],
+        ["Wie verhältst du dich im Notfallteam?", ["Aufgaben verteilen, die Zeit festhalten und strukturiert übergeben", "Alles selbst machen", "Weggehen"], 0, "Struktur schafft Sicherheit."],
+        ["Eine Person ist nach einer Ohnmacht wieder wach, ihr Puls beträgt 40. Was tust du?", ["Melden und ärztlich abklären lassen, überwachen", "Nichts, sie ist ja wach", "Aufstehen lassen"], 0, "Ein sehr langsamer Puls braucht eine Abklärung."]
       ]
     },
     transfer: "Üb die Seitenlage mit einer Kollegin oder einem Kollegen, einmal auf dem Boden und einmal im Pflegebett. Frag, wo bei euch Traubenzucker für Notfälle bereitliegt.",
@@ -3660,7 +3740,7 @@ Object.assign(FIG, {
     const cx = 360, cy = 168, r = 118;
     return `<svg viewBox="0 0 720 362" role="img" aria-label="Die 6R-Regel"><rect width="720" height="362" fill="#fff"/>
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${LN}" stroke-width="3" stroke-dasharray="4 8"/>
-      <circle cx="${cx}" cy="${cy}" r="56" fill="${SF}" stroke="${NV}" stroke-width="3"/><g transform="translate(${cx} ${cy}) rotate(-30)"><rect x="-30" y="-13" width="60" height="26" rx="13" fill="#fff" stroke="${NV}" stroke-width="3"/><path d="M0 -13h17a13 13 0 0 1 0 26H0z" fill="${NV}"/></g>
+      <circle cx="${cx}" cy="${cy}" r="80" fill="#fbf8f3"/><clipPath id="r6c"><circle cx="${cx}" cy="${cy}" r="78"/></clipPath><image href="/assets/illustrations/nuggets/6r-zentrum.webp" x="${cx - 86}" y="${cy - 80}" width="214" height="160" clip-path="url(#r6c)"/><circle cx="${cx}" cy="${cy}" r="78" fill="none" stroke="${NV}" stroke-width="3"/>
       ${R.map(([t, d], i) => { const a = (i / 6) * 2 * Math.PI - Math.PI / 2, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), right = Math.cos(a) > 0.2, left = Math.cos(a) < -0.2, anc = right ? "start" : left ? "end" : "middle", lx = x + (right ? 30 : left ? -30 : 0), ly = y + (Math.sin(a) < -0.9 ? -40 : Math.sin(a) > 0.9 ? 42 : -4);
         return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" fill="${NV}"/>${T(x, y + 6, "R", { s: 17, w: 800, c: "#fff", f: FD })}${T(lx, ly, t, { a: anc, s: 13.5, w: 800, f: FD })}${T(lx, ly + 17, d, { a: anc, s: 12, c: "#5b6878" })}`; }).join("")}
     </svg>`;
@@ -4363,6 +4443,97 @@ Object.assign(FIG, {
     return `<svg viewBox="0 0 720 290" role="img" aria-label="Beispiel für die Beschriftung eines angebrochenen Medikaments"><rect width="720" height="290" fill="#fff"/>${s}</svg>`;
   }
 });
+/* Neue Gemini-Bilder in bestehenden Figuren: alle Texte, Nummern und Linien liegen als Vektor darüber */
+let _vgc = 0;
+const VG = (n, x, y, s, r = 14, vx = 0, vy = 0, vw = 1, ar = 1) => { const id = "vgc" + (++_vgc), W = s / vw;
+  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${r}"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#fbf8f3"/><image href="/assets/illustrations/nuggets/${n}.webp" x="${(x - vx * W).toFixed(1)}" y="${(y - vy * W * ar).toFixed(1)}" width="${W.toFixed(1)}" height="${(W * ar).toFixed(1)}"/></g>`; };
+const ARW = (x1, y1, x2, y2, c) => { const a = Math.atan2(y2 - y1, x2 - x1), h = (d) => `${(x2 - 11 * Math.cos(a + d)).toFixed(1)} ${(y2 - 11 * Math.sin(a + d)).toFixed(1)}`;
+  return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}M${h(.5)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${h(-.5)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; };
+const BG = "#fbf8f3";
+let _fe = 0;
+const FEA = (b, svg, r = 22, sd = 9) => { const id = "fe" + (++_fe); return `<defs><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${sd}"/></filter><mask id="${id}m" maskUnits="userSpaceOnUse" x="${b.x - 4}" y="${b.y - 4}" width="${b.w + 8}" height="${b.h + 8}"><rect x="${b.x + r}" y="${b.y + r}" width="${b.w - 2 * r}" height="${b.h - 2 * r}" fill="#fff" filter="url(#${id}f)"/></mask></defs><g mask="url(#${id}m)">${svg}</g>`; };
+Object.assign(FIG, {
+  psa: () => {
+    const b = gimg("psa-komplett", 262, 8, 196, 324), P = (fx, fy) => gpt(b, fx, fy);
+    const mk = (n, col, side, ty, fx, fy) => { const [px, py] = P(fx, fy), bx = side < 0 ? 252 : 468; return GLN(px, py, bx, ty, col) + NUM(bx, ty, n, col); };
+    let o = b.svg;
+    o += mk(4, GR, -1, 22, .46, .125) + mk(3, GR, -1, 58, .47, .18) + mk(2, GR, -1, 126, .43, .42) + mk(1, GR, -1, 186, .405, .54) + mk(5, GR, -1, 224, .40, .60);
+    o += mk(3, RD, 1, 22, .54, .125) + mk(4, RD, 1, 58, .53, .18) + mk(2, RD, 1, 126, .57, .42) + mk(1, RD, 1, 186, .595, .55);
+    const list = (x, title, col, items) => T(x - 8, 30, title, { a: "start", s: 15, w: 800, c: col, f: FD }) + items.map((t, i) => NUM(x + 5, 70 + i * 44, i + 1, col) + T(x + 26, 75 + i * 44, t, { a: "start", s: 13.5 })).join("");
+    o += list(20, "Anziehen", GR, ["Hände desinfizieren", "Schürze", "Maske", "Brille", "Handschuhe"]) + list(500, "Ausziehen", RD, ["Handschuhe", "Schürze", "Brille", "Maske"]);
+    o += T(494, 262, "Nach den Handschuhen und", { a: "start", s: 12.5, w: 700, c: NV, f: FD }) + T(494, 280, "am Schluss: Hände desinfizieren", { a: "start", s: 12.5, w: 700, c: NV, f: FD });
+    return `<svg viewBox="0 0 720 340" role="img" aria-label="Reihenfolge beim An- und Ausziehen der PSA"><rect width="720" height="340" fill="${BG}"/>${o}</svg>`;
+  },
+  zimmer: () => {
+    const b = gimg("sturz-zimmer", 6, 10, 466, 320), P = (fx, fy) => gpt(b, fx, fy);
+    let o = b.svg;
+    [[1, .485, .735, 22, 20], [2, .475, .575, -6, -36], [3, .27, .60, -34, -12], [4, .38, .79, -36, 6], [5, .66, .62, 30, 22], [6, .62, .465, 14, -32]].forEach(([n, fx, fy, dx, dy]) => { const [x, y] = P(fx, fy); o += GLN(x, y, x + dx, y + dy, GR) + NUM(x + dx, y + dy, n, GR); });
+    o += [["Bett tief, Bremsen fest", 1], ["Klingel in Reichweite", 2], ["Hilfsmittel neben dem Bett", 3], ["Rutschfeste Schuhe bereit", 4], ["Freier Weg zum WC, keine Kabel", 5], ["Nachtlicht eingeschaltet", 6]].map(([t, n], i) => `${NUM(494, 52 + i * 44, n, GR)}${T(514, 57 + i * 44, t, { a: "start", s: 13 })}`).join("");
+    return `<svg viewBox="0 0 720 340" role="img" aria-label="Sturzsicheres Patientenzimmer"><rect width="720" height="340" fill="${BG}"/>${o}</svg>`;
+  },
+  transfer: () => {
+    const b = gimg("transfer-oben", 6, 30, 430, 300), P = (fx, fy) => gpt(b, fx, fy);
+    let o = T(220, 20, "Ansicht von oben", { s: 13, w: 800, c: NV, f: FD }) + b.svg;
+    const [ax, ay] = P(.47, .44), [bx, by] = P(.58, .38);
+    o += ARW(ax, ay, bx, by, GR);
+    [[1, .65, .30, NV], [2, .78, .40, RD], [3, .79, .58, NV], [4, .47, .55, NV], [5, .30, .84, NV], [6, .545, .70, RD]].forEach(([n, fx, fy, c]) => { const [x, y] = P(fx, fy); o += NUM(x, y, n, c); });
+    o += ["Rollstuhl schräg, 30 bis 45 Grad|" + NV, "Bremsen fest (rot)|" + RD, "Fussstützen weg (gestrichelt)|" + NV, "Über die stärkere Seite transferieren|" + NV, "Bett auf Höhe des Rollstuhlsitzes|" + NV, "Nie an Armen oder unter den Achseln ziehen|" + RD].map((s, i) => { const [t, c] = s.split("|"); return `${NUM(452, 60 + i * 44, i + 1, c)}${T(472, 65 + i * 44, t, { a: "start", s: 12.5 })}`; }).join("");
+    return `<svg viewBox="0 0 720 340" role="img" aria-label="Transfer vom Bett in den Rollstuhl, Ansicht von oben"><rect width="720" height="340" fill="${BG}"/>${o}</svg>`;
+  },
+  roehrchen: () => {
+    const b = gimg("blut-roehrchen", 100, 2, 520, 330), P = (fx, fy) => gpt(b, fx, fy);
+    const tubes = [["Blutkultur", "Bakterien", null, .278], ["Citrat", "Gerinnung", "#7cc3ea", .376], ["Serum", "Klinische|Chemie", "#d64040", .46], ["Heparin", "Klinische|Chemie", "#2f9e5b", .546], ["EDTA", "Blutbild", "#9b6fc6", .63], ["Fluorid", "Glukose,|Laktat", "#9aa3ad", .716]];
+    let s = FEA(b, b.svg);
+    tubes.forEach(([n, u, c2, fx], i) => { const x = P(fx, 0)[0], by = b.y + b.h;
+      s += NUM(x, P(0, .2)[1], i + 1);
+      if (c2) s += `<rect x="${(x - 15).toFixed(1)}" y="${(by + 8).toFixed(1)}" width="30" height="14" rx="4" fill="${c2}" stroke="${NV}" stroke-width="1.5"/>`; else s += T(x, by + 20, "Flaschen", { s: 12, c: "#5b6878" });
+      s += T(x, by + 48, n, { s: 14, w: 800, c: NV, f: FD }) + u.split("|").map((t, k) => T(x, by + 66 + k * 14, t, { s: 11.5, c: "#5b6878" })).join(""); });
+    s += `<path d="M40 ${(b.y + b.h + 100).toFixed(0)}H690" stroke="${NV}" stroke-width="2.5" marker-end="url(#ra)"/>` + T(365, b.y + b.h + 122, "Reihenfolge der Entnahme", { s: 12.5, w: 700, c: NV, f: FD });
+    return `<svg viewBox="0 0 720 460" role="img" aria-label="Reihenfolge der Blutentnahmeröhrchen"><defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${NV}"/></marker></defs><rect width="720" height="460" fill="${BG}"/>${s}</svg>`;
+  },
+  medkuehlschrank: () => {
+    const b = gimg("kuehlschrank", 16, 10, 320, 300), P = (fx, fy) => gpt(b, fx, fy);
+    let s = b.svg;
+    const lab = (x, y, a, bb, c, fx, fy) => { const [px, py] = P(fx, fy); return GLN(px, py, 366, y - 4, c) + T(x, y, a, { a: "start", s: 13.5, w: 800, c, f: FD }) + (bb ? T(x, y + 18, bb, { a: "start", s: 12, c: "#5b6878" }) : ""); };
+    s += lab(374, 60, "Gefrierfach", "nicht: Medikamente frieren ein", RD, .30, .27);
+    s += lab(374, 116, "Türfach und Rückwand: nicht", "Temperatur schwankt oder friert", RD, .56, .45);
+    s += lab(374, 172, "Min-Max-Thermometer", "Mitte, täglich ablesen", NV, .367, .54);
+    s += lab(374, 228, "Mitte der Fächer: hier", "Abstand zu Wand und Gefrierfach", GR, .25, .60);
+    s += lab(374, 284, "Gemüsefach: nicht", "", RD, .27, .75);
+    s += `<rect x="560" y="236" width="140" height="60" rx="12" fill="#fff" stroke="${NV}" stroke-width="2"/>` + T(630, 262, "2 bis 8 °C", { s: 18, w: 800, c: NV, f: FD }) + T(630, 284, "keine Lebensmittel", { s: 12, c: "#5b6878" });
+    return `<svg viewBox="0 0 720 320" role="img" aria-label="Richtige Lagerung im Medikamentenkühlschrank"><rect width="720" height="320" fill="${BG}"/>${s}</svg>`;
+  },
+  anbruchetikett: () => {
+    const b = gimg("augentropfen", 10, 14, 330, 250), P = (fx, fy) => gpt(b, fx, fy);
+    let s = FEA(b, b.svg, 18, 8);
+    const [lx, ly] = P(.40, .62);
+    s += `<path d="M${lx.toFixed(1)} ${ly.toFixed(1)}H352" stroke="${NV}" stroke-width="1.5"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.5" fill="${NV}"/>`;
+    s += `<rect x="352" y="30" width="350" height="200" rx="16" fill="#fff" stroke="${NV}" stroke-width="3"/>`;
+    [["Angebrochen am", "03.03.2026", NV], ["Aufbrauchfrist", "4 Wochen", "#5b6878"], ["Aufbrauchen bis", "31.03.2026", RD], ["Visum", "AB", NV]].forEach(([a, bb, c], i) => { const y = 74 + i * 42; s += T(374, y, a, { a: "start", s: 14, w: 700, c: "#5b6878" }) + T(548, y, bb, { a: "start", s: 15, w: 800, c, f: FD }) + (i < 3 ? `<path d="M374 ${y + 16}H680" stroke="${LN}" stroke-width="1.5"/>` : ""); });
+    s += T(360, 276, "Verfalldatum auf der Packung: 12.2026. Das frühere Datum gilt.", { s: 13, w: 700, c: NV, f: FD });
+    return `<svg viewBox="0 0 720 290" role="img" aria-label="Beispiel für die Beschriftung eines angebrochenen Medikaments"><rect width="720" height="290" fill="${BG}"/>${s}</svg>`;
+  },
+  befast: () => {
+    const items = [["B", "Balance", "Schwindel, unsicherer Gang", "befast-b-balance", .12, .04, .80], ["E", "Eyes", "Plötzliche Sehstörung", "befast-e-eyes", .10, .03, .82], ["F", "Face", "Hängender Mundwinkel", "befast-f-face", .20, .14, .62], ["A", "Arm", "Ein Arm sinkt ab", "befast-a-arm", .15, .10, .78], ["S", "Speech", "Verwaschene Sprache", "befast-s-speech", .10, .15, .78], ["T", "Time", "Sofort 144 oder Notfallteam", "befast-t-time", .08, .04, .84]];
+    return `<svg viewBox="0 0 720 232" role="img" aria-label="BE FAST"><rect width="720" height="232" fill="${BG}"/>${items.map(([k, w, d, img, vx, vy, vw], i) => { const x = 14 + i * 117, last = k === "T";
+      const words = d.split(" "), l1 = [], l2 = []; words.forEach(wd => ((l1.join(" ") + " " + wd).length < 15 && !l2.length ? l1 : l2).push(wd));
+      return `<rect x="${x}" y="10" width="107" height="212" rx="14" fill="${last ? "#fdf1ef" : SF}" stroke="${last ? RD : LN}" stroke-width="2"/>${T(x + 53.5, 46, k, { s: 30, w: 800, c: last ? RD : NV, f: FD })}${VG(img, x + 11.5, 56, 84, 12, vx, vy, vw)}${T(x + 53.5, 164, w, { s: 14, w: 800, f: FD, c: last ? RD : "#17283b" })}${T(x + 53.5, 184, l1.join(" "), { s: 11.5, c: "#5b6878" })}${T(x + 53.5, 199, l2.join(" "), { s: 11.5, c: "#5b6878" })}`; }).join("")}</svg>`;
+  },
+  blsablauf: () => {
+    const steps = [["Reagiert nicht?", "ansprechen, berühren", "bls-1-ansprechen", 0.08, 0.10, .84, 1], ["Hilfe rufen", "Notfallalarm / 144, AED holen", "bls-2-hilfe", 0.08, 0.10, .84, 1], ["Atmung prüfen", "max. 10 Sekunden", "bls-3-atmung", 0.08, 0.10, .84, 1], ["Atmet nicht normal", "Schnappatmung zählt nicht", "bls-4-nicht-normal", 0.08, 0.10, .84, 1], ["30 : 2", "100 bis 120/min, 5 bis 6 cm", "bls-5-beatmen", 0.12, 0, .72, .75], ["AED anschliessen", "Anweisungen folgen", "bls-6-aed", 0.08, 0.10, .84, 1]];
+    let s = "";
+    steps.forEach(([a, b, img, vx, vy, vw, ar], i) => {
+      const r = i < 3 ? 0 : 1, k = r ? 5 - i : i, x = 30 + k * 230, y = 20 + r * 186, hot = i >= 4;
+      s += `<rect x="${x}" y="${y}" width="200" height="150" rx="14" fill="${hot ? "#fcebe8" : SF}" stroke="${hot ? RD : NV}" stroke-width="2.5"/>` + VG(img, x + 52, y + 8, 96, 12, vx, vy, vw, ar);
+      s += NUM(x + 24, y + 120, i + 1, hot ? RD : NV) + T(x + 44, y + 125, a, { a: "start", s: 15, w: 800, f: FD, c: hot ? RD : NV }) + T(x + 100, y + 143, b, { s: 11.5, c: "#5b6878" });
+    });
+    s += `<path d="M232 95h26" stroke="${NV}" stroke-width="2.5" marker-end="url(#ba)"/><path d="M462 95h26" stroke="${NV}" stroke-width="2.5" marker-end="url(#ba)"/>`;
+    s += `<path d="M590 172v32" stroke="${NV}" stroke-width="2.5" marker-end="url(#ba)"/>`;
+    s += `<path d="M490 281h-30" stroke="${RD}" stroke-width="2.5" marker-end="url(#bb)"/><path d="M260 281h-30" stroke="${RD}" stroke-width="2.5" marker-end="url(#bb)"/>`;
+    s += `<path d="M130 356v16h460v-16" fill="none" stroke="${RD}" stroke-width="2" stroke-dasharray="5 4"/>` + T(360, 394, "Weiter drücken, bis das Notfallteam übernimmt oder die Person normal atmet. Wechsel alle 2 Minuten.", { s: 12.5, w: 700, c: RD, f: FD });
+    return `<svg viewBox="0 0 720 408" role="img" aria-label="Ablauf BLS-AED in sechs Schritten"><defs><marker id="ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${NV}"/></marker><marker id="bb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${RD}"/></marker></defs><rect width="720" height="408" fill="${BG}"/>${s}</svg>`;
+  }
+});
 const GLYPH = {
   lernbegleitung: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21c0-5 3-8 6-8s6 3 6 8M13 21c.5-3 2-5 4-5s3.5 2 4 5"/><path d="M11 10l3 1"/>',
   rollen: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 8v4M12 12l-5 3M12 12l5 3"/>',
@@ -4405,7 +4576,7 @@ const GLYPH = {
 /* Szenen aus unDraw (frei nutzbar), in der Pflegepedia-Palette umgefärbt */
 /* Szenen für die Nugget-Karten und -Köpfe: Gemini-Illustrationen (flach, Pflegepedia-Palette), photo: true = ganze Fläche in Seitenfarbe */
 /* Gemini-Illustrationen in Schemafiguren (Text und Nummern liegen als Vektor darüber) */
-const GI = {"thrombose-virchow":[1100,954,0.12,0.06,0.88,0.94],"bls-kompressionen":[1100,721,0.08,0.12,0.95,0.88],"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95]};
+const GI = {"thrombose-virchow":[1100,954,0.12,0.06,0.88,0.94],"bls-kompressionen":[1100,721,0.08,0.12,0.95,0.88],"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95],"psa-komplett":[415,1100,0.374,0.056,0.625,0.944],"sturz-zimmer":[1100,1018,0.138,0.054,0.862,0.947],"transfer-oben":[1100,1010,0.167,0.092,0.833,0.907],"blut-roehrchen":[1100,681,0.2,0.14,0.8,0.8],"kuehlschrank":[986,1100,0.117,0.095,0.682,0.936],"augentropfen":[1100,825,0,0,1,1]};
 const gimg = (n, x, y, w, h) => {
   const [iw, ih] = GI[n], s = Math.min(w / iw, h / ih), dw = iw * s, dh = ih * s, dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
   return { x: dx, y: dy, w: dw, h: dh, c: GI[n].slice(2), svg: `<image href="/assets/illustrations/nuggets/${n}.webp" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}"/>` };
@@ -4748,6 +4919,7 @@ const state = { level: "Alle", topic: "Alle", q: "", qlevel: null };
 let done = {};
 try { done = JSON.parse(localStorage.getItem("pp-done") || "{}"); } catch (e) { done = {}; }
 try { const l = localStorage.getItem("pp-level"); if (l) state.level = l; } catch (e) {}
+try { localStorage.removeItem("pp-fdt"); } catch (e) {} // alte Daten der entfernten «Frage des Tages»
 const save = () => { try { localStorage.setItem("pp-done", JSON.stringify(done)); localStorage.setItem("pp-level", state.level); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -4828,7 +5000,7 @@ const PATHS = {
     { id: "prophylaxen", t: "Prophylaxen", d: "Dekubitus, Stürze, Thrombosen, Aspiration und Kontrakturen verhindern.", s: ["dekubitus", "sturz", "thrombose", "aspiration", "kontrakturen"] },
     { id: "medi", t: "Medikamente", d: "Richten, verabreichen, lagern und subkutan injizieren.", s: ["6r", "lagerung", "sc-injektion"] },
     { id: "technik", t: "Pflegetechniken", d: "Wundversorgung, Blutentnahme und PEG-Sonde sicher durchführen.", s: ["wundversorgung", "blut-kapillaer", "blut-venoes", "peg"] },
-    { id: "notfall", t: "Notfälle", d: "Systematisch einschätzen und reanimieren.", s: ["abcde", "bls-aed"] },
+    { id: "notfall", t: "Notfälle", d: "Notfälle erkennen, systematisch einschätzen und die ersten Minuten richtig handeln.", s: ["notfall-erkennen", "abcde", "bls-aed", "atemnot", "verschlucken", "blutung", "bewusstlos"] },
     { id: "team", t: "Zusammenarbeit im Team", d: "Übergeben, delegieren, Feedback und Fehlerkultur.", s: ["sbar", "delegation", "feedback", "konflikte", "interprofessionell", "fehlerkultur"] },
     { id: "gespraeche", t: "Gespräche führen und begleiten", d: "Mit Angehörigen, bei Aphasie, in angespannten und kulturell vielfältigen Situationen und am Lebensende.", s: ["angehoerige", "aphasie", "deeskalation", "transkulturell", "palliative-care"] },
     { id: "krankheiten", t: "Krankheitsbilder", d: "Häufige Krankheitsbilder in der Reha verstehen und pflegen.", s: ["schlaganfall", "diabetes", "herzinsuffizienz", "demenz", "delir", "epilepsie", "sht"] },
@@ -4841,7 +5013,7 @@ const PATHS = {
     { id: "prophylaxen", t: "Prophylaxen steuern", d: "Risiken einschätzen und Massnahmen gezielt planen.", s: ["dekubitus", "sturz", "thrombose", "aspiration", "kontrakturen"] },
     { id: "medi", t: "Medikamente", d: "Richten, kontrollieren, lagern und subkutan injizieren.", s: ["6r", "lagerung", "sc-injektion"] },
     { id: "technik", t: "Pflegetechniken", d: "Wundversorgung, Blutentnahme und PEG-Sonde.", s: ["wundversorgung", "blut-kapillaer", "blut-venoes", "peg"] },
-    { id: "notfall", t: "Notfälle", d: "Systematisch einschätzen und reanimieren.", s: ["abcde", "bls-aed"] },
+    { id: "notfall", t: "Notfälle", d: "Notfälle erkennen, systematisch einschätzen und die ersten Minuten richtig handeln.", s: ["notfall-erkennen", "abcde", "bls-aed", "atemnot", "verschlucken", "blutung", "bewusstlos"] },
     { id: "team", t: "Verantwortung im Team", d: "Übergeben, delegieren, interprofessionell zusammenarbeiten und aus Fehlern lernen.", s: ["sbar", "delegation", "interprofessionell", "fehlerkultur", "feedback", "konflikte"] },
     { id: "gespraeche", t: "Gespräche führen und begleiten", d: "Mit Angehörigen, bei Aphasie, in angespannten und kulturell vielfältigen Situationen und am Lebensende.", s: ["angehoerige", "aphasie", "deeskalation", "transkulturell", "palliative-care"] },
     { id: "krankheiten", t: "Komplexe Krankheitsbilder", d: "Häufige Krankheitsbilder in der Reha einschätzen und pflegen.", s: ["schlaganfall", "sht", "herzinsuffizienz", "delir", "demenz", "epilepsie", "diabetes"] },
@@ -5121,13 +5293,13 @@ const ANIM = {
   haendehygiene: n => {
     const pts = n.points.map(p => p.replace(/^Moment \d+:\s*/, "").replace(/\s*\(.*\)$/, ""));
     const wrap = t => { const w = t.split(" "), out = [""]; w.forEach(x => { if ((out[out.length - 1] + " " + x).trim().length > 22) out.push(x); else out[out.length - 1] = (out[out.length - 1] + " " + x).trim(); }); return out; };
-    const pos = [[110, 64], [330, 64], [550, 64], [560, 270], [100, 270]];
-    const ico = ["people-outline", "syringe-outline", "blood-drop-outline", "walking-outline", "hospitalized-outline"];
-    return { cap: "Die 5 Momente nacheinander. Grün: Hände desinfizieren.", svg: `<svg viewBox="0 0 660 400" class="anim a-5m" role="img" aria-label="Animation der 5 Momente der Händehygiene">
+    const pos = [[110, 56], [330, 56], [550, 56], [560, 268], [100, 268]];
+    const img = n => `/assets/illustrations/nuggets/${n}.webp`;
+    return { cap: "Die 5 Momente nacheinander. Grün: Hände desinfizieren.", svg: `<svg viewBox="0 0 660 410" class="anim a-5m" role="img" aria-label="Animation der 5 Momente der Händehygiene">
       <ellipse cx="330" cy="262" rx="158" ry="96" fill="#e7eee8" stroke="#9fc2ad" stroke-width="2.5" stroke-dasharray="8 8"/>
-      <image href="/assets/illustrations/haende-desinfizieren.svg" x="258" y="174" width="144" height="125" aria-hidden="true"/>
-      <rect x="252" y="320" width="156" height="28" rx="14" fill="#fff"/><text x="330" y="339" text-anchor="middle" class="a-lbl">Patientenumgebung</text>
-      ${pos.map(([x, y], i) => `<g class="a-step" style="--i:${i}"><rect x="${x - 30}" y="${y - 24}" width="60" height="60" rx="18" fill="#14304f" opacity=".07"/><rect x="${x - 30}" y="${y - 30}" width="60" height="60" rx="18" fill="#fff" stroke="#e7dfd2" stroke-width="1.5"/>${IL.ICO(ico[i], x - 17, y - 17, 34, "#14304f")}<circle cx="${x + 28}" cy="${y - 28}" r="14" class="a-dot"/><text x="${x + 28}" y="${y - 23}" text-anchor="middle" class="a-num" style="font-size:14px">${i + 1}</text><text x="${x}" y="${y + 56}" text-anchor="middle" class="a-txt">${wrap(pts[i] || "").map((l, k) => `<tspan x="${x}" dy="${k ? 18 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`).join("")}
+      <clipPath id="hhc"><circle cx="330" cy="236" r="58"/></clipPath><image href="${img("hh-zentrum")}" x="270" y="176" width="120" height="120" clip-path="url(#hhc)" aria-hidden="true"/><circle cx="330" cy="236" r="58" fill="none" stroke="#fff" stroke-width="3"/>
+      <rect x="252" y="318" width="156" height="28" rx="14" fill="#fff"/><text x="330" y="337" text-anchor="middle" class="a-lbl">Patientenumgebung</text>
+      ${pos.map(([x, y], i) => `<g class="a-step" style="--i:${i}"><clipPath id="hhs${i}"><rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="18"/></clipPath><rect x="${x - 38}" y="${y - 32}" width="76" height="76" rx="18" fill="#14304f" opacity=".07"/><rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="18" fill="#fbf8f3"/><image href="${img("hh-moment-" + (i + 1))}" x="${x - 38}" y="${y - 38}" width="76" height="76" clip-path="url(#hhs${i})"/><rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="18" fill="none" stroke="#e7dfd2" stroke-width="1.5"/><circle cx="${x + 36}" cy="${y - 36}" r="14" class="a-dot"/><text x="${x + 36}" y="${y - 31}" text-anchor="middle" class="a-num" style="font-size:14px">${i + 1}</text><text x="${x}" y="${y + 62}" text-anchor="middle" class="a-txt">${wrap(pts[i] || "").map((l, k) => `<tspan x="${x}" dy="${k ? 18 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`).join("")}
     </svg>` };
   },
   abcde: () => {
@@ -5137,12 +5309,15 @@ const ANIM = {
       ${L.map(([a, b, c], i) => `<g class="a-step" style="--i:${i}"><circle cx="${70 + i * 130}" cy="90" r="34" class="a-dot"/><text x="${70 + i * 130}" y="101" text-anchor="middle" class="a-big">${a}</text><text x="${70 + i * 130}" y="156" text-anchor="middle" class="a-txt b">${b}</text><text x="${70 + i * 130}" y="180" text-anchor="middle" class="a-txt">${c}</text></g>`).join("")}
     </svg>` };
   },
-  "bls-aed": () => ({ cap: "Drücken: 5 bis 6 cm tief, 100 bis 120 pro Minute, Verhältnis 30:2.", svg: `<svg viewBox="0 0 660 260" class="anim a-cpr" role="img" aria-label="Animation der Herzdruckmassage im Rhythmus 30 zu 2">
-    <rect x="80" y="196" width="380" height="14" rx="7" fill="#e7dfd2"/><circle cx="130" cy="166" r="28" fill="#e6bfa3"/><path d="M162 150h250a24 24 0 0 1 24 24v22H162z" fill="#8fa9c4"/>
-    <g class="a-push"><rect x="262" y="40" width="22" height="96" rx="11" fill="#14304f"/><rect x="292" y="40" width="22" height="96" rx="11" fill="#14304f"/><ellipse cx="288" cy="140" rx="34" ry="12" fill="#b27b58"/></g>
-    <g class="a-chest"><path d="M232 150h112" stroke="#b23b2c" stroke-width="4" stroke-dasharray="6 6"/></g>
-    <rect x="500" y="56" width="120" height="120" rx="22" fill="#fff" stroke="#e7dfd2" stroke-width="2"/><text x="560" y="112" text-anchor="middle" class="a-count">30</text><text x="560" y="146" text-anchor="middle" class="a-txt">Kompressionen</text>
-  </svg>`, after: el => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el.querySelector(".a-count"), l = el.querySelectorAll(".a-txt")[0]; let k = 0, br = 0; clearInterval(el._iv); el._iv = setInterval(() => { if (!document.body.contains(el)) return clearInterval(el._iv); if (br) { br--; if (!br) { el.classList.remove("breath"); k = 0; } return; } k++; c.textContent = k; if (k >= 30) { el.classList.add("breath"); c.textContent = "2"; l.textContent = "Beatmungen"; br = 4; setTimeout(() => { l.textContent = "Kompressionen"; }, 2200); } }, 545); } })
+  "bls-aed": () => ({ cap: "Drücken: 5 bis 6 cm tief, 100 bis 120 pro Minute (hier 110), Verhältnis 30:2.", svg: `<div class="a-cprv" role="img" aria-label="Herzdruckmassage von der Seite: Die Hände drücken die Mitte des Brustkorbs"><div class="a-spr"></div><div class="a-cnt" aria-hidden="true"><b>1</b><span>Kompressionen</span></div></div>`, after: el => { const spr = el.querySelector(".a-spr"), c = el.querySelector(".a-cnt b"), l = el.querySelector(".a-cnt span"), T = 60 / 110, N = 19;
+    const show = i => { spr.style.backgroundPosition = `${(i % 5) * 25}% ${Math.floor(i / 5) * 33.3333}%`; };
+    show(0); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { c.textContent = "30"; return; }
+    let raf = 0, t0 = 0, vis = false; const total = 30 * T + 2.5;
+    const tick = now => { if (!document.body.contains(el)) return; if (!vis) { raf = 0; return; } if (!t0) t0 = now; const t = ((now - t0) / 1000) % total;
+      if (t >= 30 * T) { show(0); c.textContent = "2"; l.textContent = "Beatmungen"; el.classList.add("breath"); } else { show((Math.floor(((t % T) / T) * N) + 11) % N); c.textContent = Math.min(30, Math.floor(t / T) + 1); l.textContent = "Kompressionen"; el.classList.remove("breath"); }
+      raf = requestAnimationFrame(tick); };
+    const run = on => { vis = on; if (on && !raf) { t0 = 0; raf = requestAnimationFrame(tick); } };
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => run(e.isIntersecting)), { threshold: .2 }).observe(el); else run(true); } })
 };
 function animHtml(n) {
   if (!ANIM[n.id]) return "";
@@ -5300,47 +5475,6 @@ function howHtml() {
     <div class="howgrid">${it.map(([ic, t, d, h, l]) => `<div class="howtile"><i>${ui(ic)}</i><b>${t}</b><p>${d}</p>${h ? `<a href="${h}">${l} →</a>` : ""}</div>`).join("")}</div></section>`;
 }
 
-/* Frage des Tages: wechselt jeden Tag automatisch, aus den bestehenden Quizfragen der gewählten Stufe */
-const FDT_CASE = q => /(Was tust du|Was ist (jetzt )?richtig|Wie reagierst|Was machst du|Was ist zu tun|Was sagst du|Wie gehst du vor|Was ist jetzt wichtig)/i.test(q.q) || (/^(Du |Ein |Eine |Bei |Frau |Herr |Während |Nach |Im |In der |Dein |Deine |Die Patientin|Der Patient)/.test(q.q) && q.q.length > 55);
-const fdtHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-function fdtToday() { const d = new Date(); return { key: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), day: Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5) }; }
-function fdtPick() {
-  const t = fdtToday(), l = state.level !== "Alle" ? state.level : ["AGS", "FaGe", "HF"][((t.day % 3) + 3) % 3];
-  const pool = []; NUGGETS.forEach(n => (n.quiz[l] || []).forEach(q => pool.push({ n, q, c: FDT_CASE(q) })));
-  if (!pool.length) return null;
-  /* Fälle und Wissensfragen gemischt, feste Reihenfolge: jeden Tag die nächste Frage, Wiederholung erst nach dem ganzen Durchgang */
-  const cases = pool.filter(p => p.c).sort((a, b) => fdtHash(a.q.q) - fdtHash(b.q.q)), rest = pool.filter(p => !p.c).sort((a, b) => fdtHash(a.q.q) - fdtHash(b.q.q));
-  const order = []; let ci = 0, ri = 0; while (ci < cases.length || ri < rest.length) { if (ci < cases.length) order.push(cases[ci++]); for (let k = 0; k < 2 && ri < rest.length; k++) order.push(rest[ri++]); }
-  const p = order[((t.day % order.length) + order.length) % order.length];
-  return Object.assign({ l, key: t.key + "-" + l }, p);
-}
-function fdtStore() { try { return JSON.parse(localStorage.getItem("pp-fdt")) || {}; } catch (e) { return {}; } }
-function fdtSave(v) { try { localStorage.setItem("pp-fdt", JSON.stringify(v)); } catch (e) {} }
-function renderFdt() {
-  const box = $("#fdt"); if (!box) return;
-  if (state.q) { box.innerHTML = ""; return; }
-  const p = fdtPick(); if (!p) { box.innerHTML = ""; return; }
-  const st = fdtStore(), ans = st.answers && st.answers[p.key];
-  const date = new Date().toLocaleDateString("de-CH", { weekday: "long", day: "numeric", month: "long" });
-  const opts = p.q.o.map((o, i) => ({ o, i })).sort((a, b) => fdtHash(p.key + a.o) - fdtHash(p.key + b.o));
-  const streak = st.streak && (st.last === fdtToday().key || st.last === fdtYesterday()) ? st.streak : 0;
-  box.innerHTML = `<section class="fdt rv" aria-labelledby="fdt-h"><div class="fdt-head"><div><span class="eyebrow">${p.c ? "Fall des Tages" : "Frage des Tages"} · ${date}</span><h2 id="fdt-h">${esc(p.q.q)}</h2></div><div class="fdt-meta"><span class="lv ${p.l}">${LEVEL_LABEL[p.l]}</span>${streak > 1 ? `<span class="fdt-streak" title="Tage in Folge beantwortet">${streak} Tage in Folge</span>` : ""}</div></div>
-    <div class="fdt-opts" role="group" aria-label="Antworten">${opts.map(({ o, i }) => `<button type="button" data-i="${i}"${ans ? " disabled" : ""} class="${ans ? (i === p.q.a ? "ok" : i === ans.c ? "no" : "") : ""}">${esc(o)}</button>`).join("")}</div>
-    <div class="fdt-res" aria-live="polite">${ans ? fdtResult(p, ans.c) : `<p class="fdt-hint">Jeden Tag eine neue Frage aus den Nuggets. Morgen kommt die nächste.</p>`}</div></section>`;
-  box.querySelectorAll(".fdt-opts button").forEach(b => b.addEventListener("click", () => {
-    const c = +b.dataset.i, s = fdtStore(), today = fdtToday().key;
-    s.answers = s.answers || {}; s.answers[p.key] = { c };
-    if (s.last !== today) { s.streak = s.last === fdtYesterday() ? (s.streak || 0) + 1 : 1; s.last = today; }
-    const keep = Object.keys(s.answers).sort().slice(-30); s.answers = Object.fromEntries(keep.map(k => [k, s.answers[k]]));
-    fdtSave(s); renderFdt(); fixLinks(); const sec = $("#fdt .fdt"); if (sec) sec.classList.add("in"); const r = $("#fdt .fdt-res"); if (r) r.focus && r.setAttribute("tabindex", "-1");
-  }));
-}
-function fdtYesterday() { const d = new Date(Date.now() - 864e5); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-function fdtResult(p, c) {
-  const ok = c === p.q.a;
-  return `<div class="fdt-out ${ok ? "ok" : "no"}"><b>${ok ? "Richtig." : "Nicht ganz."}</b> ${esc(p.q.e || "")}</div><a class="more" href="#${p.n.id}">Mehr dazu im Nugget ${esc(p.n.title)} →</a>`;
-}
-
 function orientHtml(n) {
   const hs = n.theory.map((s, i) => [s.h, i]).filter(([h]) => h && !/^Wichtig:/.test(h)).slice(0, 6);
   return `<div class="orient"><p class="or-meta">${ui("clock").replace("<svg", '<svg width="16" height="16"')}<b>${n.min} Min.</b><span>Theorie, Quiz und Praxistransfer</span></p>
@@ -5491,17 +5625,33 @@ function heroVisual() {
   const qs = qn.quiz[lvl], qf = qs.findIndex(x => /Wie lange/.test(x.q)), qi = qf >= 0 ? qf : 0, q = qs[qi];
   const cn = NUGGETS.find(n => n.id === "vitalzeichen") || NUGGETS[0];
   return `<div class="hero-art mx-visual" aria-hidden="true">
-    <div class="mx-phone"><div class="mx-screen">
-      <div class="mx-sbar"><span>${esc(qn.title.split(":")[0])}</span><span>Quiz ${qi + 1}/${qs.length}</span></div>
-      <div class="mx-prog"><i style="width:${Math.round((qi + 1) / qs.length * 100)}%"></i></div>
-      <p class="mx-q">${esc(q.q)}</p>
-      <ul class="mx-opts">${q.o.map((o, i) => `<li${i === q.a ? ' class="ok"' : ""}><span>${i === q.a ? "✓" : String.fromCharCode(65 + i)}</span>${esc(o)}</li>`).join("")}</ul>
-      <p class="mx-e">${esc(q.e)}</p>
+    <div class="mx-phone"><div class="mx-screen mx-screen-vid">
+      <video class="mx-vid" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="540" height="960" poster="/assets/video/vitalzeichen-loop-poster.webp" data-webm="/assets/video/vitalzeichen-loop.webm" data-mp4="/assets/video/vitalzeichen-loop.mp4" tabindex="-1"></video>
     </div></div>
     <div class="mx-float mx-nug"><span class="mx-nug-art">${art(cn)}</span><span><small>${cn.topic} · ${cn.min} Min.</small><b>${esc(cn.title.split(":")[0])}</b></span></div>
     <div class="mx-float mx-peeps"><span class="mx-stack" aria-hidden="true"><i class="lvd lvd-ags">A</i><i class="lvd lvd-fage">F</i><i class="lvd lvd-hf">H</i></span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
     <div class="mx-float mx-pulse">${hico("_puls", 26)}</div>
   </div>`;
+}
+/* Startseite: Video im Handy. Lädt erst nach dem Seitenaufbau, nicht bei reduzierter Bewegung oder Datensparmodus. */
+function heroVideo() {
+  const v = document.querySelector(".mx-vid");
+  if (!v) return;
+  const rm = matchMedia("(prefers-reduced-motion: reduce)"), con = navigator.connection || {};
+  if (rm.matches || con.saveData || /(^|-)2g$/.test(con.effectiveType || "")) return;
+  let vis = true;
+  const play = () => { if (vis && !rm.matches && !document.hidden) { const pr = v.play(); if (pr) pr.catch(() => {}); } };
+  const start = () => {
+    if (!v.isConnected || v.dataset.on) return;
+    v.dataset.on = "1";
+    v.innerHTML = `<source src="${v.dataset.webm}" type="video/webm"><source src="${v.dataset.mp4}" type="video/mp4">`;
+    v.muted = true; v.load(); play();
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; vis ? play() : v.pause(); }).observe(v);
+    document.addEventListener("visibilitychange", () => document.hidden ? v.pause() : play());
+    rm.addEventListener && rm.addEventListener("change", () => rm.matches ? v.pause() : play());
+  };
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 300));
+  document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
 }
 function renderHome(scrollTo) {
   $("#app").innerHTML = `<div class="home">
@@ -5510,7 +5660,7 @@ function renderHome(scrollTo) {
       <span class="mx-kicker"><i aria-hidden="true"></i>Für AGS, FaGe und Pflege HF</span>
       <h1>Pflegewissen in <em>kleinen Einheiten</em></h1>
       <p class="intro">Kurze Lernnuggets für die Pflegeausbildung in der Schweiz.</p>
-      <div class="mx-cta"><button type="button" class="mx-btn" data-go="inhalt">Nuggets entdecken <span aria-hidden="true">→</span></button><a class="mx-btn ghost" href="#heute">Frage des Tages</a></div>
+      <div class="mx-cta"><button type="button" class="mx-btn" data-go="inhalt">Nuggets entdecken <span aria-hidden="true">→</span></button></div>
       <a class="mx-start" href="#vitalzeichen"><img src="/assets/illustrations/pflege/vitalzeichen.webp" width="64" height="48" alt="" loading="eager" decoding="async"><span><small>Neu hier? Starte mit</small><b>Vitalzeichen</b><em>9 Min. · Theorie, Quiz, Praxistransfer</em></span><i aria-hidden="true">→</i></a>
       <ul class="facts"><li><b>${NUGGETS.length}</b> Lernnuggets</li><li><b>${TOPICS.length}</b> Themen</li><li><b>0 CHF</b> ohne Anmeldung</li></ul>
     </div>
@@ -5530,6 +5680,7 @@ function renderHome(scrollTo) {
   $("#search").addEventListener("input", e => { state.q = e.target.value; renderList(); reveal(); });
   const goBtn = document.querySelector("[data-go]"); if (goBtn) goBtn.addEventListener("click", () => document.getElementById(goBtn.dataset.go).scrollIntoView({ behavior: "smooth" }));
   refreshHome();
+  heroVideo();
   if (scrollTo) setTimeout(() => { const el = document.getElementById(scrollTo); if (el) el.scrollIntoView(); }, 30);
 }
 
@@ -5590,7 +5741,6 @@ function quellenPage() {
     ${groups.filter(([, l]) => l.length).map(([t, l]) => `<h3>${t}</h3><ul class="srclist all">${l.map(it => srcLi(it).replace("</li>", ` <span class="usedin">${all.get(it).map(n => `<a href="#${n.id}">${esc(n.title)}</a>`).join(", ")}</span></li>`)).join("")}</ul>`).join("")}`;
 }
 const PAGES = {
-  heute: () => `<span class="eyebrow">Täglich neu</span><h1>Frage des Tages</h1><p class="lead">Jeden Tag eine neue Frage oder ein kurzer Fall aus den Nuggets, passend zu deiner Stufe.</p><div id="fdt"></div><div id="paths"></div>`,
   funktionen: () => howHtml().replace('<section class="how rv">', '<section class="how in">').replace(/<div class="toolbar-head">[\s\S]*?<\/div><\/div>/, '<span class="eyebrow">So funktioniert es</span><h1>So lernst du mit Pflegepedia</h1>'),
   lernpfade: lernpfadePage,
   berufsbildner: berufsbildnerPage,
@@ -5615,7 +5765,6 @@ function renderPage(k) {
   $("#app").innerHTML = `<article class="page${k === "lernpfade" || k === "berufsbildner" ? " wide" : ""}"><a class="back" href="#">← Startseite</a>${PAGES[k]()}</article>`;
   document.querySelectorAll(".lp-tabs button").forEach(b => b.addEventListener("click", () => { LP_LEVEL = b.dataset.l; renderPage("lernpfade"); fixLinks(); }));
   if (k === "lernpfade" && LP_FOCUS) { const f = LP_FOCUS; LP_FOCUS = null; setTimeout(() => { const el = document.getElementById(f); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); } }, 60); }
-  if (k === "heute") { state.q = ""; renderFdt(); renderPaths(); const f = $("#fdt .fdt"); if (f) f.classList.add("in"); }
   const r = $("#reset");
   if (r) r.addEventListener("click", () => { done = {}; try { localStorage.removeItem("pp-done"); localStorage.removeItem("pp-level"); } catch (e) {} state.level = "Alle"; syncLevels(); $("#resetmsg").textContent = "Gelöscht."; });
 }
@@ -5746,7 +5895,7 @@ function route() {
   else renderHome(h === "ueber" ? "ueber" : null);
   if (isI && n) internDecorate(n);
   internLegal(isI);
-  document.title = isI && !n ? "Interne Lernnuggets · Pflegepedia" : n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "heute" ? "Frage des Tages · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
+  document.title = isI && !n ? "Interne Lernnuggets · Pflegepedia" : n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
   if (h !== "ueber") window.scrollTo(0, 0);
   if (n && (isI ? sub2 : sub) === "vertiefung" && $("#s-vertiefung")) setTimeout(() => $("#s-vertiefung").scrollIntoView(), 30);
   setMeta(n, n || PAGES[h] || h === "ueber" ? h : "");
@@ -5766,7 +5915,7 @@ document.querySelector(".levels").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   setLevel(b.dataset.level);
   const h = curRoute();
-  if (NUGGETS.some(x => x.id === h.split("/")[0]) || h.split("/")[0] === "intern" || h === "lernpfade" || h === "berufsbildner" || h === "heute") route(); else if ($("#herobox")) { refreshHome(); fixLinks(); }
+  if (NUGGETS.some(x => x.id === h.split("/")[0]) || h.split("/")[0] === "intern" || h === "lernpfade" || h === "berufsbildner") route(); else if ($("#herobox")) { refreshHome(); fixLinks(); }
 });
 document.querySelector("footer").addEventListener("click", e => {
   const a = e.target.closest("[data-lv]"); if (!a) return;

@@ -1,11 +1,11 @@
 {
  "": {
-  "hash": "20f6d080a5",
-  "lastmod": "2026-12-14"
+  "hash": "80b48f6f71",
+  "lastmod": "2026-12-15"
  },
  "haendehygiene": {
-  "hash": "e8ddb319fd",
-  "lastmod": "2026-12-14"
+  "hash": "b56bfee740",
+  "lastmod": "2026-12-15"
  },
  "vitalzeichen": {
   "hash": "221c0a69e1",
@@ -16,8 +16,8 @@
   "lastmod": "2026-12-15"
  },
  "sturz": {
-  "hash": "9b81653bc9",
-  "lastmod": "2026-12-14"
+  "hash": "0b366afafe",
+  "lastmod": "2026-12-15"
  },
  "pflegeprozess": {
   "hash": "6622d81f8b",
@@ -52,20 +52,20 @@
   "lastmod": "2026-12-14"
  },
  "6r": {
-  "hash": "a4a5567a61",
-  "lastmod": "2026-12-14"
+  "hash": "5a88b376e5",
+  "lastmod": "2026-12-15"
  },
  "lagerung": {
-  "hash": "4798aebfd9",
-  "lastmod": "2026-12-14"
+  "hash": "c34d3a73e6",
+  "lastmod": "2026-12-15"
  },
  "feedback": {
   "hash": "67d0f07e7f",
   "lastmod": "2026-12-14"
  },
  "schlaganfall": {
-  "hash": "951f14e5c8",
-  "lastmod": "2026-12-14"
+  "hash": "ea808a4935",
+  "lastmod": "2026-12-15"
  },
  "sht": {
   "hash": "f78dc707e6",
@@ -112,8 +112,8 @@
   "lastmod": "2026-12-14"
  },
  "mobilisation": {
-  "hash": "8909e517da",
-  "lastmod": "2026-12-14"
+  "hash": "0155ee4849",
+  "lastmod": "2026-12-15"
  },
  "sc-injektion": {
   "hash": "2f3a8c266e",
@@ -128,11 +128,11 @@
   "lastmod": "2026-12-15"
  },
  "blut-venoes": {
-  "hash": "93f493b3d5",
+  "hash": "e05fa95670",
   "lastmod": "2026-12-15"
  },
  "bls-aed": {
-  "hash": "fcbc84964c",
+  "hash": "f4f9b97f0e",
   "lastmod": "2026-12-15"
  },
  "abcde": {
@@ -140,32 +140,32 @@
   "lastmod": "2026-12-14"
  },
  "notfall-erkennen": {
-  "hash": "b277912e76",
-  "lastmod": "2026-12-14"
+  "hash": "c27cc93dc2",
+  "lastmod": "2026-12-15"
  },
  "atemnot": {
-  "hash": "70db6563be",
+  "hash": "7eccfb03c1",
   "lastmod": "2026-12-15"
  },
  "blutung": {
-  "hash": "742c6daee0",
+  "hash": "7b243ad70e",
   "lastmod": "2026-12-15"
  },
  "verschlucken": {
-  "hash": "1e28d39b1c",
+  "hash": "4951f33f98",
   "lastmod": "2026-12-15"
  },
  "bewusstlos": {
-  "hash": "fbc5d5bb06",
-  "lastmod": "2026-12-14"
+  "hash": "0a1e7c7430",
+  "lastmod": "2026-12-15"
  },
  "isolation": {
   "hash": "b072871ee2",
   "lastmod": "2026-12-14"
  },
  "psa": {
-  "hash": "373ebd155c",
-  "lastmod": "2026-12-14"
+  "hash": "b85387af1d",
+  "lastmod": "2026-12-15"
  },
  "aphasie": {
   "hash": "613141f4dc",
@@ -223,10 +223,6 @@
   "hash": "97fa71e7a4",
   "lastmod": "2026-12-14"
  },
- "heute": {
-  "hash": "151b894981",
-  "lastmod": "2026-12-15"
- },
  "funktionen": {
   "hash": "aa848e6d5f",
   "lastmod": "2026-11-24"
@@ -236,12 +232,12 @@
   "lastmod": "2026-12-14"
  },
  "berufsbildner": {
-  "hash": "2058e47be4",
-  "lastmod": "2026-12-04"
+  "hash": "8a7a319fd3",
+  "lastmod": "2026-12-15"
  },
  "ueber": {
-  "hash": "b70c159733",
-  "lastmod": "2026-12-14"
+  "hash": "88d06780f3",
+  "lastmod": "2026-12-15"
  },
  "quellen": {
   "hash": "15675ee1ed",
