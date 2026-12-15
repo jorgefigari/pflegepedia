@@ -3371,19 +3371,18 @@ Object.assign(FIG, {
   },
   virchow: () => {
     const corner = (x, y, title, l1, l2) => `<circle cx="${x}" cy="${y}" r="42" fill="#fff" stroke="${NV}" stroke-width="3"/>${T(x, y + 64, title, { s: 14, w: 800, c: NV, f: FD })}${T(x, y + 82, l1, { s: 12, c: "#5b6878" })}${T(x, y + 98, l2, { s: 12, c: "#5b6878" })}`;
-    return `<svg viewBox="0 0 720 350" role="img" aria-label="Virchow-Trias und Muskelpumpe"><rect width="720" height="350" fill="#fff"/><g transform="translate(0 22)">
+    return `<svg viewBox="0 0 720 350" role="img" aria-label="Virchow-Trias und Muskelpumpe"><rect width="720" height="350" fill="#fbf8f3"/><g transform="translate(0 22)">
       <path d="M200 58L80 222H320Z" fill="${SF}" stroke="${LN}" stroke-width="4" stroke-linejoin="round"/>${T(200, 168, "Thrombose", { s: 15, w: 800, c: RD, f: FD })}<circle cx="200" cy="186" r="7" fill="${RD}"/>
       ${corner(200, 58, "", "", "")}<path d="M180 52h40M180 64h40" stroke="${NV}" stroke-width="3"/><path d="M186 58h28" stroke="${NV}" stroke-width="2" stroke-dasharray="2 5"/>${T(200, 4, "Langsamer Blutfluss", { s: 13.5, w: 800, c: NV, f: FD })}
       ${corner(80, 222, "Gefässwand", "geschädigt, z. B.", "nach Operation")}<path d="M60 216c10-4 14 6 22 2s12-8 20-2" fill="none" stroke="${NV}" stroke-width="3"/><path d="M78 226l6 8" stroke="${RD}" stroke-width="3"/>
       ${corner(320, 222, "Gerinnbarkeit", "erhöht, z. B. bei", "Flüssigkeitsmangel")}<circle cx="310" cy="216" r="7" fill="${RD}"/><circle cx="326" cy="226" r="6" fill="${RD}"/><circle cx="318" cy="210" r="5" fill="${RD}" opacity=".7"/>
       </g>
       </g><g><path d="M440 20v310" stroke="${LN}" stroke-width="2"/>
-      ${T(590, 26, "Muskelpumpe", { s: 15, w: 800, c: NV, f: FD })}
-      <path d="M560 300V60" stroke="#7fb2e5" stroke-width="22" stroke-linecap="round"/>${[110, 170, 230].map(y => `<path d="M552 ${y}l8-10 8 10" fill="none" stroke="${NV}" stroke-width="3" stroke-linejoin="round"/>`).join("")}
-      <path d="M530 140c-30 10-30 90 0 100M590 140c30 10 30 90 0 100" fill="none" stroke="#d98f86" stroke-width="16" stroke-linecap="round"/>
-      <path d="M484 190h34M636 190h-34" stroke="${YE}" stroke-width="5" stroke-linecap="round"/><path d="M510 182l12 8-12 8M610 182l-12 8 12 8" fill="none" stroke="${YE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M560 74V44" stroke="${GR}" stroke-width="4"/><path d="M552 52l8-10 8 10" fill="none" stroke="${GR}" stroke-width="4" stroke-linejoin="round"/>${T(600, 56, "zum Herzen", { a: "start", s: 12.5, w: 700, c: GR })}
-      ${T(644, 196, "Wade", { a: "start", s: 12.5, c: "#5b6878" })}${T(590, 330, "Venenklappen verhindern den Rückfluss", { s: 12, c: "#5b6878" })}</g>
+      ${T(590, 26, "Muskelpumpe", { s: 15, w: 800, c: NV, f: FD })}${(() => {
+        const m = gimg("thrombose-muskelpumpe", 470, 40, 240, 276), [vx, vy] = gpt(m, .455, .09), [wx, wy] = gpt(m, .4, .43);
+        return m.svg + `<path d="M${vx.toFixed(1)} ${(vy + 14).toFixed(1)}v-24" stroke="${GR}" stroke-width="4"/><path d="M${(vx - 8).toFixed(1)} ${(vy - 2).toFixed(1)}l8-10 8 10" fill="none" stroke="${GR}" stroke-width="4" stroke-linejoin="round"/>` + T(vx + 14, vy + 2, "zum Herzen", { a: "start", s: 12.5, w: 700, c: GR }) + GLN(wx, wy, 466, wy, "#5b6878") + T(462, wy + 4, "Wade", { a: "end", s: 12.5, c: "#5b6878" });
+      })()}
+      ${T(590, 336, "Venenklappen verhindern den Rückfluss", { s: 12, c: "#5b6878" })}</g>
     </svg>`;
   },
   essen: () => {
@@ -4404,6 +4403,103 @@ const GLYPH = {
 /* Icons: Health Icons (healthicons.org), CC0 / MIT */
 /* Szenen aus unDraw (frei nutzbar), in der Pflegepedia-Palette umgefärbt */
 /* Szenen für die Nugget-Karten und -Köpfe: Gemini-Illustrationen (flach, Pflegepedia-Palette), photo: true = ganze Fläche in Seitenfarbe */
+/* Gemini-Illustrationen in Schemafiguren (Text und Nummern liegen als Vektor darüber) */
+const GI = {"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95]};
+const gimg = (n, x, y, w, h) => {
+  const [iw, ih] = GI[n], s = Math.min(w / iw, h / ih), dw = iw * s, dh = ih * s, dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+  return { x: dx, y: dy, w: dw, h: dh, c: GI[n].slice(2), svg: `<image href="/assets/illustrations/nuggets/${n}.webp" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}"/>` };
+};
+const gpt = (b, fx, fy) => [b.x + (fx - b.c[0]) / (b.c[2] - b.c[0]) * b.w, b.y + (fy - b.c[1]) / (b.c[3] - b.c[1]) * b.h];
+const GLN = (x1, y1, x2, y2, c = "#5b6878") => `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3" fill="${c}"/>`;
+Object.assign(FIG, {
+  atemlagerung: () => {
+    const items = [["atemnot-kutschersitz", "Kutschersitz", "vorgebeugt, Arme auf den Knien"], ["atemnot-oberkoerper", "Oberkörper hoch", "im Bett, Arme mit Kissen gestützt"], ["atemnot-arme", "Arme abgestützt", "am Tisch, leicht vorgebeugt"]];
+    let o = T(360, 28, "Nie flach hinlegen", { s: 16, w: 800, c: RD, f: FD });
+    items.forEach(([n, t, s2], i) => {
+      const x = 12 + i * 238, b = gimg(n, x, 44, 226, 206);
+      o += b.svg + T(x + 113, 276, t, { s: 14, w: 700, c: NV, f: FD }) + T(x + 113, 294, s2, { s: 12.5, c: "#5b6878" });
+    });
+    return `<svg viewBox="0 0 720 312" role="img" aria-label="Lagerungen bei Atemnot: Kutschersitz, Oberkörper hoch, Arme abgestützt"><rect width="720" height="312" fill="#fbf8f3"/>${o}</svg>`;
+  },
+  essen: () => {
+    const cards = [["aspiration-sicher", "Sicher", GR, "#eef7f1", ["Aufrecht, etwa 90 Grad, Kopf leicht nach vorne", "Danach 30 Minuten aufrecht bleiben"], 10, true], ["aspiration-gefaehrlich", "Gefährlich", RD, "#fbefee", ["Halb liegend im Bett, Kopf nach hinten", "Flüssigkeit gelangt leichter in die Luftröhre"], 370, false]];
+    let o = "";
+    cards.forEach(([n, t, c, bg, cap, x, ok]) => {
+      o += `<rect x="${x}" y="10" width="340" height="350" rx="16" fill="#fbf8f3" stroke="${c}" stroke-width="2.5"/><circle cx="${x + 30}" cy="40" r="14" fill="${c}"/>`;
+      o += ok ? `<path d="M${x + 23} 40l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="M${x + 24} 34l12 12M${x + 36} 34l-12 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+      o += T(x + 54, 46, t, { a: "start", s: 18, w: 800, c, f: FD }) + gimg(n, x + 12, 64, 316, 226).svg;
+      o += cap.map((l, i) => T(x + 170, 312 + i * 18, l, { s: 12.5, c: i ? "#5b6878" : "#17283b" })).join("");
+    });
+    return `<svg viewBox="0 0 720 370" role="img" aria-label="Sichere und gefährliche Haltung beim Essen und Trinken"><rect width="720" height="370" fill="#fff"/>${o}</svg>`;
+  },
+  blutstopp: () => {
+    const st = [["blutung-druck", "Fest drücken", "Kompresse direkt auf die Wunde"], ["blutung-hochhalten", "Hochhalten", "über Herzhöhe"], ["blutung-druckverband", "Druckverband", "Kompresse, Polster, Binde"]];
+    let o = "";
+    st.forEach(([n, t, s2], i) => {
+      const x = 12 + i * 238;
+      o += NUM(x + 14, 28, i + 1, RD) + T(x + 36, 26, t, { a: "start", s: 15, w: 700, c: "#17283b", f: FD }) + T(x + 36, 44, s2, { a: "start", s: 12.5, c: "#5b6878" }) + gimg(n, x, 60, 226, 196).svg;
+    });
+    o += T(360, 290, "Handschuhe tragen. Blutet es durch: zweiten Verband darüber, nicht abnehmen.", { s: 13.5, w: 700, c: NV });
+    return `<svg viewBox="0 0 720 312" role="img" aria-label="Starke Blutung stoppen: drücken, hochhalten, Druckverband"><rect width="720" height="312" fill="#fbf8f3"/>${o}</svg>`;
+  },
+  injektionsstellen: () => {
+    const body = gimg("sc-stellen", 16, 12, 200, 290), sk = gimg("sc-schnitt", 404, 36, 306, 230);
+    let o = body.svg + sk.svg;
+    [["Oberarm", .642, .316], ["Bauch", .534, .41], ["Oberschenkel", .589, .62]].forEach(([t, fx, fy]) => {
+      const [px, py] = gpt(body, fx, fy);
+      o += GLN(px, py, 222, py) + T(228, py + 4.5, t, { a: "start", s: 13, w: 700, c: "#17283b", f: FD });
+    });
+    o += T(116, 322, "Geeignete Stellen (gelb)", { s: 12.5, c: "#5b6878" });
+    [["Haut", .57], ["Subkutis", .68], ["Muskel", .775]].forEach(([t, fy]) => { o += T(396, gpt(sk, 0, fy)[1] + 4, t, { a: "end", s: 12, c: "#5b6878" }); });
+    o += T(gpt(sk, .272, 0)[0] + 0, sk.y + sk.h + 22, "90° Standard", { s: 14, w: 800, c: NV, f: FD }) + T(gpt(sk, .725, 0)[0], sk.y + sk.h + 22, "45° bei dünner Person", { s: 14, w: 800, c: NV, f: FD });
+    o += T(540, sk.y + sk.h + 48, "Ziel: das Unterhautfettgewebe, nicht den Muskel", { s: 12.5, c: "#5b6878" });
+    return `<svg viewBox="0 0 720 330" role="img" aria-label="Geeignete Injektionsstellen und Einstichwinkel bei der subkutanen Injektion"><rect width="720" height="330" fill="#fbf8f3"/>${o}</svg>`;
+  },
+  fingerbeere: () => {
+    const h = gimg("blut-fingerbeere", 130, 44, 190, 240), f = gimg("blut-fingerkuppe", 350, 44, 190, 240);
+    let o = h.svg + f.svg;
+    const [mx, my] = gpt(h, .5, .15);
+    o += T(mx, 26, "Mittel- und Ringfinger", { s: 13, w: 800, c: GR, f: FD }) + GLN(mx, my - 8, mx, 32, GR);
+    const [ix, iy] = gpt(h, .4, .42);
+    o += T(12, iy - 6, "Daumen und", { a: "start", s: 12.5, c: "#5b6878" }) + T(12, iy + 10, "Zeigefinger meiden", { a: "start", s: 12.5, c: "#5b6878" }) + GLN(ix, iy, 124, iy + 4);
+    o += T(h.x + h.w / 2, 306, "Handinnenfläche", { s: 13, w: 700, c: "#17283b", f: FD }) + T(f.x + f.w / 2, 306, "Fingerkuppe von vorne", { s: 13, w: 700, c: "#17283b", f: FD });
+    const [sx, sy] = gpt(f, .633, .545), [cx2, cy2] = gpt(f, .5, .5), [dx, dy] = gpt(f, .636, .53);
+    o += GLN(sx, sy - 24, 556, 104, GR) + T(562, 108, "seitlich stechen", { a: "start", s: 13, w: 800, c: GR, f: FD });
+    o += GLN(cx2, cy2, 556, 150, RD) + T(562, 154, "nicht in die Mitte", { a: "start", s: 13, w: 800, c: RD, f: FD });
+    o += GLN(dx, dy + 6, 556, 200) + T(562, 198, "kleiner Tropfen,", { a: "start", s: 12.5, c: "#5b6878" }) + T(562, 214, "ohne Quetschen", { a: "start", s: 12.5, c: "#5b6878" });
+    return `<svg viewBox="0 0 720 324" role="img" aria-label="Kapilläre Blutentnahme: die richtige Stelle an der Fingerbeere"><rect width="720" height="324" fill="#fbf8f3"/>${o}</svg>`;
+  },
+  ellenbeuge: () => {
+    const a = gimg("blut-ellenbeuge", 10, 56, 700, 340);
+    let o = a.svg;
+    const [tx, ty] = gpt(a, .156, .39), [jx, jy] = gpt(a, .378, .5), [cx, cy] = gpt(a, .535, .51), [bx, by] = gpt(a, .62, .58);
+    o += T(tx, 22, "Stauschlauch", { s: 13, w: 800, c: NV, f: FD }) + T(tx, 38, "max. etwa 1 Minute", { s: 11.5, c: "#5b6878" }) + GLN(tx, ty - 28, tx, 44, NV);
+    o += `<circle cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="16" fill="none" stroke="${RD}" stroke-width="3"/>` + GLN(jx, jy - 16, jx + 60, 40, RD) + T(jx + 68, 28, "V. mediana cubiti", { a: "start", s: 13.5, w: 800, c: RD, f: FD }) + T(jx + 68, 44, "erste Wahl", { a: "start", s: 12, c: "#5b6878" });
+    o += GLN(cx, cy, cx + 50, cy - 70, "#3f6aa8") + T(cx + 56, cy - 70, "V. cephalica", { a: "start", s: 13, w: 800, c: "#3f6aa8", f: FD });
+    o += GLN(bx, by, bx + 50, by + 56, "#3f6aa8") + T(bx + 56, by + 60, "V. basilica", { a: "start", s: 13, w: 800, c: "#3f6aa8", f: FD });
+    const ly = a.y + a.h + 14;
+    o += `<path d="M${tx.toFixed(1)} ${ly}v10H${jx.toFixed(1)}v-10" fill="none" stroke="${NV}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` + T((tx + jx) / 2, ly + 42, "etwa eine Handbreit (7 bis 10 cm)", { s: 13.5, w: 700, c: NV, f: FD });
+    o += T(40, ly + 14, "Oberarm", { a: "start", s: 12, c: "#5b6878" }) + T(690, ly + 14, "Unterarm, Hand", { a: "end", s: 12, c: "#5b6878" });
+    const H = Math.round(ly + 62);
+    return `<svg viewBox="0 0 720 ${H}" role="img" aria-label="Venenpunktion: die richtige Vene in der Ellenbeuge"><rect width="720" height="${H}" fill="#fbf8f3"/>${o}</svg>`;
+  },
+  erstickung: () => {
+    const c1 = gimg("verschlucken-rueckenschlaege", 252, 104, 210, 160), c2 = gimg("verschlucken-heimlich", 492, 104, 210, 160);
+    let s = BOXF(250, 16, 220, 64, 0, "Kann die Person husten?", ["sprechen, atmen?"]);
+    s += BOXF(20, 120, 210, 84, 0, "Ja: leicht", ["kräftig husten lassen,", "bei ihr bleiben, melden"]);
+    s += `<rect x="248" y="100" width="218" height="232" rx="14" fill="#fdf1ef" stroke="${RD}" stroke-width="2"/><rect x="488" y="100" width="218" height="232" rx="14" fill="#fdf1ef" stroke="${RD}" stroke-width="2"/>` + c1.svg + c2.svg;
+    s += NUM(272, 124, 1, RD) + NUM(512, 124, 2, RD);
+    s += T(357, 286, "5 Rückenschläge", { s: 14, w: 800, c: RD, f: FD }) + T(357, 302, "vorbeugen, zwischen", { s: 12, c: "#5b6878" }) + T(357, 318, "die Schulterblätter", { s: 12, c: "#5b6878" });
+    s += T(597, 286, "5 Kompressionen", { s: 14, w: 800, c: RD, f: FD }) + T(597, 302, "Oberbauch (Heimlich),", { s: 12, c: "#5b6878" }) + T(597, 318, "dann wieder Schritt 1", { s: 12, c: "#5b6878" });
+    s += BOXF(270, 354, 430, 56, 0, "Bewusstlos: hinlegen, alarmieren, Herzdruckmassage", [], true);
+    s += ARR("M300 80L170 118") + ARR("M360 80v18", RD) + ARR("M468 200h18", RD) + ARR("M597 332v20", RD);
+    s += T(214, 96, "ja", { s: 12.5, w: 700, c: NV, f: FD }) + T(372, 96, "nein", { a: "start", s: 12.5, w: 700, c: RD, f: FD });
+    s += `<path d="M600 100c0-26-40-30-140-30" stroke="${RD}" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#nb)"/>` + T(606, 86, "abwechseln", { a: "start", s: 12, w: 700, c: RD, f: FD });
+    s += T(40, 258, "Hilfe rufen!", { a: "start", s: 15, w: 800, c: RD, f: FD });
+    return `<svg viewBox="0 0 720 426" role="img" aria-label="Vorgehen bei Verschlucken">${DEFS}<rect width="720" height="426" fill="#fff"/>${s}</svg>`;
+  }
+});
+
 const HERO_SCENE = {
   "6r": { src: "/assets/illustrations/pflege/6r.webp", w: 1152, h: 864, photo: true, alt: "Hände richten Medikamente an einem Medikamentenwagen, daneben Wasserglas und Patientenarmband" },
   "abcde": { src: "/assets/illustrations/pflege/abcde.webp", w: 1152, h: 864, photo: true, alt: "Pflegefachperson beurteilt eine Patientin im Bett, daneben ein Monitor" },
