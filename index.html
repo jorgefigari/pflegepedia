@@ -1051,6 +1051,8 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
 .home .mx-phone { width: 286px; border-radius: 46px; background: #08131f; padding: 10px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 50px 90px -30px rgba(0,0,0,.7); transform: rotate(4deg); position: relative; z-index: 1; }
 .home .mx-phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 76px; height: 20px; margin-left: -38px; background: #08131f; border-radius: 99px; z-index: 2; }
 .home .mx-screen { background: var(--bg); border-radius: 37px; padding: 50px 16px 18px; color: var(--ink); min-height: 500px; }
+.home .mx-screen-vid { padding: 0; min-height: 0; aspect-ratio: 9 / 17.4; overflow: hidden; display: grid; place-items: center; background: #f7f1e8; }
+.home .mx-vid { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #f7f1e8; pointer-events: none; }
 .home .mx-sbar { display: flex; justify-content: space-between; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .home .mx-prog { height: 6px; background: var(--line); border-radius: 99px; margin: 10px 0 0; overflow: hidden; }
 .home .mx-prog i { display: block; height: 100%; background: var(--brand); border-radius: 99px; }
@@ -1081,6 +1083,7 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
   .home .mx-phone { width: 232px; border-radius: 38px; padding: 8px; }
   .home .mx-phone::before { top: 16px; width: 60px; height: 16px; margin-left: -30px; }
   .home .mx-screen { border-radius: 31px; padding: 40px 12px 14px; min-height: 0; }
+  .home .mx-screen-vid { padding: 0; }
   .home .mx-q { font-size: 14.5px; margin: 12px 0 10px; }
   .home .mx-opts li { font-size: 11.5px; padding: 7px 9px; border-radius: 12px; }
   .home .mx-opts li span { width: 20px; height: 20px; font-size: 10px; }
@@ -1132,12 +1135,8 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
       <ul class="facts"><li><b>55</b> Lernnuggets</li><li><b>10</b> Themen</li><li><b>0 CHF</b> ohne Anmeldung</li></ul>
     </div>
     <div class="hero-art mx-visual" aria-hidden="true">
-    <div class="mx-phone"><div class="mx-screen">
-      <div class="mx-sbar"><span>Händehygiene</span><span>Quiz 1/5</span></div>
-      <div class="mx-prog"><i style="width:20%"></i></div>
-      <p class="mx-q">Vor welcher Tätigkeit gilt Moment 2, die aseptische Tätigkeit?</p>
-      <ul class="mx-opts"><li><span>A</span>Vor dem Bettenmachen</li><li class="ok"><span>✓</span>Vor einer subkutanen Injektion</li><li><span>C</span>Vor dem Servieren des Essens</li></ul>
-      <p class="mx-e">Bei Injektionen, Verbandwechseln und Blutentnahmen gelangen Keime sonst direkt in den Körper.</p>
+    <div class="mx-phone"><div class="mx-screen mx-screen-vid">
+      <video class="mx-vid" muted="" loop="" playsinline="" disablepictureinpicture="" disableremoteplayback="" preload="none" width="540" height="960" poster="/assets/video/vitalzeichen-loop-poster.webp" data-webm="/assets/video/vitalzeichen-loop.webm" data-mp4="/assets/video/vitalzeichen-loop.mp4" tabindex="-1"></video>
     </div></div>
     <div class="mx-float mx-nug"><span class="mx-nug-art"><svg data-photo="" viewBox="28 86 528 330" preserveAspectRatio="xMidYMid meet" style="background:#fbf8f3" aria-hidden="true" focusable="false"><image href="/assets/illustrations/pflege/vitalzeichen.webp" x="72" y="86" width="440" height="330"></image></svg></span><span><small>Beobachten · 9 Min.</small><b>Vitalzeichen</b></span></div>
     <div class="mx-float mx-peeps"><span class="mx-stack" aria-hidden="true"><i class="lvd lvd-ags">A</i><i class="lvd lvd-fage">F</i><i class="lvd lvd-hf">H</i></span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
@@ -6813,17 +6812,33 @@ function heroVisual() {
   const qs = qn.quiz[lvl], qf = qs.findIndex(x => /Wie lange/.test(x.q)), qi = qf >= 0 ? qf : 0, q = qs[qi];
   const cn = NUGGETS.find(n => n.id === "vitalzeichen") || NUGGETS[0];
   return `<div class="hero-art mx-visual" aria-hidden="true">
-    <div class="mx-phone"><div class="mx-screen">
-      <div class="mx-sbar"><span>${esc(qn.title.split(":")[0])}</span><span>Quiz ${qi + 1}/${qs.length}</span></div>
-      <div class="mx-prog"><i style="width:${Math.round((qi + 1) / qs.length * 100)}%"></i></div>
-      <p class="mx-q">${esc(q.q)}</p>
-      <ul class="mx-opts">${q.o.map((o, i) => `<li${i === q.a ? ' class="ok"' : ""}><span>${i === q.a ? "✓" : String.fromCharCode(65 + i)}</span>${esc(o)}</li>`).join("")}</ul>
-      <p class="mx-e">${esc(q.e)}</p>
+    <div class="mx-phone"><div class="mx-screen mx-screen-vid">
+      <video class="mx-vid" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="540" height="960" poster="/assets/video/vitalzeichen-loop-poster.webp" data-webm="/assets/video/vitalzeichen-loop.webm" data-mp4="/assets/video/vitalzeichen-loop.mp4" tabindex="-1"></video>
     </div></div>
     <div class="mx-float mx-nug"><span class="mx-nug-art">${art(cn)}</span><span><small>${cn.topic} · ${cn.min} Min.</small><b>${esc(cn.title.split(":")[0])}</b></span></div>
     <div class="mx-float mx-peeps"><span class="mx-stack" aria-hidden="true"><i class="lvd lvd-ags">A</i><i class="lvd lvd-fage">F</i><i class="lvd lvd-hf">H</i></span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
     <div class="mx-float mx-pulse">${hico("_puls", 26)}</div>
   </div>`;
+}
+/* Startseite: Video im Handy. Lädt erst nach dem Seitenaufbau, nicht bei reduzierter Bewegung oder Datensparmodus. */
+function heroVideo() {
+  const v = document.querySelector(".mx-vid");
+  if (!v) return;
+  const rm = matchMedia("(prefers-reduced-motion: reduce)"), con = navigator.connection || {};
+  if (rm.matches || con.saveData || /(^|-)2g$/.test(con.effectiveType || "")) return;
+  let vis = true;
+  const play = () => { if (vis && !rm.matches && !document.hidden) { const pr = v.play(); if (pr) pr.catch(() => {}); } };
+  const start = () => {
+    if (!v.isConnected || v.dataset.on) return;
+    v.dataset.on = "1";
+    v.innerHTML = `<source src="${v.dataset.webm}" type="video/webm"><source src="${v.dataset.mp4}" type="video/mp4">`;
+    v.muted = true; v.load(); play();
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; vis ? play() : v.pause(); }).observe(v);
+    document.addEventListener("visibilitychange", () => document.hidden ? v.pause() : play());
+    rm.addEventListener && rm.addEventListener("change", () => rm.matches ? v.pause() : play());
+  };
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 300));
+  document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
 }
 function renderHome(scrollTo) {
   $("#app").innerHTML = `<div class="home">
@@ -6852,6 +6867,7 @@ function renderHome(scrollTo) {
   $("#search").addEventListener("input", e => { state.q = e.target.value; renderList(); reveal(); });
   const goBtn = document.querySelector("[data-go]"); if (goBtn) goBtn.addEventListener("click", () => document.getElementById(goBtn.dataset.go).scrollIntoView({ behavior: "smooth" }));
   refreshHome();
+  heroVideo();
   if (scrollTo) setTimeout(() => { const el = document.getElementById(scrollTo); if (el) el.scrollIntoView(); }, 30);
 }
 

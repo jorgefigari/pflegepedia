@@ -5451,17 +5451,33 @@ function heroVisual() {
   const qs = qn.quiz[lvl], qf = qs.findIndex(x => /Wie lange/.test(x.q)), qi = qf >= 0 ? qf : 0, q = qs[qi];
   const cn = NUGGETS.find(n => n.id === "vitalzeichen") || NUGGETS[0];
   return `<div class="hero-art mx-visual" aria-hidden="true">
-    <div class="mx-phone"><div class="mx-screen">
-      <div class="mx-sbar"><span>${esc(qn.title.split(":")[0])}</span><span>Quiz ${qi + 1}/${qs.length}</span></div>
-      <div class="mx-prog"><i style="width:${Math.round((qi + 1) / qs.length * 100)}%"></i></div>
-      <p class="mx-q">${esc(q.q)}</p>
-      <ul class="mx-opts">${q.o.map((o, i) => `<li${i === q.a ? ' class="ok"' : ""}><span>${i === q.a ? "✓" : String.fromCharCode(65 + i)}</span>${esc(o)}</li>`).join("")}</ul>
-      <p class="mx-e">${esc(q.e)}</p>
+    <div class="mx-phone"><div class="mx-screen mx-screen-vid">
+      <video class="mx-vid" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="540" height="960" poster="/assets/video/vitalzeichen-loop-poster.webp" data-webm="/assets/video/vitalzeichen-loop.webm" data-mp4="/assets/video/vitalzeichen-loop.mp4" tabindex="-1"></video>
     </div></div>
     <div class="mx-float mx-nug"><span class="mx-nug-art">${art(cn)}</span><span><small>${cn.topic} · ${cn.min} Min.</small><b>${esc(cn.title.split(":")[0])}</b></span></div>
     <div class="mx-float mx-peeps"><span class="mx-stack" aria-hidden="true"><i class="lvd lvd-ags">A</i><i class="lvd lvd-fage">F</i><i class="lvd lvd-hf">H</i></span><span><b>AGS · FaGe · HF</b><small>Lernen ohne Anmeldung</small></span></div>
     <div class="mx-float mx-pulse">${hico("_puls", 26)}</div>
   </div>`;
+}
+/* Startseite: Video im Handy. Lädt erst nach dem Seitenaufbau, nicht bei reduzierter Bewegung oder Datensparmodus. */
+function heroVideo() {
+  const v = document.querySelector(".mx-vid");
+  if (!v) return;
+  const rm = matchMedia("(prefers-reduced-motion: reduce)"), con = navigator.connection || {};
+  if (rm.matches || con.saveData || /(^|-)2g$/.test(con.effectiveType || "")) return;
+  let vis = true;
+  const play = () => { if (vis && !rm.matches && !document.hidden) { const pr = v.play(); if (pr) pr.catch(() => {}); } };
+  const start = () => {
+    if (!v.isConnected || v.dataset.on) return;
+    v.dataset.on = "1";
+    v.innerHTML = `<source src="${v.dataset.webm}" type="video/webm"><source src="${v.dataset.mp4}" type="video/mp4">`;
+    v.muted = true; v.load(); play();
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; vis ? play() : v.pause(); }).observe(v);
+    document.addEventListener("visibilitychange", () => document.hidden ? v.pause() : play());
+    rm.addEventListener && rm.addEventListener("change", () => rm.matches ? v.pause() : play());
+  };
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 300));
+  document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
 }
 function renderHome(scrollTo) {
   $("#app").innerHTML = `<div class="home">
@@ -5490,6 +5506,7 @@ function renderHome(scrollTo) {
   $("#search").addEventListener("input", e => { state.q = e.target.value; renderList(); reveal(); });
   const goBtn = document.querySelector("[data-go]"); if (goBtn) goBtn.addEventListener("click", () => document.getElementById(goBtn.dataset.go).scrollIntoView({ behavior: "smooth" }));
   refreshHome();
+  heroVideo();
   if (scrollTo) setTimeout(() => { const el = document.getElementById(scrollTo); if (el) el.scrollIntoView(); }, 30);
 }
 
