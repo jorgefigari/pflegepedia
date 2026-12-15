@@ -41,6 +41,19 @@ input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outl
 .meta { font-size: .88rem; color: #5b6573; }
 .body { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
 .body ol, .body ul { padding-left: 1.3em; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; }
+.chip { font: 700 .78rem "Plus Jakarta Sans", sans-serif; letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-ink); }
+.chip.dark { background: #e8eef4; color: var(--brand); }
+.card p.kurz { margin: 0 0 12px; color: #3d4856; }
+.card .btn { padding: 10px 18px; font-size: .95rem; }
+.body h3 { font-size: 1.05rem; margin: 1.3em 0 .4em; }
+.body h3:first-child { margin-top: 0; }
+.merke { margin: 1.2em 0; padding: 14px 18px; border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; background: var(--gold-soft); }
+.merke b { display: block; font: 800 .8rem "Plus Jakarta Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 2px; }
+.tbl { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .97rem; }
+.tbl th { text-align: left; background: var(--brand); color: #fff; font: 700 .85rem "Plus Jakarta Sans", sans-serif; padding: 8px 12px; }
+.tbl td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl tr td:first-child { width: 32%; }
 .who { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 1em; }
 [hidden] { display: none !important; }
 </style>
@@ -52,7 +65,7 @@ input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outl
   <div id="login">
     <p class="lead">Für Institutionen: Geben Sie den Code ein, den Sie von Ihrer Bildungsverantwortlichen erhalten haben. Danach sehen Sie die internen Lernnuggets Ihres Betriebs.</p>
     <form id="f" autocomplete="off">
-      <input id="code" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false">
+      <input id="code" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="14">
       <button class="btn" id="go">Freischalten</button>
     </form>
     <p id="msg" role="alert"></p>
@@ -79,14 +92,25 @@ async function show() {
   if (!r.ok) { sessionStorage.removeItem(KEY); return; }
   const list = await r.json();
   $("#login").hidden = true; $("#out").hidden = false; $("#inst").textContent = s.institution;
-  $("#list").innerHTML = list.map(n => '<article class="card"><h2>' + esc(n.titel) + '</h2><div class="meta">Stand ' + esc(n.stand) + '</div><div data-slug="' + esc(n.slug) + '"><button class="link">Öffnen</button></div></article>').join("") || "<p>Für Ihre Institution gibt es noch keine Nuggets.</p>";
+  $("#list").innerHTML = list.map(n => '<article class="card" data-slug="' + esc(n.slug) + '"><h2>' + esc(n.titel) + '</h2><div class="chips"><span class="chip dark">Stand ' + esc(n.stand) + '</span>' + (n.dauer ? '<span class="chip">' + esc(n.dauer) + '</span>' : "") + '</div>' + (n.kurz ? '<p class="kurz">' + esc(n.kurz) + '</p>' : "") + '<button class="btn" aria-expanded="false">Nugget lesen</button><div class="body" hidden></div></article>').join("") || "<p>Für Ihre Institution gibt es noch keine Nuggets.</p>";
 }
 $("#list").addEventListener("click", async e => {
-  const box = e.target.closest("[data-slug]"); if (!box || e.target.tagName !== "BUTTON") return;
-  const r = await call("/api/nuggets?slug=" + encodeURIComponent(box.dataset.slug));
-  if (!r.ok) { sessionStorage.removeItem(KEY); location.reload(); return; }
-  const n = await r.json();
-  box.innerHTML = '<div class="body">' + n.html + '<p class="meta">Kontakt: ' + esc(n.kontakt || "-") + '</p></div>';
+  const btn = e.target.closest("button.btn"); if (!btn) return;
+  const card = btn.closest("[data-slug]"), body = card.querySelector(".body");
+  if (!body.hidden) { body.hidden = true; btn.textContent = "Nugget lesen"; btn.setAttribute("aria-expanded", "false"); return; }
+  if (!body.dataset.loaded) {
+    btn.disabled = true;
+    const r = await call("/api/nuggets?slug=" + encodeURIComponent(card.dataset.slug));
+    btn.disabled = false;
+    if (!r.ok) { sessionStorage.removeItem(KEY); location.reload(); return; }
+    const n = await r.json();
+    body.innerHTML = n.html + '<p class="meta">Kontakt: ' + esc(n.kontakt || "-") + '</p>'; body.dataset.loaded = "1";
+  }
+  body.hidden = false; btn.textContent = "Schliessen"; btn.setAttribute("aria-expanded", "true");
+});
+$("#code").addEventListener("input", e => {
+  const raw = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  e.target.value = raw.replace(/(.{4})(?=.)/g, "$1-");
 });
 $("#f").addEventListener("submit", async e => {
   e.preventDefault(); $("#msg").textContent = ""; $("#go").disabled = true;

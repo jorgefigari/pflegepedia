@@ -120,7 +120,7 @@ async function nuggets(request, env) {
     return n ? json(env, 200, n) : json(env, 404, { fehler: "Nicht gefunden." });
   }
   // Übersicht ohne Inhalt
-  return json(env, 200, list.map(({ slug, titel, stand }) => ({ slug, titel, stand })));
+  return json(env, 200, list.map(({ slug, titel, stand, kurz, dauer }) => ({ slug, titel, stand, kurz, dauer })));
 }
 
 export default {
