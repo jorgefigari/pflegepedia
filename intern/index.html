@@ -52,7 +52,7 @@ input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outl
   <div id="login">
     <p class="lead">Für Institutionen: Geben Sie den Code ein, den Sie von Ihrer Bildungsverantwortlichen erhalten haben. Danach sehen Sie die internen Lernnuggets Ihres Betriebs.</p>
     <form id="f" autocomplete="off">
-      <input id="code" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false">
+      <input id="code" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="14">
       <button class="btn" id="go">Freischalten</button>
     </form>
     <p id="msg" role="alert"></p>
@@ -87,6 +87,10 @@ $("#list").addEventListener("click", async e => {
   if (!r.ok) { sessionStorage.removeItem(KEY); location.reload(); return; }
   const n = await r.json();
   box.innerHTML = '<div class="body">' + n.html + '<p class="meta">Kontakt: ' + esc(n.kontakt || "-") + '</p></div>';
+});
+$("#code").addEventListener("input", e => {
+  const raw = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  e.target.value = raw.replace(/(.{4})(?=.)/g, "$1-");
 });
 $("#f").addEventListener("submit", async e => {
   e.preventDefault(); $("#msg").textContent = ""; $("#go").disabled = true;
