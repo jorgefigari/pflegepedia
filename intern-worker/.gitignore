@@ -1,0 +1,7 @@
+# Vertrauliches nie committen
+codes.json
+kv.json
+inhalte/
+node_modules/
+.wrangler/
+.dev.vars

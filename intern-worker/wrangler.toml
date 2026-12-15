@@ -1,0 +1,12 @@
+name = "pflegepedia-intern"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Nach dem Anlegen des KV-Namespace die ID hier eintragen:
+# [[kv_namespaces]]
+# binding = "CONTENT"
+# id = "<KV-ID>"
+
+[vars]
+ALLOWED_ORIGIN = "https://www.pflegepedia.ch"
+# SESSION_KEY als Secret setzen: npx wrangler secret put SESSION_KEY
