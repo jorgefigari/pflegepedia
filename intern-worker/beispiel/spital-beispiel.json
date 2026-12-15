@@ -1,0 +1,452 @@
+{
+ "id": "spital-beispiel",
+ "name": "Beispielspital Nord (erfunden)",
+ "profil": {
+  "mail": "pflege-bildung@beispielspital.example",
+  "farbe": "#1971c2",
+  "untertitel": "Interne Lernnuggets des Pflegedienstes",
+  "hinweis": "Interne Inhalte des Beispielspitals Nord (erfunden). Es gelten die aktuellen Standards Ihres Betriebs und die Anordnungen der zuständigen Fachpersonen."
+ },
+ "nuggets": [
+  {
+   "id": "kuehlkette",
+   "topic": "Medikamente",
+   "levels": [
+    "FaGe",
+    "HF"
+   ],
+   "min": 5,
+   "scene": "lagerung",
+   "stand": "2026-12",
+   "kontakt": "Leitung Spitalapotheke",
+   "version": "1.2",
+   "gueltigAb": "2026-10-15",
+   "freigabe": "Spitalapotheke und Pflegedienstleitung",
+   "pruefung": "2027-10",
+   "title": "Kühlkette im Medikamentenkühlschrank",
+   "teaser": "Temperatur täglich kontrollieren, Abweichungen richtig melden und gekühlte Medikamente sicher lagern.",
+   "lead": "Manche Medikamente verlieren ihre Wirkung, wenn sie zu warm oder zu kalt gelagert werden. Eine lückenlose Kühlkette schützt die Wirksamkeit und damit die Sicherheit der Patientinnen und Patienten.",
+   "theory": [
+    {
+     "h": "Warum die Temperatur zählt",
+     "p": [
+      "Impfstoffe, Insuline und viele andere Präparate sind temperaturempfindlich. Zu warm gelagerte Medikamente können unwirksam werden, zu kalte können ausflocken oder Schaden nehmen.",
+      "Im Medikamentenkühlschrank gilt in der Regel ein Bereich von 2 bis 8 °C. Massgebend sind die Angaben auf der Packung und der Standard der Institution."
+     ]
+    },
+    {
+     "h": "Die tägliche Kontrolle",
+     "list": [
+      "Aktuelle Temperatur und Minimum- sowie Maximumwert ablesen",
+      "Werte mit Datum und Kürzel im Temperaturprotokoll eintragen",
+      "Tür gut schliessen und nicht unnötig offen lassen",
+      "Packungen so einräumen, dass die Luft zirkulieren kann",
+      "Keine Lebensmittel und keine persönlichen Gegenstände im Medikamentenkühlschrank"
+     ],
+     "after": "Medikamente gehören nie direkt an die Rückwand oder in die Türfächer, wenn dort Temperaturschwankungen auftreten."
+    },
+    {
+     "h": "Bei einer Abweichung",
+     "p": [
+      "Liegt die Temperatur ausserhalb des Bereichs, sind die Medikamente nicht automatisch unbrauchbar. Du entscheidest das nicht selbst."
+     ],
+     "table": {
+      "head": [
+       "Schritt",
+       "Vorgehen"
+      ],
+      "rows": [
+       [
+        "Sichern",
+        "Medikamente im Kühlschrank lassen und markieren, nicht verwenden"
+       ],
+       [
+        "Melden",
+        "Sofort die Stationsleitung oder Apotheke informieren"
+       ],
+       [
+        "Abklären",
+        "Apotheke entscheidet über Weiterverwendung"
+       ],
+       [
+        "Dokumentieren",
+        "Abweichung, Zeitpunkt und Massnahmen festhalten"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Beim Einräumen und Entnehmen",
+     "p": [
+      "Gekühlte Lieferungen werden sofort nach Erhalt eingeräumt. Prüfe Verfalldatum und Anbruchdatum und beschrifte angebrochene Packungen mit Datum und Kürzel."
+     ]
+    }
+   ],
+   "points": [
+    "Temperatur täglich kontrollieren und protokollieren",
+    "Bereich in der Regel 2 bis 8 °C, Packungsangaben beachten",
+    "Keine Lebensmittel im Medikamentenkühlschrank",
+    "Bei Abweichung markieren, nicht verwenden und sofort melden",
+    "Angebrochene Packungen mit Datum und Kürzel beschriften"
+   ],
+   "merke": "Bei einer Temperaturabweichung nicht selbst entscheiden: markieren, nicht verwenden und die Apotheke oder Stationsleitung informieren.",
+   "facts": [
+    "Kühlschränke ohne Protokoll lassen sich im Nachhinein nicht beurteilen. Das Protokoll ist deshalb Pflicht.",
+    "Auch Transportwege zählen: gekühlte Lieferungen sollen nicht lange auf der Rampe stehen.",
+    "Ein Alarm am Kühlschrank ersetzt die tägliche Kontrolle nicht."
+   ],
+   "levelNotes": {
+    "FaGe": "Du kontrollierst und protokollierst die Temperatur und meldest Abweichungen sofort.",
+    "HF": "Du stellst sicher, dass die Kontrolle im Team funktioniert, und leitest Massnahmen bei Abweichungen ein."
+   },
+   "comp": {
+    "FaGe": {
+     "do": [
+      "Temperatur ablesen und protokollieren",
+      "Medikamente korrekt einräumen",
+      "Abweichungen melden"
+     ],
+     "no": [
+      "Über die Weiterverwendung betroffener Medikamente entscheiden"
+     ]
+    },
+    "HF": {
+     "do": [
+      "Abläufe im Team überprüfen",
+      "Abweichungen koordinieren und dokumentieren",
+      "Lernende anleiten"
+     ],
+     "no": [
+      "Die Entscheidung der Apotheke ersetzen"
+     ]
+    }
+   },
+   "quiz": {
+    "FaGe": [
+     [
+      "In welchem Bereich liegt die Temperatur im Medikamentenkühlschrank in der Regel?",
+      [
+       "Zwischen 2 und 8 °C",
+       "Unter 0 °C",
+       "Zwischen 15 und 20 °C"
+      ],
+      0,
+      "Packungsangaben und Standard beachten."
+     ],
+     [
+      "Du siehst 11 °C im Kühlschrank. Was tust du?",
+      [
+       "Nichts, es wird bald wieder kälter",
+       "Medikamente markieren, nicht verwenden, melden",
+       "Die Packungen in den Schrank bei Raumtemperatur stellen"
+      ],
+      1,
+      "Die Apotheke entscheidet."
+     ],
+     [
+      "Darf ein Joghurt im Medikamentenkühlschrank liegen?",
+      [
+       "Ja, wenn er verschlossen ist",
+       "Nein",
+       "Ja, nachts"
+      ],
+      1,
+      "Nur Medikamente gehören hinein."
+     ],
+     [
+      "Was gehört in das Temperaturprotokoll?",
+      [
+       "Nur das Datum",
+       "Temperatur mit Datum und Kürzel",
+       "Nur das Kürzel"
+      ],
+      1,
+      "Lückenlos und nachvollziehbar."
+     ],
+     [
+      "Wie beschriftest du eine angebrochene Packung?",
+      [
+       "Gar nicht",
+       "Mit Datum und Kürzel",
+       "Nur mit dem Namen der Person"
+      ],
+      1,
+      "Das Anbruchdatum ist wichtig."
+     ]
+    ],
+    "HF": [
+     [
+      "Wer entscheidet über die Weiterverwendung nach einer Abweichung?",
+      [
+       "Die Pflegefachperson allein",
+       "Die Apotheke",
+       "Die Person, die es zuerst bemerkt hat"
+      ],
+      1,
+      "Klare Zuständigkeit."
+     ],
+     [
+      "Wie stellst du sicher, dass die Kontrolle nicht vergessen geht?",
+      [
+       "Es fällt schon jemandem auf",
+       "Klare Zuständigkeit und Kontrollliste im Team",
+       "Nur der Alarm genügt"
+      ],
+      1,
+      "Verbindliche Abläufe."
+     ],
+     [
+      "Was zeigt ein Protokoll mit Lücken?",
+      [
+       "Alles in Ordnung",
+       "Die Kühlkette lässt sich nicht belegen",
+       "Nichts Besonderes"
+      ],
+      1,
+      "Lücken sind ein Risiko."
+     ],
+     [
+      "Wie leitest du eine Lernende an?",
+      [
+       "Mit Erklärung des Warums und Vormachen",
+       "Gar nicht",
+       "Nur mit einem Verbot"
+      ],
+      0,
+      "Verständnis sichert die Umsetzung."
+     ],
+     [
+      "Wohin räumst du gekühlte Lieferungen?",
+      [
+       "Zuerst auf den Tisch",
+       "Sofort in den Kühlschrank",
+       "Auf die Rampe"
+      ],
+      1,
+      "Kühlkette nicht unterbrechen."
+     ]
+    ]
+   },
+   "transfer": "Prüfe heute gemeinsam mit deiner Berufsbildnerin oder deinem Berufsbildner das Temperaturprotokoll des Medikamentenkühlschranks deiner Station und besprecht, was bei einer Abweichung passiert.",
+   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik"
+  },
+  {
+   "id": "nachtrundgang",
+   "topic": "Beobachten",
+   "levels": [
+    "FaGe",
+    "HF"
+   ],
+   "min": 5,
+   "scene": "notfall-erkennen",
+   "stand": "2026-11",
+   "kontakt": "Nachtwache Leitung",
+   "version": "2.3",
+   "gueltigAb": "2026-09-01",
+   "freigabe": "Pflegedienstleitung",
+   "pruefung": "2027-09",
+   "title": "Rundgang im Nachtdienst",
+   "teaser": "Strukturiert durch die Nacht: wen du wann ansiehst, worauf du achtest und wann du sofort Hilfe holst.",
+   "lead": "Nachts sind weniger Personen im Dienst, und Veränderungen bleiben leichter unbemerkt. Ein fester Rundgang gibt Sicherheit und macht Auffälliges früh sichtbar.",
+   "theory": [
+    {
+     "h": "Ziel des Rundgangs",
+     "p": [
+      "Du verschaffst dir einen Eindruck vom Zustand jeder Person, ohne sie unnötig zu wecken. Du erkennst Veränderungen früh und handelst bei Auffälligkeiten schnell."
+     ]
+    },
+    {
+     "h": "Worauf du achtest",
+     "list": [
+      "Atmung: ruhig, regelmässig, Geräusche?",
+      "Hautfarbe und Lage im Bett",
+      "Klingel in Reichweite, Licht und Umgebung sicher",
+      "Sturzgefahr: Bremsen, Bettgitter nach Anordnung, Hilfsmittel",
+      "Zeichen von Schmerzen, Unruhe oder Atemnot"
+     ],
+     "after": "Bei Unsicherheit schaust du genauer hin und misst die Vitalzeichen. Frage lieber einmal zu viel nach."
+    },
+    {
+     "h": "Beobachtung und Eskalation",
+     "table": {
+      "head": [
+       "Beobachtung",
+       "Vorgehen"
+      ],
+      "rows": [
+       [
+        "Atemnot, blasse oder blaue Lippen",
+        "Sofort Hilfe holen, Alarm nach Standard"
+       ],
+       [
+        "Plötzliche Verwirrtheit",
+        "Vitalzeichen messen, Fachperson informieren"
+       ],
+       [
+        "Person am Boden",
+        "Nicht bewegen, Hilfe holen, Vorgehen nach Sturz"
+       ],
+       [
+        "Stärkere Schmerzen",
+        "Erfassen, Fachperson informieren"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Dokumentation",
+     "p": [
+      "Halte Auffälligkeiten sachlich und mit Uhrzeit fest. Der Rundgang selbst wird im Protokoll abgezeichnet, damit die Frühschicht den Stand kennt."
+     ]
+    }
+   ],
+   "points": [
+    "Festen Rundgang mit Uhrzeiten einhalten",
+    "Atmung, Hautfarbe, Lage und Umgebung ansehen",
+    "Bei Auffälligkeiten Vitalzeichen messen und melden",
+    "Alarmzeichen sofort eskalieren",
+    "Auffälligkeiten mit Uhrzeit dokumentieren"
+   ],
+   "merke": "Im Zweifel genauer hinsehen und Hilfe holen. Eine Person, die ruhig wirkt, kann trotzdem Atemprobleme haben.",
+   "facts": [
+    "Viele Zwischenfälle in der Nacht kündigen sich durch kleine Veränderungen an: Unruhe, schnellere Atmung, blasse Haut.",
+    "Leise arbeiten schützt den Schlaf, ersetzt aber nie die Kontrolle.",
+    "Ein abgezeichneter Rundgang zeigt, dass alle Personen gesehen wurden."
+   ],
+   "levelNotes": {
+    "FaGe": "Du führst den Rundgang durch, misst bei Bedarf Vitalzeichen und meldest Auffälliges.",
+    "HF": "Du planst die Rundgänge, setzt Prioritäten und entscheidest über das weitere Vorgehen."
+   },
+   "comp": {
+    "FaGe": {
+     "do": [
+      "Rundgang durchführen und abzeichnen",
+      "Vitalzeichen messen",
+      "Auffälligkeiten melden"
+     ],
+     "no": [
+      "Über ärztliche Abklärungen entscheiden"
+     ]
+    },
+    "HF": {
+     "do": [
+      "Rundgänge planen und Prioritäten setzen",
+      "Auffälligkeiten einschätzen",
+      "Ärztliche Information veranlassen"
+     ],
+     "no": [
+      "Ärztliche Entscheide ersetzen"
+     ]
+    }
+   },
+   "quiz": {
+    "FaGe": [
+     [
+      "Was beobachtest du beim Rundgang zuerst?",
+      [
+       "Die Atmung und die Hautfarbe",
+       "Den Zustand der Wäsche",
+       "Die Farbe der Bettdecke"
+      ],
+      0,
+      "Atmung zeigt Veränderungen früh."
+     ],
+     [
+      "Eine Person hat blaue Lippen und atmet schwer. Was tust du?",
+      [
+       "Weitergehen und später nochmals schauen",
+       "Sofort Hilfe holen und Alarm auslösen",
+       "Warten bis zum Morgen"
+      ],
+      1,
+      "Akute Atemnot ist ein Notfall."
+     ],
+     [
+      "Warum zeichnest du den Rundgang ab?",
+      [
+       "Das ist Pflicht ohne Nutzen",
+       "Damit die Frühschicht den Stand kennt",
+       "Damit die Nacht kürzer wird"
+      ],
+      1,
+      "Nachvollziehbarkeit im Team."
+     ],
+     [
+      "Eine Person wirkt plötzlich verwirrt. Was ist richtig?",
+      [
+       "Vitalzeichen messen und Fachperson informieren",
+       "Zudecken und ignorieren",
+       "Aufwecken, bis sie erzählt"
+      ],
+      0,
+      "Verwirrtheit kann eine Ursache haben."
+     ],
+     [
+      "Was prüfst du bei Sturzgefahr?",
+      [
+       "Bremsen, Klingel, Licht",
+       "Nur die Bettdecke",
+       "Nichts"
+      ],
+      0,
+      "Die Umgebung sichern."
+     ]
+    ],
+    "HF": [
+     [
+      "Wie setzt du Prioritäten im Rundgang?",
+      [
+       "Alle gleich, nach Zimmernummer",
+       "Nach Risiko und Zustand",
+       "Nach Wunsch des Teams"
+      ],
+      1,
+      "Gefährdete Personen zuerst."
+     ],
+     [
+      "Was gehört in eine gute Nachtdokumentation?",
+      [
+       "Nur positive Beobachtungen",
+       "Auffälligkeiten sachlich mit Uhrzeit",
+       "Vermutungen über Ursachen"
+      ],
+      1,
+      "Sachlich und nachvollziehbar."
+     ],
+     [
+      "Wann alarmierst du?",
+      [
+       "Bei Alarmzeichen nach Standard sofort",
+       "Erst wenn der Dienst sicher ist",
+       "Nur auf Anweisung"
+      ],
+      0,
+      "Nicht abwarten bei akuter Gefahr."
+     ],
+     [
+      "Wie schützt du den Schlaf der Personen?",
+      [
+       "Mit Licht an",
+       "Leise arbeiten und dennoch genau hinsehen",
+       "Gar nicht kontrollieren"
+      ],
+      1,
+      "Kontrolle und Ruhe gehören zusammen."
+     ],
+     [
+      "Wie leitest du neue Mitarbeitende an?",
+      [
+       "Durch gemeinsamen Rundgang und Begründen",
+       "Durch Verbote",
+       "Durch Weglassen"
+      ],
+      0,
+      "Lernen am Beispiel."
+     ]
+    ]
+   },
+   "transfer": "Gehe in deinem nächsten Dienst einen Rundgang gemeinsam mit einer erfahrenen Kollegin oder einem erfahrenen Kollegen und besprecht, was ihr jeweils beobachtet und wie ihr es dokumentiert.",
+   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard des Beispielspitals"
+  }
+ ]
+}

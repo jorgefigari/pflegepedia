@@ -23,7 +23,7 @@ if (process.argv[1].endsWith("kv-export.mjs")) {
     const inst = JSON.parse(readFileSync(join(dir, f), "utf8"));
     const code = codes[inst.id];
     if (!code) { console.error(`Kein Code für ${inst.id}`); process.exit(1); }
-    out.push({ key: `inst:${sha(norm(code))}`, value: JSON.stringify({ id: inst.id, name: inst.name }) });
+    out.push({ key: `inst:${sha(norm(code))}`, value: JSON.stringify({ id: inst.id, name: inst.name, profil: inst.profil || {} }) });
     out.push({ key: `nuggets:${inst.id}`, value: JSON.stringify(inst.nuggets) });
   }
   process.stdout.write(JSON.stringify(out, null, 2));

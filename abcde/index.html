@@ -176,6 +176,19 @@ section.block { padding: 56px 0 8px; }
 .topic-head .count { color: var(--muted); font-size: 13px; white-space: nowrap; font-family: var(--display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 
 /* Karten */
+.ibtn { font: 700 1rem var(--display); background: var(--brand); color: #fff; border: 0; border-radius: 99px; padding: 14px 26px; transition: background .3s, transform .45s var(--ease); }
+.ibtn:hover { background: var(--night); transform: translateY(-1px); }
+.ibtn:disabled { opacity: .6; cursor: wait; }
+.ibtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ibanner { display: flex; align-items: center; gap: 16px; margin: 6px 0 26px; padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; border-left: 6px solid var(--ic, var(--brand)); }
+.ibanner > div { flex: 1; min-width: 0; }
+.ibanner b { display: block; font: 700 1.1rem var(--display); color: var(--brand); }
+.ibanner small { color: var(--muted); font-size: 14px; }
+.imono { width: 46px; height: 46px; flex: none; border-radius: 14px; background: var(--ic, var(--brand)); color: #fff; display: grid; place-items: center; font: 800 1.05rem var(--display); letter-spacing: .02em; }
+@media (max-width: 520px) { .ibanner { flex-wrap: wrap; } .ibanner > div { flex: 1 1 calc(100% - 70px); } .ibanner .linkbtn { margin-left: 62px; } }
+@media (min-width: 700px) { .grid.ig2 { grid-template-columns: repeat(2, 1fr); } }
+.dokinfo h2 { font-size: 17px !important; margin-bottom: 4px !important; }
+.dokinfo .di-inst { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 .icode { display: flex; gap: 10px; flex-wrap: wrap; max-width: 520px; margin: 22px 0 6px; }
 .icode input { flex: 1 1 240px; font: 700 1.05rem var(--display); letter-spacing: .14em; text-transform: uppercase; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
 .icode input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -1207,6 +1220,6 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
   <div class="legal">© 2026 Pflegepedia. Die Inhalte ersetzen keine betrieblichen Richtlinien, keine ärztlichen Verordnungen und keine Anleitung durch Fachpersonen.</div>
 </div></footer>
 
-<script src="/app.771ef8ae45.js"></script>
+<script src="/app.5b6b3482b2.js"></script>
 </body>
 </html>

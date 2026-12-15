@@ -293,7 +293,11 @@
     ]
    },
    "transfer": "Gehe heute in ein Zimmer deiner Station und prüfe die Umgebung auf Stolperfallen. Besprich danach mit deiner Berufsbildnerin oder deinem Berufsbildner, wie bei euch eine Sturzmeldung abläuft.",
-   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik"
+   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik",
+   "version": "2.1",
+   "gueltigAb": "2026-12-01",
+   "freigabe": "Pflegedienstleitung und Bildungsverantwortliche",
+   "pruefung": "2027-12"
   },
   {
    "id": "lagerungsplan",
@@ -576,7 +580,11 @@
     ]
    },
    "transfer": "Beobachte heute bei einer Person im Bett die Fersen und das Kreuzbein. Besprich mit der Wundexpertin deiner Station, welche Lagerung bei euch üblich ist.",
-   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik"
+   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik",
+   "version": "1.4",
+   "gueltigAb": "2026-11-01",
+   "freigabe": "Wundexpertin und Stationsleitung",
+   "pruefung": "2027-11"
   },
   {
    "id": "uebergabe-fruehdienst",
@@ -792,7 +800,11 @@
     ]
    },
    "transfer": "Übergib heute eine Person zur Übung in vier Sätzen nach SBAR an deine Berufsbildnerin oder deinen Berufsbildner und lass dir Rückmeldung geben.",
-   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik"
+   "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik",
+   "version": "3.0",
+   "gueltigAb": "2026-12-01",
+   "freigabe": "Stationsleitung",
+   "pruefung": "2027-12"
   },
   {
    "id": "6r-regel",
@@ -1636,7 +1648,17 @@
      "Setze dir eines deiner Ziele aus der Reflexion für die nächsten Dienste und überprüfe es danach."
     ],
     "src": "Stiftung Patientensicherheit Schweiz, Medikationssicherheit; Swissmedic, Arzneimittelinformation; Betäubungsmittelgesetz BetmG; Bildungsplan Fachfrau, Fachmann Gesundheit EFZ"
-   }
+   },
+   "version": "2.0",
+   "gueltigAb": "2026-12-01",
+   "freigabe": "Pflegedienstleitung und Apotheke",
+   "pruefung": "2027-12"
   }
- ]
+ ],
+ "profil": {
+  "mail": "bildung@beispielklinik.example",
+  "farbe": "#14304f",
+  "untertitel": "Interne Lernnuggets der Pflege",
+  "hinweis": "Interne Inhalte der Beispielklinik (erfunden). Es gelten die aktuellen Standards Ihres Betriebs und die Anordnungen der zuständigen Fachpersonen."
+ }
 }

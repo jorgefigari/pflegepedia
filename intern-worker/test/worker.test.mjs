@@ -6,12 +6,15 @@ import worker from "../src/worker.js";
 
 const sample = JSON.parse(readFileSync(new URL("../beispiel/klinik-beispiel.json", import.meta.url)));
 const CODE = "ABCD-EFGH-JKLM";
+const other = JSON.parse(readFileSync(new URL("../beispiel/spital-beispiel.json", import.meta.url)));
 const sha = (t) => createHash("sha256").update(t).digest("hex");
 
 function makeEnv() {
   const store = new Map([
     [`inst:${sha("ABCDEFGHJKLM")}`, JSON.stringify({ id: sample.id, name: sample.name })],
     [`nuggets:${sample.id}`, JSON.stringify(sample.nuggets)],
+    [`inst:${sha("WXYZWXYZWXYZ")}`, JSON.stringify({ id: other.id, name: other.name, profil: other.profil })],
+    [`nuggets:${other.id}`, JSON.stringify(other.nuggets)],
   ]);
   return {
     SESSION_KEY: "test-key-0123456789-0123456789-abcdef",
@@ -80,4 +83,15 @@ test("Sitzung funktioniert auch per Authorization-Header (für die Hauptseite)",
   assert.equal(r.status, 200);
   const bad = await worker.fetch(req("/api/nuggets", { headers: { Authorization: "Bearer x.1.y" } }), env);
   assert.equal(bad.status, 401);
+});
+
+test("jede Institution sieht nur ihre eigenen Nuggets und bekommt ihr Profil", async () => {
+  const env = makeEnv();
+  const r = await login(env, "WXYZ-WXYZ-WXYZ");
+  const body = await r.json();
+  assert.equal(body.profil.mail, other.profil.mail);
+  const list = await (await worker.fetch(req("/api/nuggets", { headers: { Authorization: "Bearer " + body.token } }), env)).json();
+  assert.deepEqual(list.map((n) => n.id).sort(), other.nuggets.map((n) => n.id).sort());
+  const foreign = await worker.fetch(req("/api/nuggets?slug=sturzprotokoll", { headers: { Authorization: "Bearer " + body.token } }), env);
+  assert.equal(foreign.status, 404, "Nugget einer anderen Institution nicht abrufbar");
 });
