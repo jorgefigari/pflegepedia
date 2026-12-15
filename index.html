@@ -175,6 +175,19 @@ section.block { padding: 56px 0 8px; }
 .topic-head .count { color: var(--muted); font-size: 13px; white-space: nowrap; font-family: var(--display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 
 /* Karten */
+.ibtn { font: 700 1rem var(--display); background: var(--brand); color: #fff; border: 0; border-radius: 99px; padding: 14px 26px; transition: background .3s, transform .45s var(--ease); }
+.ibtn:hover { background: var(--night); transform: translateY(-1px); }
+.ibtn:disabled { opacity: .6; cursor: wait; }
+.ibtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ibanner { display: flex; align-items: center; gap: 16px; margin: 6px 0 26px; padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; border-left: 6px solid var(--ic, var(--brand)); }
+.ibanner > div { flex: 1; min-width: 0; }
+.ibanner b { display: block; font: 700 1.1rem var(--display); color: var(--brand); }
+.ibanner small { color: var(--muted); font-size: 14px; }
+.imono { width: 46px; height: 46px; flex: none; border-radius: 14px; background: var(--ic, var(--brand)); color: #fff; display: grid; place-items: center; font: 800 1.05rem var(--display); letter-spacing: .02em; }
+@media (max-width: 520px) { .ibanner { flex-wrap: wrap; } .ibanner > div { flex: 1 1 calc(100% - 70px); } .ibanner .linkbtn { margin-left: 62px; } }
+@media (min-width: 700px) { .grid.ig2 { grid-template-columns: repeat(2, 1fr); } }
+.dokinfo h2 { font-size: 17px !important; margin-bottom: 4px !important; }
+.dokinfo .di-inst { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 .icode { display: flex; gap: 10px; flex-wrap: wrap; max-width: 520px; margin: 22px 0 6px; }
 .icode input { flex: 1 1 240px; font: 700 1.05rem var(--display); letter-spacing: .14em; text-transform: uppercase; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
 .icode input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -6909,12 +6922,25 @@ async function internLoad(slug) {
   } catch (e) { internReset(); }
   route();
 }
+function internDecorate(n) {
+  const s = internSession() || {}, p = s.profil || {}, aside = document.querySelector(".aside"); if (!aside) return;
+  const rows = [["Version", n.version], ["Gültig ab", n.gueltigAb], ["Freigabe", n.freigabe], ["Nächste Prüfung", n.pruefung], ["Kontakt", n.kontakt]].filter(r => r[1]);
+  if (rows.length) aside.insertAdjacentHTML("afterbegin", `<div class="panel dokinfo"><h2>Dokumentinformation</h2><p class="di-inst">${esc(s.institution || "")}</p><dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>`);
+  const rep = aside.querySelector(".report");
+  if (rep) rep.innerHTML = `<h2>Etwas unklar?</h2><p>Veraltet oder unklar? Melden Sie es der zuständigen Stelle Ihrer Institution.</p>` + (p.mail ? `<a class="btn" href="mailto:${esc(p.mail)}?subject=${encodeURIComponent("Rückmeldung: " + n.title)}">Rückmeldung senden</a><small>${esc(p.mail)}</small>` : "");
+}
+function internLegal(on) {
+  const lg = document.querySelector(".legal"); if (!lg) return;
+  if (!lg.dataset.orig) lg.dataset.orig = lg.textContent;
+  const p = (internSession() || {}).profil || {};
+  lg.textContent = on ? (p.hinweis || "Interne Inhalte Ihrer Institution. Es gelten die aktuellen Standards Ihres Betriebs.") : lg.dataset.orig;
+}
 function renderIntern(slug) {
   const s = internSession(), app = $("#app");
   if (!s) {
     app.innerHTML = `<article class="page"><a class="back" href="#">← Startseite</a><span class="eyebrow">Für Institutionen</span><h1>Interne Lernnuggets</h1>
       <p class="lead">Geben Sie den Code ein, den Sie von Ihrer Bildungsverantwortlichen erhalten haben. Danach sehen Sie die internen Lernnuggets Ihres Betriebs, im gleichen Aufbau wie alle Nuggets auf Pflegepedia.</p>
-      <form class="icode" id="icode-f" autocomplete="off"><input id="icode" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false" maxlength="14"><button class="btn" id="icode-go">Freischalten</button></form>
+      <form class="icode" id="icode-f" autocomplete="off"><input id="icode" placeholder="XXXX-XXXX-XXXX" aria-label="Institutionscode" required autocapitalize="characters" spellcheck="false" maxlength="14"><button class="ibtn" id="icode-go">Freischalten</button></form>
       <p class="imsg" id="imsg" role="alert"></p>
       <p class="note">Die internen Inhalte werden nur nach gültigem Code ausgeliefert und sind nicht öffentlich gespeichert. Es werden keine Namen oder persönlichen Daten erfasst.</p></article>`;
     $("#icode").addEventListener("input", e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); e.target.value = v.replace(/(.{4})(?=.)/g, "$1-"); });
@@ -6925,7 +6951,7 @@ function renderIntern(slug) {
         const d = await r.json();
         if (!r.ok) { msg.textContent = d.fehler || "Etwas ist schiefgelaufen."; return; }
         INTERN.list = null; INTERN.map = {};
-        sessionStorage.setItem("pp_intern", JSON.stringify({ institution: d.institution, token: d.token }));
+        sessionStorage.setItem("pp_intern", JSON.stringify({ institution: d.institution, profil: d.profil || {}, token: d.token }));
         route();
       } catch (err) { msg.textContent = "Keine Verbindung. Bitte später erneut versuchen."; }
       finally { go_.disabled = false; }
@@ -6933,10 +6959,13 @@ function renderIntern(slug) {
     return;
   }
   if (!INTERN.list || (slug && !INTERN.map[slug])) { app.innerHTML = `<article class="page"><p class="note">Wird geladen …</p></article>`; internLoad(slug); return; }
-  app.innerHTML = `<article class="page wide"><a class="back" href="#">← Startseite</a><span class="eyebrow">${esc(s.institution)}</span><h1>Interne Lernnuggets</h1>
-    <p class="lead">Lernnuggets, die Ihre Institution für Ihre Lernenden und Mitarbeitenden bereitstellt.</p>
-    <div class="grid">${INTERN.list.map(n => card(n).replace('href="#' + n.id + '"', 'href="#intern/' + n.slug + '"')).join("")}</div>
-    <p class="note"><button type="button" class="linkbtn" id="ilogout">Abmelden</button></p></article>`;
+  const pr = s.profil || {}, col = /^#[0-9a-f]{6}$/i.test(pr.farbe || "") ? pr.farbe : "#14304f";
+  const wds = String(s.institution || "").replace(/\(.*?\)/g, "").trim().split(/\s+/).filter(Boolean);
+  const ini = (wds.length > 1 ? wds[0][0] + wds[1][0] : (wds[0] || "").slice(0, 2)).toUpperCase();
+  const cnt = INTERN.list.length;
+  app.innerHTML = `<article class="page wide"><a class="back" href="#">← Startseite</a><h1>Interne Lernnuggets</h1>
+    <div class="ibanner" style="--ic:${col}"><span class="imono" aria-hidden="true">${esc(ini)}</span><div><b>${esc(s.institution || "")}</b><small>${esc(pr.untertitel || "Interne Lernnuggets")} · ${cnt} ${cnt === 1 ? "Nugget" : "Nuggets"}</small></div><button type="button" class="linkbtn" id="ilogout">Abmelden</button></div>
+    <div class="grid${cnt === 4 ? " ig2" : ""}">${INTERN.list.map(n => card(n).replace('href="#' + n.id + '"', 'href="#intern/' + n.slug + '"')).join("")}</div></article>`;
   $("#ilogout").addEventListener("click", () => { internReset(); route(); });
   fixLinks();
 }
@@ -6992,6 +7021,8 @@ function route() {
   else if (isI) renderIntern(sub);
   else if (PAGES[h]) renderPage(h);
   else renderHome(h === "ueber" ? "ueber" : null);
+  if (isI && n) internDecorate(n);
+  internLegal(isI);
   document.title = isI && !n ? "Interne Lernnuggets · Pflegepedia" : n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "heute" ? "Frage des Tages · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
   if (h !== "ueber") window.scrollTo(0, 0);
   if (n && (isI ? sub2 : sub) === "vertiefung" && $("#s-vertiefung")) setTimeout(() => $("#s-vertiefung").scrollIntoView(), 30);

@@ -52,10 +52,10 @@ jobs:
           if ! $W secret list | grep -q SESSION_KEY; then
             node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("hex"))' | $W secret put SESSION_KEY
           fi
-      - name: Erfundenes Beispiel hochladen (Demo-Code DEMO-PFLE-GE26)
+      - name: Erfundene Beispiele hochladen (Demo-Codes DEMO-PFLE-GE26 und DEMO-SPIT-AL26)
         if: steps.check.outputs.ok == 'true'
         run: |
-          echo '{"klinik-beispiel":"DEMO-PFLE-GE26"}' > /tmp/codes.json
+          echo '{"klinik-beispiel":"DEMO-PFLE-GE26","spital-beispiel":"DEMO-SPIT-AL26"}' > /tmp/codes.json
           node kv-export.mjs beispiel /tmp/codes.json > /tmp/kv.json
           npx --yes wrangler@4 kv bulk put /tmp/kv.json --namespace-id "$KV_ID" --remote
           rm /tmp/kv.json /tmp/codes.json

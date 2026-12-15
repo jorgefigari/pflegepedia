@@ -106,7 +106,7 @@ async function login(request, env) {
   }
 
   const session = await makeSession(env, inst.id);
-  return json(env, 200, { institution: inst.name, token: session }, { "Set-Cookie": cookieHeader(session, SESSION_HOURS * 3600) });
+  return json(env, 200, { institution: inst.name, profil: inst.profil || {}, token: session }, { "Set-Cookie": cookieHeader(session, SESSION_HOURS * 3600) });
 }
 
 async function nuggets(request, env) {
