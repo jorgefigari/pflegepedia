@@ -5229,11 +5229,15 @@ const ANIM = {
       ${L.map(([a, b, c], i) => `<g class="a-step" style="--i:${i}"><circle cx="${70 + i * 130}" cy="90" r="34" class="a-dot"/><text x="${70 + i * 130}" y="101" text-anchor="middle" class="a-big">${a}</text><text x="${70 + i * 130}" y="156" text-anchor="middle" class="a-txt b">${b}</text><text x="${70 + i * 130}" y="180" text-anchor="middle" class="a-txt">${c}</text></g>`).join("")}
     </svg>` };
   },
-  "bls-aed": () => ({ cap: "Drücken: 5 bis 6 cm tief, 100 bis 120 pro Minute (hier 110), Verhältnis 30:2.", svg: `<div class="a-cprv"><video muted playsinline preload="metadata" poster="/assets/video/bls-kompressionen-poster.webp" aria-label="Herzdruckmassage von der Seite: Die Hände drücken die Mitte des Brustkorbs"><source src="/assets/video/bls-kompressionen.webm" type="video/webm"><source src="/assets/video/bls-kompressionen.mp4" type="video/mp4"></video><div class="a-cnt" aria-hidden="true"><b>1</b><span>Kompressionen</span></div></div>`, after: el => { const v = el.querySelector("video"), c = el.querySelector(".a-cnt b"), l = el.querySelector(".a-cnt span"), T = 60 / 110; let raf = 0;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; if (reduce) { c.textContent = "30"; return; }
-    const tick = () => { if (!document.body.contains(el)) return; const t = v.currentTime; if (t >= 30 * T) { c.textContent = "2"; l.textContent = "Beatmungen"; el.classList.add("breath"); } else { c.textContent = Math.min(30, Math.floor(t / T) + 1); l.textContent = "Kompressionen"; el.classList.remove("breath"); } raf = requestAnimationFrame(tick); };
-    v.muted = true; v.defaultMuted = true; v.loop = true; const go = () => { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => { const once = () => { v.play().catch(() => {}); };  ["pointerdown", "touchstart", "scroll"].forEach(ev => addEventListener(ev, once, { once: true, passive: true })); }); cancelAnimationFrame(raf); tick(); };
-    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) go(); else { v.pause(); cancelAnimationFrame(raf); } }); }, { threshold: .35 }); io.observe(el); } else go(); } })
+  "bls-aed": () => ({ cap: "Drücken: 5 bis 6 cm tief, 100 bis 120 pro Minute (hier 110), Verhältnis 30:2.", svg: `<div class="a-cprv" role="img" aria-label="Herzdruckmassage von der Seite: Die Hände drücken die Mitte des Brustkorbs"><div class="a-spr"></div><div class="a-cnt" aria-hidden="true"><b>1</b><span>Kompressionen</span></div></div>`, after: el => { const spr = el.querySelector(".a-spr"), c = el.querySelector(".a-cnt b"), l = el.querySelector(".a-cnt span"), T = 60 / 110, N = 19;
+    const show = i => { spr.style.backgroundPosition = `${(i % 5) * 25}% ${Math.floor(i / 5) * 33.3333}%`; };
+    show(0); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { c.textContent = "30"; return; }
+    let raf = 0, t0 = 0, vis = false; const total = 30 * T + 2.5;
+    const tick = now => { if (!document.body.contains(el)) return; if (!vis) { raf = 0; return; } if (!t0) t0 = now; const t = ((now - t0) / 1000) % total;
+      if (t >= 30 * T) { show(0); c.textContent = "2"; l.textContent = "Beatmungen"; el.classList.add("breath"); } else { show(Math.floor(((t % T) / T) * N)); c.textContent = Math.min(30, Math.floor(t / T) + 1); l.textContent = "Kompressionen"; el.classList.remove("breath"); }
+      raf = requestAnimationFrame(tick); };
+    const run = on => { vis = on; if (on && !raf) { t0 = 0; raf = requestAnimationFrame(tick); } };
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => run(e.isIntersecting)), { threshold: .2 }).observe(el); else run(true); } })
 };
 function animHtml(n) {
   if (!ANIM[n.id]) return "";
