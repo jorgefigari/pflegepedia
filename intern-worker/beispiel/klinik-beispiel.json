@@ -4,10 +4,30 @@
   "nuggets": [
     {
       "slug": "sturzprotokoll",
-      "titel": "Vorgehen nach Sturz (Beispiel)",
+      "titel": "Vorgehen nach einem Sturz",
+      "kurz": "Sicher handeln in den ersten Minuten, informieren und lückenlos dokumentieren.",
+      "dauer": "5 Min.",
       "stand": "2026-12",
       "kontakt": "Bildungsverantwortliche Pflege",
-      "html": "<p>Erfundener Beispielinhalt. Hier stünde das interne Protokoll der Institution.</p><ol><li>Person nicht sofort aufrichten, Bewusstsein und Verletzungen prüfen.</li><li>Vitalzeichen messen und dokumentieren.</li><li>Dipl. Pflegefachperson informieren.</li></ol>"
+      "html": "<h3>Das Wichtigste zuerst</h3>\n<p>Nach einem Sturz geht es zuerst um die Sicherheit der Person. Handle ruhig und in dieser Reihenfolge:</p>\n<ol>\n<li><strong>Nicht sofort aufrichten.</strong> Zuerst Bewusstsein, Atmung und sichtbare Verletzungen prüfen.</li>\n<li><strong>Hilfe holen.</strong> Die zuständige Fachperson sofort informieren, bei Alarmzeichen die Notfallnummer der Institution wählen.</li>\n<li><strong>Vitalzeichen messen</strong> und die Person warm und bequem lagern.</li>\n<li><strong>Sturzhergang erfragen</strong> und Umgebung prüfen: Boden, Licht, Schuhe, Hilfsmittel.</li>\n<li><strong>Dokumentieren</strong> und die Sturzmeldung ausfüllen.</li>\n</ol>\n<div class=\"merke\"><b>Merke</b>Erst sichern, dann bewegen. Ärztliche Anordnungen und die Einschätzung der Fachperson gehen immer vor.</div>\n<h3>Was in die Dokumentation gehört</h3>\n<ul><li>Zeitpunkt, Ort und beobachteter oder berichteter Hergang</li><li>Befund und Vitalzeichen mit Uhrzeit</li><li>Wer wurde wann informiert</li><li>Getroffene Massnahmen und Verlauf</li></ul>"
+    },
+    {
+      "slug": "dekubitusprophylaxe",
+      "titel": "Lagerungsplan auf der Station",
+      "kurz": "So setzen wir die Druckentlastung im Alltag um und halten sie nachvollziehbar fest.",
+      "dauer": "6 Min.",
+      "stand": "2026-11",
+      "kontakt": "Wundexpertin der Station",
+      "html": "<h3>Worum es geht</h3>\n<p>Druck und Scherkräfte schädigen die Haut. Der Lagerungsplan sorgt dafür, dass gefährdete Stellen regelmässig entlastet werden.</p>\n<h3>Ablauf im Alltag</h3>\n<ol>\n<li><strong>Risiko einschätzen</strong> bei Eintritt und bei jeder Veränderung des Zustands.</li>\n<li><strong>Lagerungsintervall festlegen</strong> gemäss Pflegeplanung und individuell anpassen.</li>\n<li><strong>Haut beobachten:</strong> Fersen, Kreuzbein, Hüfte und Ellbogen besonders genau ansehen.</li>\n<li><strong>Lagern und abtasten:</strong> Rötungen, die nicht verschwinden, sofort melden.</li>\n<li><strong>Im Lagerungsprotokoll abzeichnen</strong> mit Uhrzeit und Position.</li>\n</ol>\n<div class=\"merke\"><b>Merke</b>Eine Rötung, die beim Druck mit dem Finger nicht weiss wird, ist ein Warnzeichen und wird sofort gemeldet.</div>\n<h3>Tipps für die Praxis</h3>\n<ul><li>Falten im Laken und Fremdkörper im Bett vermeiden</li><li>Hilfsmittel nutzen, damit die Haut nicht gezogen wird</li><li>Ernährung und Flüssigkeit im Blick behalten</li></ul>"
+    },
+    {
+      "slug": "uebergabe-fruehdienst",
+      "titel": "Übergabe im Frühdienst",
+      "kurz": "Strukturiert und kurz übergeben mit SBAR, ohne Wichtiges zu vergessen.",
+      "dauer": "4 Min.",
+      "stand": "2026-12",
+      "kontakt": "Stationsleitung",
+      "html": "<h3>Ziel der Übergabe</h3>\n<p>Das Team erfährt in wenigen Minuten, was für die nächste Schicht wichtig ist. Wir übergeben nach dem SBAR-Schema:</p>\n<table class=\"tbl\"><tr><th>Schritt</th><th>Inhalt</th></tr>\n<tr><td><b>S</b>ituation</td><td>Wer ist die Person, was ist aktuell los?</td></tr>\n<tr><td><b>B</b>ackground</td><td>Wichtige Vorgeschichte und Diagnosen</td></tr>\n<tr><td><b>A</b>ssessment</td><td>Eigene Einschätzung: Vitalzeichen, Befunde, Veränderungen</td></tr>\n<tr><td><b>R</b>ecommendation</td><td>Was ist als Nächstes zu tun oder zu beobachten?</td></tr></table>\n<div class=\"merke\"><b>Merke</b>Offene Aufgaben und Fristen immer ausdrücklich nennen und Rückfragen zulassen.</div>\n<h3>Rahmen</h3>\n<ul><li>Ruhiger Ort, ohne Störungen</li><li>Vertrauliche Informationen nie vor Dritten besprechen</li><li>Schriftliche Notizen ergänzen, ersetzen die mündliche Übergabe aber nicht</li></ul>"
     }
   ]
 }

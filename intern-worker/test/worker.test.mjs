@@ -44,10 +44,10 @@ test("gültiger Code (auch klein geschrieben) liefert Übersicht und Inhalt", as
   const cookie = r.headers.get("Set-Cookie").split(";")[0];
   assert.match(r.headers.get("Set-Cookie"), /HttpOnly; Secure/);
   const list = await (await worker.fetch(req("/api/nuggets", { headers: { Cookie: cookie } }), env)).json();
-  assert.equal(list.length, 1);
+  assert.equal(list.length, 3);
   assert.equal(list[0].html, undefined, "Übersicht ohne Inhalt");
   const one = await (await worker.fetch(req("/api/nuggets?slug=sturzprotokoll", { headers: { Cookie: cookie } }), env)).json();
-  assert.match(one.html, /Beispielinhalt/);
+  assert.match(one.html, /Nicht sofort aufrichten/);
 });
 
 test("manipulierte Sitzung wird abgelehnt", async () => {
