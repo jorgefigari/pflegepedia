@@ -127,6 +127,9 @@ for (const p of [...nuggets, ...pages]) {
   lastmod[p.id] = stamp(p.id, r.app + p.desc);
 }
 fs.writeFileSync(path.join(root, "404.html"), page({ id: "", title: "Seite nicht gefunden", desc: "Diese Seite gibt es nicht." }, '\n<meta name="robots" content="noindex">'));
+// Interne Lernnuggets: gleiche Seite wie alle anderen (Login im Browser), aber nicht für Suchmaschinen und nicht in der Sitemap
+fs.mkdirSync(path.join(root, "intern"), { recursive: true });
+fs.writeFileSync(path.join(root, "intern", "index.html"), page({ id: "intern", title: "Interne Lernnuggets", desc: "Für Institutionen: Mit dem Institutionscode erhalten Sie Zugriff auf die internen Lernnuggets Ihres Betriebs." }, '\n<meta name="robots" content="noindex, nofollow">', prerender("intern").app));
 fs.writeFileSync(stateFile, JSON.stringify(newState, null, 1) + "\n");
 
 const urls = ["", ...nuggets.map(n => n.id), ...pages.map(p => p.id)];
