@@ -3660,7 +3660,7 @@ Object.assign(FIG, {
     const cx = 360, cy = 168, r = 118;
     return `<svg viewBox="0 0 720 362" role="img" aria-label="Die 6R-Regel"><rect width="720" height="362" fill="#fff"/>
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${LN}" stroke-width="3" stroke-dasharray="4 8"/>
-      <circle cx="${cx}" cy="${cy}" r="56" fill="${SF}" stroke="${NV}" stroke-width="3"/><g transform="translate(${cx} ${cy}) rotate(-30)"><rect x="-30" y="-13" width="60" height="26" rx="13" fill="#fff" stroke="${NV}" stroke-width="3"/><path d="M0 -13h17a13 13 0 0 1 0 26H0z" fill="${NV}"/></g>
+      <circle cx="${cx}" cy="${cy}" r="80" fill="#fbf8f3"/><clipPath id="r6c"><circle cx="${cx}" cy="${cy}" r="78"/></clipPath><image href="/assets/illustrations/nuggets/6r-zentrum.webp" x="${cx - 86}" y="${cy - 80}" width="214" height="160" clip-path="url(#r6c)"/><circle cx="${cx}" cy="${cy}" r="78" fill="none" stroke="${NV}" stroke-width="3"/>
       ${R.map(([t, d], i) => { const a = (i / 6) * 2 * Math.PI - Math.PI / 2, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), right = Math.cos(a) > 0.2, left = Math.cos(a) < -0.2, anc = right ? "start" : left ? "end" : "middle", lx = x + (right ? 30 : left ? -30 : 0), ly = y + (Math.sin(a) < -0.9 ? -40 : Math.sin(a) > 0.9 ? 42 : -4);
         return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" fill="${NV}"/>${T(x, y + 6, "R", { s: 17, w: 800, c: "#fff", f: FD })}${T(lx, ly, t, { a: anc, s: 13.5, w: 800, f: FD })}${T(lx, ly + 17, d, { a: anc, s: 12, c: "#5b6878" })}`; }).join("")}
     </svg>`;
@@ -4363,6 +4363,97 @@ Object.assign(FIG, {
     return `<svg viewBox="0 0 720 290" role="img" aria-label="Beispiel für die Beschriftung eines angebrochenen Medikaments"><rect width="720" height="290" fill="#fff"/>${s}</svg>`;
   }
 });
+/* Neue Gemini-Bilder in bestehenden Figuren: alle Texte, Nummern und Linien liegen als Vektor darüber */
+let _vgc = 0;
+const VG = (n, x, y, s, r = 14, vx = 0, vy = 0, vw = 1, ar = 1) => { const id = "vgc" + (++_vgc), W = s / vw;
+  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${r}"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#fbf8f3"/><image href="/assets/illustrations/nuggets/${n}.webp" x="${(x - vx * W).toFixed(1)}" y="${(y - vy * W * ar).toFixed(1)}" width="${W.toFixed(1)}" height="${(W * ar).toFixed(1)}"/></g>`; };
+const ARW = (x1, y1, x2, y2, c) => { const a = Math.atan2(y2 - y1, x2 - x1), h = (d) => `${(x2 - 11 * Math.cos(a + d)).toFixed(1)} ${(y2 - 11 * Math.sin(a + d)).toFixed(1)}`;
+  return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}M${h(.5)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${h(-.5)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; };
+const BG = "#fbf8f3";
+let _fe = 0;
+const FEA = (b, svg, r = 22, sd = 9) => { const id = "fe" + (++_fe); return `<defs><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${sd}"/></filter><mask id="${id}m" maskUnits="userSpaceOnUse" x="${b.x - 4}" y="${b.y - 4}" width="${b.w + 8}" height="${b.h + 8}"><rect x="${b.x + r}" y="${b.y + r}" width="${b.w - 2 * r}" height="${b.h - 2 * r}" fill="#fff" filter="url(#${id}f)"/></mask></defs><g mask="url(#${id}m)">${svg}</g>`; };
+Object.assign(FIG, {
+  psa: () => {
+    const b = gimg("psa-komplett", 262, 8, 196, 324), P = (fx, fy) => gpt(b, fx, fy);
+    const mk = (n, col, side, ty, fx, fy) => { const [px, py] = P(fx, fy), bx = side < 0 ? 252 : 468; return GLN(px, py, bx, ty, col) + NUM(bx, ty, n, col); };
+    let o = b.svg;
+    o += mk(4, GR, -1, 22, .46, .125) + mk(3, GR, -1, 58, .47, .18) + mk(2, GR, -1, 126, .43, .42) + mk(1, GR, -1, 186, .405, .54) + mk(5, GR, -1, 224, .40, .60);
+    o += mk(3, RD, 1, 22, .54, .125) + mk(4, RD, 1, 58, .53, .18) + mk(2, RD, 1, 126, .57, .42) + mk(1, RD, 1, 186, .595, .55);
+    const list = (x, title, col, items) => T(x - 8, 30, title, { a: "start", s: 15, w: 800, c: col, f: FD }) + items.map((t, i) => NUM(x + 5, 70 + i * 44, i + 1, col) + T(x + 26, 75 + i * 44, t, { a: "start", s: 13.5 })).join("");
+    o += list(20, "Anziehen", GR, ["Hände desinfizieren", "Schürze", "Maske", "Brille", "Handschuhe"]) + list(500, "Ausziehen", RD, ["Handschuhe", "Schürze", "Brille", "Maske"]);
+    o += T(494, 262, "Nach den Handschuhen und", { a: "start", s: 12.5, w: 700, c: NV, f: FD }) + T(494, 280, "am Schluss: Hände desinfizieren", { a: "start", s: 12.5, w: 700, c: NV, f: FD });
+    return `<svg viewBox="0 0 720 340" role="img" aria-label="Reihenfolge beim An- und Ausziehen der PSA"><rect width="720" height="340" fill="${BG}"/>${o}</svg>`;
+  },
+  zimmer: () => {
+    const b = gimg("sturz-zimmer", 6, 10, 466, 320), P = (fx, fy) => gpt(b, fx, fy);
+    let o = b.svg;
+    [[1, .485, .735, 22, 20], [2, .475, .575, -6, -36], [3, .27, .60, -34, -12], [4, .38, .79, -36, 6], [5, .66, .62, 30, 22], [6, .62, .465, 14, -32]].forEach(([n, fx, fy, dx, dy]) => { const [x, y] = P(fx, fy); o += GLN(x, y, x + dx, y + dy, GR) + NUM(x + dx, y + dy, n, GR); });
+    o += [["Bett tief, Bremsen fest", 1], ["Klingel in Reichweite", 2], ["Hilfsmittel neben dem Bett", 3], ["Rutschfeste Schuhe bereit", 4], ["Freier Weg zum WC, keine Kabel", 5], ["Nachtlicht eingeschaltet", 6]].map(([t, n], i) => `${NUM(494, 52 + i * 44, n, GR)}${T(514, 57 + i * 44, t, { a: "start", s: 13 })}`).join("");
+    return `<svg viewBox="0 0 720 340" role="img" aria-label="Sturzsicheres Patientenzimmer"><rect width="720" height="340" fill="${BG}"/>${o}</svg>`;
+  },
+  transfer: () => {
+    const b = gimg("transfer-oben", 6, 30, 430, 300), P = (fx, fy) => gpt(b, fx, fy);
+    let o = T(220, 20, "Ansicht von oben", { s: 13, w: 800, c: NV, f: FD }) + b.svg;
+    const [ax, ay] = P(.47, .44), [bx, by] = P(.58, .38);
+    o += ARW(ax, ay, bx, by, GR);
+    [[1, .65, .30, NV], [2, .78, .40, RD], [3, .79, .58, NV], [4, .47, .55, NV], [5, .30, .84, NV], [6, .545, .70, RD]].forEach(([n, fx, fy, c]) => { const [x, y] = P(fx, fy); o += NUM(x, y, n, c); });
+    o += ["Rollstuhl schräg, 30 bis 45 Grad|" + NV, "Bremsen fest (rot)|" + RD, "Fussstützen weg (gestrichelt)|" + NV, "Über die stärkere Seite transferieren|" + NV, "Bett auf Höhe des Rollstuhlsitzes|" + NV, "Nie an Armen oder unter den Achseln ziehen|" + RD].map((s, i) => { const [t, c] = s.split("|"); return `${NUM(452, 60 + i * 44, i + 1, c)}${T(472, 65 + i * 44, t, { a: "start", s: 12.5 })}`; }).join("");
+    return `<svg viewBox="0 0 720 340" role="img" aria-label="Transfer vom Bett in den Rollstuhl, Ansicht von oben"><rect width="720" height="340" fill="${BG}"/>${o}</svg>`;
+  },
+  roehrchen: () => {
+    const b = gimg("blut-roehrchen", 100, 2, 520, 330), P = (fx, fy) => gpt(b, fx, fy);
+    const tubes = [["Blutkultur", "Bakterien", null, .278], ["Citrat", "Gerinnung", "#7cc3ea", .376], ["Serum", "Klinische|Chemie", "#d64040", .46], ["Heparin", "Klinische|Chemie", "#2f9e5b", .546], ["EDTA", "Blutbild", "#9b6fc6", .63], ["Fluorid", "Glukose,|Laktat", "#9aa3ad", .716]];
+    let s = FEA(b, b.svg);
+    tubes.forEach(([n, u, c2, fx], i) => { const x = P(fx, 0)[0], by = b.y + b.h;
+      s += NUM(x, P(0, .2)[1], i + 1);
+      if (c2) s += `<rect x="${(x - 15).toFixed(1)}" y="${(by + 8).toFixed(1)}" width="30" height="14" rx="4" fill="${c2}" stroke="${NV}" stroke-width="1.5"/>`; else s += T(x, by + 20, "Flaschen", { s: 12, c: "#5b6878" });
+      s += T(x, by + 48, n, { s: 14, w: 800, c: NV, f: FD }) + u.split("|").map((t, k) => T(x, by + 66 + k * 14, t, { s: 11.5, c: "#5b6878" })).join(""); });
+    s += `<path d="M40 ${(b.y + b.h + 100).toFixed(0)}H690" stroke="${NV}" stroke-width="2.5" marker-end="url(#ra)"/>` + T(365, b.y + b.h + 122, "Reihenfolge der Entnahme", { s: 12.5, w: 700, c: NV, f: FD });
+    return `<svg viewBox="0 0 720 460" role="img" aria-label="Reihenfolge der Blutentnahmeröhrchen"><defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${NV}"/></marker></defs><rect width="720" height="460" fill="${BG}"/>${s}</svg>`;
+  },
+  medkuehlschrank: () => {
+    const b = gimg("kuehlschrank", 16, 10, 320, 300), P = (fx, fy) => gpt(b, fx, fy);
+    let s = b.svg;
+    const lab = (x, y, a, bb, c, fx, fy) => { const [px, py] = P(fx, fy); return GLN(px, py, 366, y - 4, c) + T(x, y, a, { a: "start", s: 13.5, w: 800, c, f: FD }) + (bb ? T(x, y + 18, bb, { a: "start", s: 12, c: "#5b6878" }) : ""); };
+    s += lab(374, 60, "Gefrierfach", "nicht: Medikamente frieren ein", RD, .30, .27);
+    s += lab(374, 116, "Türfach und Rückwand: nicht", "Temperatur schwankt oder friert", RD, .56, .45);
+    s += lab(374, 172, "Min-Max-Thermometer", "Mitte, täglich ablesen", NV, .367, .54);
+    s += lab(374, 228, "Mitte der Fächer: hier", "Abstand zu Wand und Gefrierfach", GR, .25, .60);
+    s += lab(374, 284, "Gemüsefach: nicht", "", RD, .27, .75);
+    s += `<rect x="560" y="236" width="140" height="60" rx="12" fill="#fff" stroke="${NV}" stroke-width="2"/>` + T(630, 262, "2 bis 8 °C", { s: 18, w: 800, c: NV, f: FD }) + T(630, 284, "keine Lebensmittel", { s: 12, c: "#5b6878" });
+    return `<svg viewBox="0 0 720 320" role="img" aria-label="Richtige Lagerung im Medikamentenkühlschrank"><rect width="720" height="320" fill="${BG}"/>${s}</svg>`;
+  },
+  anbruchetikett: () => {
+    const b = gimg("augentropfen", 10, 14, 330, 250), P = (fx, fy) => gpt(b, fx, fy);
+    let s = FEA(b, b.svg, 18, 8);
+    const [lx, ly] = P(.40, .62);
+    s += `<path d="M${lx.toFixed(1)} ${ly.toFixed(1)}H352" stroke="${NV}" stroke-width="1.5"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.5" fill="${NV}"/>`;
+    s += `<rect x="352" y="30" width="350" height="200" rx="16" fill="#fff" stroke="${NV}" stroke-width="3"/>`;
+    [["Angebrochen am", "03.03.2026", NV], ["Aufbrauchfrist", "4 Wochen", "#5b6878"], ["Aufbrauchen bis", "31.03.2026", RD], ["Visum", "AB", NV]].forEach(([a, bb, c], i) => { const y = 74 + i * 42; s += T(374, y, a, { a: "start", s: 14, w: 700, c: "#5b6878" }) + T(548, y, bb, { a: "start", s: 15, w: 800, c, f: FD }) + (i < 3 ? `<path d="M374 ${y + 16}H680" stroke="${LN}" stroke-width="1.5"/>` : ""); });
+    s += T(360, 276, "Verfalldatum auf der Packung: 12.2026. Das frühere Datum gilt.", { s: 13, w: 700, c: NV, f: FD });
+    return `<svg viewBox="0 0 720 290" role="img" aria-label="Beispiel für die Beschriftung eines angebrochenen Medikaments"><rect width="720" height="290" fill="${BG}"/>${s}</svg>`;
+  },
+  befast: () => {
+    const items = [["B", "Balance", "Schwindel, unsicherer Gang", "befast-b-balance", .12, .04, .80], ["E", "Eyes", "Plötzliche Sehstörung", "befast-e-eyes", .10, .03, .82], ["F", "Face", "Hängender Mundwinkel", "befast-f-face", .20, .14, .62], ["A", "Arm", "Ein Arm sinkt ab", "befast-a-arm", .15, .10, .78], ["S", "Speech", "Verwaschene Sprache", "befast-s-speech", .10, .15, .78], ["T", "Time", "Sofort 144 oder Notfallteam", "befast-t-time", .08, .04, .84]];
+    return `<svg viewBox="0 0 720 232" role="img" aria-label="BE FAST"><rect width="720" height="232" fill="${BG}"/>${items.map(([k, w, d, img, vx, vy, vw], i) => { const x = 14 + i * 117, last = k === "T";
+      const words = d.split(" "), l1 = [], l2 = []; words.forEach(wd => ((l1.join(" ") + " " + wd).length < 15 && !l2.length ? l1 : l2).push(wd));
+      return `<rect x="${x}" y="10" width="107" height="212" rx="14" fill="${last ? "#fdf1ef" : SF}" stroke="${last ? RD : LN}" stroke-width="2"/>${T(x + 53.5, 46, k, { s: 30, w: 800, c: last ? RD : NV, f: FD })}${VG(img, x + 11.5, 56, 84, 12, vx, vy, vw)}${T(x + 53.5, 164, w, { s: 14, w: 800, f: FD, c: last ? RD : "#17283b" })}${T(x + 53.5, 184, l1.join(" "), { s: 11.5, c: "#5b6878" })}${T(x + 53.5, 199, l2.join(" "), { s: 11.5, c: "#5b6878" })}`; }).join("")}</svg>`;
+  },
+  blsablauf: () => {
+    const steps = [["Reagiert nicht?", "ansprechen, berühren", "bls-1-ansprechen", 0.08, 0.10, .84, 1], ["Hilfe rufen", "Notfallalarm / 144, AED holen", "bls-2-hilfe", 0.08, 0.10, .84, 1], ["Atmung prüfen", "max. 10 Sekunden", "bls-3-atmung", 0.08, 0.10, .84, 1], ["Atmet nicht normal", "Schnappatmung zählt nicht", "bls-4-nicht-normal", 0.08, 0.10, .84, 1], ["30 : 2", "100 bis 120/min, 5 bis 6 cm", "bls-5-beatmen", 0.12, 0, .72, .75], ["AED anschliessen", "Anweisungen folgen", "bls-6-aed", 0.08, 0.10, .84, 1]];
+    let s = "";
+    steps.forEach(([a, b, img, vx, vy, vw, ar], i) => {
+      const r = i < 3 ? 0 : 1, k = r ? 5 - i : i, x = 30 + k * 230, y = 20 + r * 186, hot = i >= 4;
+      s += `<rect x="${x}" y="${y}" width="200" height="150" rx="14" fill="${hot ? "#fcebe8" : SF}" stroke="${hot ? RD : NV}" stroke-width="2.5"/>` + VG(img, x + 52, y + 8, 96, 12, vx, vy, vw, ar);
+      s += NUM(x + 24, y + 120, i + 1, hot ? RD : NV) + T(x + 44, y + 125, a, { a: "start", s: 15, w: 800, f: FD, c: hot ? RD : NV }) + T(x + 100, y + 143, b, { s: 11.5, c: "#5b6878" });
+    });
+    s += `<path d="M232 95h26" stroke="${NV}" stroke-width="2.5" marker-end="url(#ba)"/><path d="M462 95h26" stroke="${NV}" stroke-width="2.5" marker-end="url(#ba)"/>`;
+    s += `<path d="M590 172v32" stroke="${NV}" stroke-width="2.5" marker-end="url(#ba)"/>`;
+    s += `<path d="M490 281h-30" stroke="${RD}" stroke-width="2.5" marker-end="url(#bb)"/><path d="M260 281h-30" stroke="${RD}" stroke-width="2.5" marker-end="url(#bb)"/>`;
+    s += `<path d="M130 356v16h460v-16" fill="none" stroke="${RD}" stroke-width="2" stroke-dasharray="5 4"/>` + T(360, 394, "Weiter drücken, bis das Notfallteam übernimmt oder die Person normal atmet. Wechsel alle 2 Minuten.", { s: 12.5, w: 700, c: RD, f: FD });
+    return `<svg viewBox="0 0 720 408" role="img" aria-label="Ablauf BLS-AED in sechs Schritten"><defs><marker id="ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${NV}"/></marker><marker id="bb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${RD}"/></marker></defs><rect width="720" height="408" fill="${BG}"/>${s}</svg>`;
+  }
+});
 const GLYPH = {
   lernbegleitung: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21c0-5 3-8 6-8s6 3 6 8M13 21c.5-3 2-5 4-5s3.5 2 4 5"/><path d="M11 10l3 1"/>',
   rollen: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 8v4M12 12l-5 3M12 12l5 3"/>',
@@ -4405,7 +4496,7 @@ const GLYPH = {
 /* Szenen aus unDraw (frei nutzbar), in der Pflegepedia-Palette umgefärbt */
 /* Szenen für die Nugget-Karten und -Köpfe: Gemini-Illustrationen (flach, Pflegepedia-Palette), photo: true = ganze Fläche in Seitenfarbe */
 /* Gemini-Illustrationen in Schemafiguren (Text und Nummern liegen als Vektor darüber) */
-const GI = {"thrombose-virchow":[1100,954,0.12,0.06,0.88,0.94],"bls-kompressionen":[1100,721,0.08,0.12,0.95,0.88],"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95]};
+const GI = {"thrombose-virchow":[1100,954,0.12,0.06,0.88,0.94],"bls-kompressionen":[1100,721,0.08,0.12,0.95,0.88],"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95],"psa-komplett":[415,1100,0.374,0.056,0.625,0.944],"sturz-zimmer":[1100,1018,0.138,0.054,0.862,0.947],"transfer-oben":[1100,1010,0.167,0.092,0.833,0.907],"blut-roehrchen":[1100,681,0.2,0.14,0.8,0.8],"kuehlschrank":[986,1100,0.117,0.095,0.682,0.936],"augentropfen":[1100,825,0,0,1,1]};
 const gimg = (n, x, y, w, h) => {
   const [iw, ih] = GI[n], s = Math.min(w / iw, h / ih), dw = iw * s, dh = ih * s, dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
   return { x: dx, y: dy, w: dw, h: dh, c: GI[n].slice(2), svg: `<image href="/assets/illustrations/nuggets/${n}.webp" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}"/>` };
@@ -5122,13 +5213,13 @@ const ANIM = {
   haendehygiene: n => {
     const pts = n.points.map(p => p.replace(/^Moment \d+:\s*/, "").replace(/\s*\(.*\)$/, ""));
     const wrap = t => { const w = t.split(" "), out = [""]; w.forEach(x => { if ((out[out.length - 1] + " " + x).trim().length > 22) out.push(x); else out[out.length - 1] = (out[out.length - 1] + " " + x).trim(); }); return out; };
-    const pos = [[110, 64], [330, 64], [550, 64], [560, 270], [100, 270]];
-    const ico = ["people-outline", "syringe-outline", "blood-drop-outline", "walking-outline", "hospitalized-outline"];
-    return { cap: "Die 5 Momente nacheinander. Grün: Hände desinfizieren.", svg: `<svg viewBox="0 0 660 400" class="anim a-5m" role="img" aria-label="Animation der 5 Momente der Händehygiene">
+    const pos = [[110, 56], [330, 56], [550, 56], [560, 268], [100, 268]];
+    const img = n => `/assets/illustrations/nuggets/${n}.webp`;
+    return { cap: "Die 5 Momente nacheinander. Grün: Hände desinfizieren.", svg: `<svg viewBox="0 0 660 410" class="anim a-5m" role="img" aria-label="Animation der 5 Momente der Händehygiene">
       <ellipse cx="330" cy="262" rx="158" ry="96" fill="#e7eee8" stroke="#9fc2ad" stroke-width="2.5" stroke-dasharray="8 8"/>
-      <image href="/assets/illustrations/haende-desinfizieren.svg" x="258" y="174" width="144" height="125" aria-hidden="true"/>
-      <rect x="252" y="320" width="156" height="28" rx="14" fill="#fff"/><text x="330" y="339" text-anchor="middle" class="a-lbl">Patientenumgebung</text>
-      ${pos.map(([x, y], i) => `<g class="a-step" style="--i:${i}"><rect x="${x - 30}" y="${y - 24}" width="60" height="60" rx="18" fill="#14304f" opacity=".07"/><rect x="${x - 30}" y="${y - 30}" width="60" height="60" rx="18" fill="#fff" stroke="#e7dfd2" stroke-width="1.5"/>${IL.ICO(ico[i], x - 17, y - 17, 34, "#14304f")}<circle cx="${x + 28}" cy="${y - 28}" r="14" class="a-dot"/><text x="${x + 28}" y="${y - 23}" text-anchor="middle" class="a-num" style="font-size:14px">${i + 1}</text><text x="${x}" y="${y + 56}" text-anchor="middle" class="a-txt">${wrap(pts[i] || "").map((l, k) => `<tspan x="${x}" dy="${k ? 18 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`).join("")}
+      <clipPath id="hhc"><circle cx="330" cy="236" r="58"/></clipPath><image href="${img("hh-zentrum")}" x="270" y="176" width="120" height="120" clip-path="url(#hhc)" aria-hidden="true"/><circle cx="330" cy="236" r="58" fill="none" stroke="#fff" stroke-width="3"/>
+      <rect x="252" y="318" width="156" height="28" rx="14" fill="#fff"/><text x="330" y="337" text-anchor="middle" class="a-lbl">Patientenumgebung</text>
+      ${pos.map(([x, y], i) => `<g class="a-step" style="--i:${i}"><clipPath id="hhs${i}"><rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="18"/></clipPath><rect x="${x - 38}" y="${y - 32}" width="76" height="76" rx="18" fill="#14304f" opacity=".07"/><rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="18" fill="#fbf8f3"/><image href="${img("hh-moment-" + (i + 1))}" x="${x - 38}" y="${y - 38}" width="76" height="76" clip-path="url(#hhs${i})"/><rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="18" fill="none" stroke="#e7dfd2" stroke-width="1.5"/><circle cx="${x + 36}" cy="${y - 36}" r="14" class="a-dot"/><text x="${x + 36}" y="${y - 31}" text-anchor="middle" class="a-num" style="font-size:14px">${i + 1}</text><text x="${x}" y="${y + 62}" text-anchor="middle" class="a-txt">${wrap(pts[i] || "").map((l, k) => `<tspan x="${x}" dy="${k ? 18 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`).join("")}
     </svg>` };
   },
   abcde: () => {
@@ -5138,12 +5229,11 @@ const ANIM = {
       ${L.map(([a, b, c], i) => `<g class="a-step" style="--i:${i}"><circle cx="${70 + i * 130}" cy="90" r="34" class="a-dot"/><text x="${70 + i * 130}" y="101" text-anchor="middle" class="a-big">${a}</text><text x="${70 + i * 130}" y="156" text-anchor="middle" class="a-txt b">${b}</text><text x="${70 + i * 130}" y="180" text-anchor="middle" class="a-txt">${c}</text></g>`).join("")}
     </svg>` };
   },
-  "bls-aed": () => ({ cap: "Drücken: 5 bis 6 cm tief, 100 bis 120 pro Minute, Verhältnis 30:2.", svg: `<svg viewBox="0 0 660 260" class="anim a-cpr" role="img" aria-label="Animation der Herzdruckmassage im Rhythmus 30 zu 2">
-    <rect x="80" y="196" width="380" height="14" rx="7" fill="#e7dfd2"/><circle cx="130" cy="166" r="28" fill="#e6bfa3"/><path d="M162 150h250a24 24 0 0 1 24 24v22H162z" fill="#8fa9c4"/>
-    <g class="a-push"><rect x="262" y="40" width="22" height="96" rx="11" fill="#14304f"/><rect x="292" y="40" width="22" height="96" rx="11" fill="#14304f"/><ellipse cx="288" cy="140" rx="34" ry="12" fill="#b27b58"/></g>
-    <g class="a-chest"><path d="M232 150h112" stroke="#b23b2c" stroke-width="4" stroke-dasharray="6 6"/></g>
-    <rect x="500" y="56" width="120" height="120" rx="22" fill="#fff" stroke="#e7dfd2" stroke-width="2"/><text x="560" y="112" text-anchor="middle" class="a-count">30</text><text x="560" y="146" text-anchor="middle" class="a-txt">Kompressionen</text>
-  </svg>`, after: el => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el.querySelector(".a-count"), l = el.querySelectorAll(".a-txt")[0]; let k = 0, br = 0; clearInterval(el._iv); el._iv = setInterval(() => { if (!document.body.contains(el)) return clearInterval(el._iv); if (br) { br--; if (!br) { el.classList.remove("breath"); k = 0; } return; } k++; c.textContent = k; if (k >= 30) { el.classList.add("breath"); c.textContent = "2"; l.textContent = "Beatmungen"; br = 4; setTimeout(() => { l.textContent = "Kompressionen"; }, 2200); } }, 545); } })
+  "bls-aed": () => ({ cap: "Drücken: 5 bis 6 cm tief, 100 bis 120 pro Minute (hier 110), Verhältnis 30:2.", svg: `<div class="a-cprv"><video muted playsinline preload="metadata" poster="/assets/video/bls-kompressionen-poster.webp" aria-label="Herzdruckmassage von der Seite: Die Hände drücken die Mitte des Brustkorbs"><source src="/assets/video/bls-kompressionen.webm" type="video/webm"><source src="/assets/video/bls-kompressionen.mp4" type="video/mp4"></video><div class="a-cnt" aria-hidden="true"><b>1</b><span>Kompressionen</span></div></div>`, after: el => { const v = el.querySelector("video"), c = el.querySelector(".a-cnt b"), l = el.querySelector(".a-cnt span"), T = 60 / 110; let raf = 0;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; if (reduce) { c.textContent = "30"; return; }
+    const tick = () => { if (!document.body.contains(el)) return; const t = v.currentTime; if (t >= 30 * T) { c.textContent = "2"; l.textContent = "Beatmungen"; el.classList.add("breath"); } else { c.textContent = Math.min(30, Math.floor(t / T) + 1); l.textContent = "Kompressionen"; el.classList.remove("breath"); } raf = requestAnimationFrame(tick); };
+    v.loop = true; v.currentTime = 0; const go = () => { v.play().catch(() => {}); cancelAnimationFrame(raf); tick(); };
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) go(); else { v.pause(); cancelAnimationFrame(raf); } }); }, { threshold: .35 }); io.observe(el); } else go(); } })
 };
 function animHtml(n) {
   if (!ANIM[n.id]) return "";
