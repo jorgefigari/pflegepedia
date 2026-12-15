@@ -872,7 +872,10 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
 .jump button svg { width: 16px; height: 16px; }
 .jump button b { font-size: 15.5px; }
 .jump button small { font-size: 12.5px; }
-@media (max-width: 1500px) { .nav { gap: 16px; margin-left: 0; } .nav a { font-size: 14.5px; } .picker > span { display: none; } .top .wrap { gap: 18px; } }
+/* Header Desktop: alles in einer Zeile (wrap max. 1200px), «Ich bin» sichtbar, solange Platz da ist */
+.nav { gap: 16px; margin-left: 0; } .nav a { font-size: 14.5px; } .top .wrap { gap: 18px; }
+.picker > span { font-size: 12px; letter-spacing: .1em; }
+@media (max-width: 1000px) { .picker > span { display: none; } }
 .menubtn { display: none; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--paper); border-radius: 99px; padding: 8px 14px; font-family: var(--display); font-weight: 700; font-size: 14.5px; color: var(--brand); min-height: 40px; }
 .menubtn svg { width: 20px; height: 20px; }
 .page .how { padding: 0; }
