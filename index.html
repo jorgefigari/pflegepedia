@@ -3107,7 +3107,7 @@ const NUGGETS = [
       { h: "Schnappatmung ist keine Atmung",
         p: ["In den ersten Minuten nach einem Kreislaufstillstand zeigen viele Menschen eine Schnappatmung: seltene, unregelmässige, schnappende Atemzüge. Sie wird oft mit normaler Atmung verwechselt und verzögert so die Reanimation. Auch ein kurzer Krampfanfall kann am Anfang eines Kreislaufstillstands stehen.",
             "Die Regel ist einfach: Reagiert die Person nicht und atmet sie nicht normal, beginnst du mit der Herzdruckmassage. Ein Puls wird von Laien nicht gesucht."] },
-      { h: "Gute Herzdruckmassage",
+      { h: "Gute Herzdruckmassage", fig: "herzdruck", figcap: "Die Hände liegen in der Mitte des Brustkorbs. Die Unterlage ist fest.",
         table: { head: ["Was", "Wie"], rows: [
           ["Druckpunkt", "Mitte des Brustkorbs, untere Hälfte des Brustbeins"],
           ["Tiefe", "5 bis 6 cm bei Erwachsenen"],
@@ -5785,7 +5785,7 @@ const GLYPH = {
 /* Szenen aus unDraw (frei nutzbar), in der Pflegepedia-Palette umgefärbt */
 /* Szenen für die Nugget-Karten und -Köpfe: Gemini-Illustrationen (flach, Pflegepedia-Palette), photo: true = ganze Fläche in Seitenfarbe */
 /* Gemini-Illustrationen in Schemafiguren (Text und Nummern liegen als Vektor darüber) */
-const GI = {"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95]};
+const GI = {"bls-kompressionen":[1100,721,0.08,0.12,0.95,0.88],"aspiration-gefaehrlich":[1100,642,0.05,0.18,0.95,0.88],"aspiration-sicher":[1100,1001,0.15,0.06,0.9,0.97],"atemnot-arme":[1100,948,0.1,0.05,0.9,0.97],"atemnot-kutschersitz":[1100,987,0.12,0.06,0.88,0.97],"atemnot-oberkoerper":[1100,627,0.04,0.2,0.96,0.9],"blut-ellenbeuge":[1100,544,0,0.1,1,0.76],"blut-fingerbeere":[772,1100,0.26,0.05,0.76,1.0],"blut-fingerkuppe":[815,1100,0.25,0.1,0.75,1.0],"blutung-druck":[1100,825,0.08,0.08,0.92,0.92],"blutung-druckverband":[1100,759,0,0.05,1,0.97],"blutung-hochhalten":[1100,1073,0.15,0.06,0.85,0.97],"sc-schnitt":[1100,607,0.04,0.16,0.95,0.83],"sc-stellen":[667,1100,0.12,0.03,0.88,0.97],"thrombose-muskelpumpe":[877,1100,0.25,0.04,0.8,0.96],"verschlucken-heimlich":[988,1100,0.22,0.06,0.82,0.95],"verschlucken-rueckenschlaege":[1100,907,0.14,0.06,0.95,0.95]};
 const gimg = (n, x, y, w, h) => {
   const [iw, ih] = GI[n], s = Math.min(w / iw, h / ih), dw = iw * s, dh = ih * s, dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
   return { x: dx, y: dy, w: dw, h: dh, c: GI[n].slice(2), svg: `<image href="/assets/illustrations/nuggets/${n}.webp" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}"/>` };
@@ -5793,6 +5793,18 @@ const gimg = (n, x, y, w, h) => {
 const gpt = (b, fx, fy) => [b.x + (fx - b.c[0]) / (b.c[2] - b.c[0]) * b.w, b.y + (fy - b.c[1]) / (b.c[3] - b.c[1]) * b.h];
 const GLN = (x1, y1, x2, y2, c = "#5b6878") => `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3" fill="${c}"/>`;
 Object.assign(FIG, {
+  herzdruck: () => {
+    const b = gimg("bls-kompressionen", 10, 12, 470, 320);
+    let o = b.svg;
+    const [hx, hy] = gpt(b, .345, .673), [fx, fy] = gpt(b, .70, .862);
+    o += NUM(hx, hy, 1, RD) + NUM(fx, fy, 2, RD);
+    const row = (y, n, t1, t2) => `${n ? NUM(512, y, n, RD) : `<rect x="499" y="${y - 13}" width="26" height="26" rx="8" fill="${NV}"/>`}${T(534, y - 2, t1, { a: "start", s: 14, w: 800, c: "#17283b", f: FD })}${T(534, y + 16, t2, { a: "start", s: 12.5, c: "#5b6878" })}`;
+    o += row(62, 1, "Druckpunkt", "Mitte des Brustkorbs,").replace(/534/g, "540") + T(540, 96, "untere Hälfte des Brustbeins", { a: "start", s: 12.5, c: "#5b6878" });
+    o += row(140, 2, "Unterlage", "fest, nicht weich").replace(/534/g, "540");
+    o += `<rect x="499" y="190" width="205" height="52" rx="12" fill="#fff" stroke="${NV}" stroke-width="2"/>` + T(601, 212, "Tiefe", { s: 12, c: "#5b6878" }) + T(601, 232, "5 bis 6 cm", { s: 16, w: 800, c: NV, f: FD });
+    o += `<rect x="499" y="254" width="205" height="52" rx="12" fill="#fff" stroke="${NV}" stroke-width="2"/>` + T(601, 276, "Frequenz", { s: 12, c: "#5b6878" }) + T(601, 296, "100 bis 120 pro Minute", { s: 16, w: 800, c: NV, f: FD });
+    return `<svg viewBox="0 0 720 346" role="img" aria-label="Herzdruckmassage: Druckpunkt, Unterlage, Tiefe und Frequenz"><rect width="720" height="346" fill="#fbf8f3"/>${o}</svg>`;
+  },
   atemlagerung: () => {
     const items = [["atemnot-kutschersitz", "Kutschersitz", "vorgebeugt, Arme auf den Knien"], ["atemnot-oberkoerper", "Oberkörper hoch", "im Bett, Arme mit Kissen gestützt"], ["atemnot-arme", "Arme abgestützt", "am Tisch, leicht vorgebeugt"]];
     let o = T(360, 28, "Nie flach hinlegen", { s: 16, w: 800, c: RD, f: FD });
