@@ -44,9 +44,12 @@ test("gültiger Code (auch klein geschrieben) liefert Übersicht und Inhalt", as
   const cookie = r.headers.get("Set-Cookie").split(";")[0];
   assert.match(r.headers.get("Set-Cookie"), /HttpOnly; Secure/);
   const list = await (await worker.fetch(req("/api/nuggets", { headers: { Cookie: cookie } }), env)).json();
-  assert.equal(list.length, 3);
+  assert.equal(list.length, 4);
   assert.equal(list[0].theory, undefined, "Übersicht ohne Inhalt");
   assert.equal(list[0].id, "sturzprotokoll");
+  const six = list.find((n) => n.id === "6r-regel");
+  assert.equal(six.deep.level, "FaGe");
+  assert.equal(six.deep.steps, undefined, "Vertiefung erst im Detail");
   const one = await (await worker.fetch(req("/api/nuggets?slug=sturzprotokoll", { headers: { Cookie: cookie } }), env)).json();
   assert.ok(one.theory.length > 0 && one.quiz.AGS.length === 5);
 });

@@ -5287,7 +5287,7 @@ function renderNugget(n, sub) {
         <div class="st"><dt>Status</dt><dd id="status">${statusHtml(n)}</dd></div>
       </dl></div>
       ${n.intern ? "" : qrPanel(n)}
-      ${deep ? `<div class="panel dp-aside"><h2 style="font-size:17px;margin-bottom:8px">Vertiefung ${LEVEL_LABEL[DEEP[n.id].level]}</h2><p>Vertiefung mit Grafiken, Fallarbeit, Rechenaufgaben und Selbstcheck. Ca. ${DEEP[n.id].min} Minuten.</p><a class="btn" href="#${n.id}/vertiefung">Zur Vertiefung</a></div>` : ""}
+      ${deep ? `<div class="panel dp-aside"><h2 style="font-size:17px;margin-bottom:8px">Vertiefung ${LEVEL_LABEL[DEEP[n.id].level]}</h2><p>Vertiefung mit Grafiken, Fallarbeit, Rechenaufgaben und Selbstcheck. Ca. ${DEEP[n.id].min} Minuten.</p><a class="btn" href="#${n.intern ? "intern/" + n.slug : n.id}/vertiefung">Zur Vertiefung</a></div>` : ""}
       ${more.length ? `<div class="panel"><h2 style="font-size:17px;margin-bottom:10px">Weitere Nuggets</h2>
         ${more.map(m => `<a class="mini" href="#${m.id}"><span class="art">${art(m)}</span><span>${esc(m.title)}<small>${m.topic} · ${m.min} Min.</small></span></a>`).join("")}
       </div>` : ""}
@@ -5525,6 +5525,7 @@ function internPrepare(raw) {
   const n = Object.assign({}, raw); n.slug = raw.id; n.id = "intern-" + raw.id; n.intern = true;
   if (n.quiz) Object.keys(n.quiz).forEach(l => { n.quiz[l] = n.quiz[l].map(q => Array.isArray(q) ? { q: q[0], o: q[1], a: q[2], e: q[3] } : q); });
   if (n.scene && HERO_SCENE[n.scene]) HERO_SCENE[n.id] = HERO_SCENE[n.scene];
+  if (n.deep) DEEP[n.id] = n.deep;
   return n;
 }
 function internReset() { try { sessionStorage.removeItem("pp_intern"); } catch (e) {} INTERN.list = null; INTERN.map = {}; }
@@ -5616,16 +5617,16 @@ function reveal() {
 function route() {
   if (dpRun) dpStop();
   if (TTS.on) ttsStop();
-  const h = curRoute(), [hid, sub] = h.split("/");
+  const h = curRoute(), [hid, sub, sub2] = h.split("/");
   const isI = hid === "intern";
   const n = isI ? (sub && INTERN.map[sub]) : NUGGETS.find(x => x.id === hid);
-  if (n) renderNugget(n, isI ? undefined : sub);
+  if (n) renderNugget(n, isI ? sub2 : sub);
   else if (isI) renderIntern(sub);
   else if (PAGES[h]) renderPage(h);
   else renderHome(h === "ueber" ? "ueber" : null);
   document.title = isI && !n ? "Interne Lernnuggets · Pflegepedia" : n ? n.title + " · Pflegepedia" : h === "impressum" ? "Impressum · Pflegepedia" : h === "datenschutzerklaerung" ? "Datenschutz · Pflegepedia" : h === "quellen" ? "Quellen und Qualität · Pflegepedia" : h === "lernpfade" ? "Lernpfade · Pflegepedia" : h === "berufsbildner" ? "Für Berufsbildner · Pflegepedia" : h === "heute" ? "Frage des Tages · Pflegepedia" : h === "funktionen" ? "So lernst du mit Pflegepedia" : "Pflegepedia";
   if (h !== "ueber") window.scrollTo(0, 0);
-  if (n && sub === "vertiefung" && $("#s-vertiefung")) setTimeout(() => $("#s-vertiefung").scrollIntoView(), 30);
+  if (n && (isI ? sub2 : sub) === "vertiefung" && $("#s-vertiefung")) setTimeout(() => $("#s-vertiefung").scrollIntoView(), 30);
   setMeta(n, n || PAGES[h] || h === "ueber" ? h : "");
   fixLinks();
   if (!firstRoute && h !== "ueber") { const t = $("#app h1"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } }

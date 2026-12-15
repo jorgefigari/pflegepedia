@@ -793,6 +793,850 @@
    },
    "transfer": "Übergib heute eine Person zur Übung in vier Sätzen nach SBAR an deine Berufsbildnerin oder deinen Berufsbildner und lass dir Rückmeldung geben.",
    "src": "Beispielinhalt, erfunden für die Demonstration; Hausstandard der Beispielklinik"
+  },
+  {
+   "id": "6r-regel",
+   "topic": "Medikamente",
+   "levels": [
+    "FaGe",
+    "HF"
+   ],
+   "min": 8,
+   "title": "Die 6R-Regel beim Richten und Verabreichen",
+   "teaser": "Sechs Kontrollen vor jeder Medikamentenabgabe, dazu Hochrisikomedikamente und typische Fehlerquellen.",
+   "lead": "Medikationsfehler gehören zu den häufigsten vermeidbaren Fehlern im Spital. Die 6R-Regel ist eine einfache Checkliste, die vor jeder Abgabe durchgegangen wird.",
+   "theory": [
+    {
+     "h": "Der Medikationsprozess",
+     "p": [
+      "Vom Rezept bis zur Wirkung durchläuft ein Medikament mehrere Schritte: Verordnung, Richten, Kontrolle, Verabreichung und Überwachung der Wirkung. In jedem Schritt können Fehler passieren. Die Pflege ist oft die letzte Sicherheitsstufe vor der Person."
+     ]
+    },
+    {
+     "h": "Die sechs R",
+     "fig": "sechsr",
+     "figcap": "Sechs Kontrollen vor jeder Medikamentenabgabe.",
+     "table": {
+      "head": [
+       "R",
+       "Worauf du achtest"
+      ],
+      "rows": [
+       [
+        "Richtige Person",
+        "Zwei Merkmale prüfen, z. B. Name und Geburtsdatum, Patientenarmband"
+       ],
+       [
+        "Richtiges Medikament",
+        "Name und Wirkstoff mit der Verordnung vergleichen"
+       ],
+       [
+        "Richtige Dosierung",
+        "Stärke und Menge, besonders bei Tropfen und Spritzen"
+       ],
+       [
+        "Richtige Applikationsform",
+        "Oral, subkutan, intravenös, Pflaster..."
+       ],
+       [
+        "Richtiger Zeitpunkt",
+        "Uhrzeit, vor oder nach dem Essen, Abstände"
+       ],
+       [
+        "Richtige Dokumentation",
+        "Sofort nach der Abgabe, nie im Voraus"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Hochrisikomedikamente",
+     "p": [
+      "Bei einigen Medikamenten hat ein Fehler besonders schwere Folgen. Dazu gehören Insulin, Opioide, Antikoagulanzien (Blutverdünner), konzentriertes Kalium und Zytostatika. Viele Betriebe verlangen dafür eine Doppelkontrolle nach dem Vier-Augen-Prinzip."
+     ]
+    },
+    {
+     "h": "Typische Fehlerquellen",
+     "list": [
+      "Verwechslungsgefahr bei ähnlichen Namen oder Verpackungen (Look-alike, Sound-alike)",
+      "Unterbrechungen beim Richten",
+      "Mörsern oder Teilen von Retardtabletten und magensaftresistenten Tabletten: Das verändert die Wirkung oder macht sie gefährlich",
+      "Unleserliche oder mündliche Verordnungen",
+      "Neue Medikamente nach einer Verlegung"
+     ]
+    },
+    {
+     "h": "Die Person einbeziehen",
+     "p": [
+      "Informiere die Person, welches Medikament sie bekommt und wofür. Sagt sie «Diese Tablette kenne ich nicht», nimmst du das ernst: Abgabe stoppen und die Verordnung prüfen. Patientinnen und Patienten sind eine wichtige Sicherheitsstufe."
+     ]
+    }
+   ],
+   "points": [
+    "Richtige Person mit zwei Merkmalen identifizieren",
+    "Richtiges Medikament, richtige Dosierung, richtige Applikationsform",
+    "Richtiger Zeitpunkt",
+    "Richtige Dokumentation, sofort nach der Abgabe",
+    "Bei Hochrisikomedikamenten Doppelkontrolle"
+   ],
+   "merke": "Bei Unterbrechung während des Richtens neu beginnen. Bei Unsicherheit nachfragen, nie raten.",
+   "facts": [
+    "Manche Spitäler kennzeichnen Personen beim Richten mit einer Weste «Bitte nicht stören», um Unterbrechungen zu reduzieren.",
+    "Retardtabletten geben den Wirkstoff langsam über Stunden ab. Zermörsert wird die ganze Dosis auf einmal frei.",
+    "Einige Betriebe erweitern die Regel auf 8 oder 10 R, zum Beispiel mit richtiger Aufbewahrung oder richtigem Verfalldatum."
+   ],
+   "levelNotes": {
+    "FaGe": "Du richtest und verabreichst Medikamente nach der Kompetenzregelung deines Betriebs und kennst die Grenzen.",
+    "HF": "Du überprüfst Verordnungen auf Plausibilität, erkennst Wechselwirkungen und überwachst die Wirkung."
+   },
+   "quiz": {
+    "FaGe": [
+     [
+      "Wie identifizierst du die Patientin vor der Abgabe?",
+      [
+       "Zimmernummer und Bettnummer",
+       "Zwei Merkmale, z. B. Name und Geburtsdatum",
+       "Sie kennt mich, ich frage nicht nach"
+      ],
+      1,
+      "Zwei unabhängige Merkmale sind Standard."
+     ],
+     [
+      "Darfst du eine Retardtablette mörsern?",
+      [
+       "Ja, wenn sie schwer zu schlucken ist",
+       "Nein, Rücksprache halten",
+       "Ja, wenn du sie in Joghurt mischst"
+      ],
+      1,
+      "Die ganze Dosis würde auf einmal frei."
+     ],
+     [
+      "Die Patientin sagt: «Diese Tablette kenne ich nicht.» Was tust du?",
+      [
+       "Trotzdem geben, sie vergisst es oft",
+       "Abgabe stoppen und Verordnung prüfen",
+       "Weglassen, ohne es jemandem zu sagen"
+      ],
+      1,
+      "Ihr Hinweis kann einen Fehler aufdecken."
+     ],
+     [
+      "Du wirst beim Richten unterbrochen. Was ist richtig?",
+      [
+       "Weitermachen",
+       "Neu beginnen",
+       "Kollegin fertig machen lassen"
+      ],
+      1,
+      "Sonst ist unklar, welche Schritte erledigt sind."
+     ],
+     [
+      "Wann dokumentierst du die Abgabe?",
+      [
+       "Vor dem Gang ins Zimmer",
+       "Sofort nach der Abgabe",
+       "Am Ende des Dienstes"
+      ],
+      1,
+      "Nie im Voraus, sonst entstehen Fehler bei Nichtabgabe."
+     ]
+    ],
+    "HF": [
+     [
+      "Welches ist ein Hochrisikomedikament?",
+      [
+       "Insulin",
+       "Vitamin D",
+       "Paracetamol in Normaldosis"
+      ],
+      0,
+      "Fehler können zu lebensgefährlichen Unterzuckerungen führen."
+     ],
+     [
+      "Eine Verordnung lautet «Enoxaparin 400 mg s.c.». Was tust du?",
+      [
+       "Verabreichen, es ist ärztlich verordnet",
+       "Als unplausibel erkennen und klären",
+       "Die halbe Dosis geben und dokumentieren"
+      ],
+      1,
+      "Plausibilitätsprüfung: Die Dosis passt nicht zum Präparat."
+     ],
+     [
+      "Was bedeutet Look-alike, Sound-alike?",
+      [
+       "Ähnlich aussehende oder klingende Medikamente",
+       "Generika mit gleichem Wirkstoff und anderem Namen",
+       "Neue Medikamente, die erst kurz zugelassen sind"
+      ],
+      0,
+      "Getrennte Lagerung und bewusstes Lesen helfen."
+     ],
+     [
+      "Wozu dient die Doppelkontrolle?",
+      [
+       "Zur Zeitersparnis bei der Abgabe",
+       "Zwei Personen prüfen unabhängig",
+       "Für die korrekte Abrechnung der Kosten"
+      ],
+      1,
+      "Unabhängig heisst: jede Person rechnet und prüft selbst."
+     ],
+     [
+      "Was gehört nach der Verabreichung zu deiner Rolle?",
+      [
+       "Nichts mehr, die Aufgabe ist erledigt",
+       "Wirkung und Nebenwirkungen überwachen",
+       "Nur die Abgabe dokumentieren"
+      ],
+      1,
+      "Die Überwachung ist Teil des Medikationsprozesses."
+     ]
+    ]
+   },
+   "transfer": "Frage auf deiner Station nach: Welche Medikamente gelten bei uns als Hochrisikomedikamente? Was gilt bei Unterbrechungen beim Richten?",
+   "src": "Stiftung Patientensicherheit Schweiz, Medikationssicherheit; ISMP List of High-Alert Medications",
+   "comp": {
+    "FaGe": {
+     "do": [
+      "Medikamente richten und verabreichen nach Verordnung und 6R",
+      "Subkutane und intramuskuläre Injektionen",
+      "Wirkung und Nebenwirkungen beobachten und melden"
+     ],
+     "no": [
+      "Intravenöse Injektionen geben oder einer Infusion Medikamente beimischen",
+      "Verordnungen ändern oder Reservemedikamente ohne Rücksprache geben, je nach Betriebsregel"
+     ]
+    },
+    "HF": {
+     "do": [
+      "Verordnungen auf Plausibilität prüfen",
+      "Wechselwirkungen und Kontraindikationen erkennen",
+      "Intravenöse Medikation nach Betriebsregel",
+      "Doppelkontrollen bei Hochrisikomedikamenten"
+     ],
+     "no": [
+      "Als Studierende HF: Medikamente nur unter Aufsicht nach Ausbildungsstand"
+     ]
+    }
+   },
+   "scene": "6r",
+   "stand": "2026-12",
+   "kontakt": "Bildungsverantwortliche Pflege",
+   "deep": {
+    "level": "FaGe",
+    "min": 80,
+    "title": "Medikamente richten und verabreichen: Vertiefung",
+    "intro": "Die Vertiefung geht über die 6R hinaus. Du lernst, eine Verordnung vollständig zu lesen, Arzneiformen richtig zu behandeln, Medikamente nach einem sicheren Ablauf zu richten und zu verabreichen, Dosierungen zu berechnen und richtig zu reagieren, wenn doch ein Fehler passiert.",
+    "how": "Bearbeite die acht Etappen in deinem Tempo, gern in mehreren Sitzungen. Hake jede Etappe ab, wenn du sie bearbeitet hast. Am Schluss prüfst du dein Wissen im Selbstcheck und hältst mit den Reflexionsfragen fest, was du in deinen Alltag mitnimmst. Lies vorher die Theorie zur 6R-Regel oben.",
+    "goals": [
+     "Du liest eine Verordnung vollständig und erkennst fehlende, unklare oder unplausible Angaben.",
+     "Du weisst, welche Arzneiformen nicht geteilt oder gemörsert werden dürfen, und kennst wichtige Einnahmeregeln.",
+     "Du richtest Medikamente nach einem sicheren Ablauf und liest dabei jede Packung dreimal.",
+     "Du verabreichst Medikamente korrekt, beobachtest Wirkung und Nebenwirkungen und meldest Auffälligkeiten.",
+     "Du berechnest einfache Dosierungen und handelst richtig bei einem Medikationsfehler."
+    ],
+    "steps": [
+     {
+      "h": "Der Medikationsprozess und deine Rolle",
+      "min": 8,
+      "b": [
+       {
+        "p": "Medikation ist Teamarbeit. Die Ärztin oder der Arzt verordnet, die Apotheke liefert, die Pflege richtet, kontrolliert, verabreicht, dokumentiert und beobachtet. Als FaGe richtest und verabreichst du Medikamente, dokumentierst und beobachtest. Die Kontrolle der gerichteten Medikamente macht nach Bildungsverordnung eine diplomierte Pflegefachperson. Fehler entstehen besonders oft an Übergängen: bei Eintritt oder Verlegung, beim Schichtwechsel und wenn eine Verordnung geändert wird."
+       },
+       {
+        "fig": "medprozess",
+        "cap": "Sechs Schritte, sechs typische Fehlerquellen. Blau markiert, wo du als FaGe beteiligt bist."
+       },
+       {
+        "comp": {
+         "do": [
+          "Medikamente nach gültiger Verordnung richten und verabreichen: oral, rektal, transdermal, subkutan, intramuskulär, inhalativ, in Augen und Ohren",
+          "Reservemedikamente geben, wenn alle Kriterien der Verordnung erfüllt sind und die Betriebsregel es erlaubt",
+          "Wirkung und Nebenwirkungen beobachten, dokumentieren und melden",
+          "Die Person über ihre Medikamente informieren und ihre Fragen ernst nehmen"
+         ],
+         "no": [
+          "Verordnungen ändern, Dosierungen anpassen oder Medikamente absetzen",
+          "Intravenöse Injektionen geben oder einer Infusion Medikamente beimischen, ausser Betriebsregel und Zusatzausbildung erlauben es ausdrücklich",
+          "Mündliche Verordnungen entgegennehmen, wenn dein Betrieb das nicht vorsieht",
+          "Gerichtete Medikamente kontrollieren oder Doppelkontrollen als kontrollierende Person durchführen: Das ist Aufgabe der diplomierten Pflegefachperson"
+         ]
+        }
+       },
+       {
+        "warn": "Betäubungsmittel",
+        "p": "Opioide wie Morphin, Oxycodon oder Fentanyl unterstehen in der Schweiz dem Betäubungsmittelgesetz. Sie werden verschlossen gelagert, und jede Entnahme wird lückenlos dokumentiert: Datum, Person, Menge und Visum. Stimmt der Bestand nicht, meldest du das sofort."
+       },
+       {
+        "think": "In welchem der sechs Schritte passieren auf deiner Station wohl die meisten Fehler? Halte deine Vermutung fest und frag im Team nach, ob andere es ähnlich sehen."
+       }
+      ]
+     },
+     {
+      "h": "Die Verordnung lesen",
+      "min": 10,
+      "b": [
+       {
+        "p": "Du richtest nur nach einer gültigen, schriftlichen Verordnung. Gültig heisst: aktuell, vollständig, mit Datum und Visum. Ist etwas unklar, unleserlich oder unplausibel, gibst du das Medikament nicht ab und klärst es mit der zuständigen Fachperson oder der Ärzteschaft."
+       },
+       {
+        "fig": "verordnung",
+        "cap": "Muster mit fiktiver Person. Aufbau und Darstellung sind je nach Betrieb und Klinikinformationssystem anders, die Elemente bleiben gleich."
+       },
+       {
+        "h": "Fixverordnung und Reserve"
+       },
+       {
+        "p": "Eine Fixverordnung gibst du zu festen Zeiten. Eine Reserve gibst du nur bei Bedarf. Eine vollständige Reserveverordnung enthält immer: Medikament, Einzeldosis, Weg, Indikation (wofür und ab wann), Mindestabstand und Maximaldosis in 24 Stunden. Fehlt eine dieser Angaben, klärst du sie vor der ersten Gabe."
+       },
+       {
+        "table": {
+         "head": [
+          "Abkürzung",
+          "Bedeutung",
+          "Worauf du achtest"
+         ],
+         "rows": [
+          [
+           "p.o.",
+           "per os, über den Mund",
+           "Kann die Person sicher schlucken?"
+          ],
+          [
+           "s.l.",
+           "sublingual, unter die Zunge",
+           "zergehen lassen, nicht schlucken"
+          ],
+          [
+           "s.c.",
+           "subkutan, ins Unterhautfettgewebe",
+           "Injektionsstelle wechseln"
+          ],
+          [
+           "i.m.",
+           "intramuskulär, in den Muskel",
+           "bei Blutverdünnern Rücksprache"
+          ],
+          [
+           "i.v.",
+           "intravenös, in die Vene",
+           "als FaGe in der Regel nicht deine Aufgabe"
+          ],
+          [
+           "rect.",
+           "rektal, als Zäpfchen",
+           "Linksseitenlage, Intimsphäre wahren"
+          ],
+          [
+           "TTS",
+           "transdermales Pflaster",
+           "Datum und Stelle dokumentieren"
+          ],
+          [
+           "1-0-1-0",
+           "Morgen, Mittag, Abend, Nacht",
+           "Die Zahl ist die Anzahl Einheiten"
+          ],
+          [
+           "i.R., b.B.",
+           "in Reserve, bei Bedarf",
+           "nur mit Indikation, Abstand, Maximum"
+          ],
+          [
+           "IE",
+           "Internationale Einheiten, z. B. Insulin",
+           "nie «U» schreiben oder lesen"
+          ],
+          [
+           "mg, µg",
+           "Milligramm, Mikrogramm",
+           "Unterschied: Faktor 1000"
+          ]
+         ]
+        }
+       },
+       {
+        "warn": "Gefährliche Schreibweisen",
+        "list": [
+         "«U» für Units kann als Null gelesen werden: Aus 4U wird 40. Richtig ist IE oder Einheiten.",
+         "Eine überflüssige Null hinter der Zahl täuscht: 1.0 mg wird leicht als 10 mg gelesen. Richtig ist 1 mg.",
+         "Eine fehlende Null davor täuscht: .5 mg wird als 5 mg gelesen. Richtig ist 0.5 mg.",
+         "µg und mg unterscheiden sich um den Faktor 1000. Im Zweifel ausgeschrieben: Mikrogramm."
+        ]
+       },
+       {
+        "think": "Nimm die Muster-Verordnung oben. Welche Tabletten kommen am Mittwochmorgen in den Dispenser, welche am Abend? Was prüfst du, bevor du Herrn Muster die Reserve gibst?"
+       }
+      ]
+     },
+     {
+      "h": "Arzneiformen und Einnahme",
+      "min": 10,
+      "b": [
+       {
+        "p": "Die Arzneiform bestimmt, wie und wann ein Wirkstoff frei wird. Wird sie verändert, also geteilt, gemörsert oder geöffnet, kann das die Wirkung verstärken, abschwächen oder den Wirkstoff zerstören."
+       },
+       {
+        "fig": "arzneiformen",
+        "cap": "Im Zweifel gilt die Fachinformation oder die Teilbarkeitsliste deines Betriebs."
+       },
+       {
+        "list": [
+         "Retardformen erkennst du an Zusätzen wie ret., retard, CR, XR, SR, LA oder Depot im Namen. Gemörsert wird die ganze Dosis auf einmal frei.",
+         "Magensaftresistente Tabletten schützen den Wirkstoff vor der Magensäure oder den Magen vor dem Wirkstoff. Ohne Schutzschicht wirkt das Medikament nicht wie geplant.",
+         "Eine Bruchrille dient manchmal nur dem leichteren Schlucken. Ob geteilt werden darf, steht in der Fachinformation.",
+         "Bei Sondengabe jedes Medikament einzeln mörsern und auflösen, nie zusammen, und vor, zwischen und nach den Medikamenten mit Wasser spülen.",
+         "Zytostatika und hormonell wirksame Medikamente nie offen mörsern oder teilen: Der Staub ist auch für dich gefährlich."
+        ]
+       },
+       {
+        "h": "Der richtige Einnahmezeitpunkt"
+       },
+       {
+        "table": {
+         "head": [
+          "Zeitpunkt",
+          "Bedeutet",
+          "Beispiel"
+         ],
+         "rows": [
+          [
+           "Nüchtern",
+           "etwa 30 bis 60 Minuten vor dem Essen",
+           "Magenschutz wie Pantoprazol, etwa 30 Minuten vor dem Frühstück"
+          ],
+          [
+           "Zum Essen",
+           "während oder direkt nach dem Essen",
+           "Entzündungshemmer wie Ibuprofen, schont den Magen"
+          ],
+          [
+           "Feste Abstände",
+           "gleichmässig über 24 Stunden verteilt",
+           "Antibiotika, z. B. alle 8 Stunden"
+          ],
+          [
+           "Besondere Regeln",
+           "steht in der Fachinformation",
+           "Alendronat: nüchtern, grosses Glas Wasser, danach 30 Minuten aufrecht bleiben"
+          ]
+         ]
+        }
+       },
+       {
+        "tip": "Gib Tabletten wenn möglich mit Wasser. Grapefruitsaft kann den Abbau einiger Medikamente hemmen und ihre Wirkung verstärken. Milch und Kalzium können bestimmte Antibiotika binden, sodass weniger Wirkstoff aufgenommen wird."
+       },
+       {
+        "think": "Schau auf deiner Station drei Medikamente an, die du oft richtest. Welche Arzneiform haben sie? Dürften sie geteilt oder gemörsert werden? Wo findest du das heraus?"
+       }
+      ]
+     },
+     {
+      "h": "Richten Schritt für Schritt",
+      "min": 10,
+      "b": [
+       {
+        "p": "Richten ist Konzentrationsarbeit. Die meisten Fehler beim Richten entstehen nicht aus Unwissen, sondern durch Ablenkung und Routine."
+       },
+       {
+        "fig": "richten",
+        "cap": "Dreimal lesen und ein klar beschrifteter Dispenser verhindern viele Verwechslungen. Die Pillen passen zur Muster-Verordnung aus Etappe 2."
+       },
+       {
+        "ol": [
+         "Ruhigen Platz wählen, Störungen vermeiden, Hände desinfizieren.",
+         "Aktuelle Verordnung öffnen: Gibt es Änderungen seit dem letzten Richten?",
+         "Medikament herausnehmen und mit der Verordnung vergleichen: Name oder Wirkstoff, Stärke, Form.",
+         "Verfalldatum prüfen, bei Tropfen, Säften, Salben und Insulin auch das Anbruchdatum.",
+         "Richtige Menge in den beschrifteten Dispenser geben, ohne die Tabletten mit blossen Händen zu berühren.",
+         "Packung zurückstellen und dabei nochmals lesen.",
+         "Bei einer Unterbrechung neu beginnen. Die gerichteten Medikamente kontrolliert danach eine diplomierte Pflegefachperson, Hochrisikomedikamente nach Betriebsregel doppelt."
+        ]
+       },
+       {
+        "h": "Generika: anderer Name, gleicher Wirkstoff"
+       },
+       {
+        "p": "Die Apotheke liefert oft ein anderes Präparat mit gleichem Wirkstoff, ein Generikum. Vergleiche dann Wirkstoff, Stärke und Form. Stimmen alle drei überein, gibst du es nach Betriebsregel ab. Achtung: Liegen Original und Generikum nebeneinander im Fach, droht eine doppelte Gabe des gleichen Wirkstoffs."
+       },
+       {
+        "tip": "Viele Tropfen, Säfte und angebrochene Insulinpens sind nach dem Öffnen nur wenige Wochen haltbar. Schreib das Anbruchdatum auf die Packung. Die genaue Frist steht in der Packungsbeilage."
+       },
+       {
+        "think": "Was lenkt dich beim Richten auf deiner Station am meisten ab? Welche eine Massnahme würde das verbessern?"
+       }
+      ]
+     },
+     {
+      "h": "Verabreichen und beobachten",
+      "min": 12,
+      "b": [
+       {
+        "p": "Die Verabreichung ist der letzte Moment, in dem ein Fehler noch abgefangen werden kann. Hier prüfst du die Person, informierst sie und bleibst dabei, bis das Medikament eingenommen ist."
+       },
+       {
+        "list": [
+         "Person mit zwei Merkmalen identifizieren, Allergien kennen.",
+         "Informieren: Was ist das Medikament und wofür?",
+         "Oral: Person sitzt aufrecht, bekommt genug Wasser. Du bleibst dabei, bis alles eingenommen ist. Medikamente nie auf dem Nachttisch liegen lassen.",
+         "Bei Schluckstörung: Vorgaben der Logopädie beachten und vor jeder Änderung der Arzneiform Rücksprache halten.",
+         "Pflaster: altes Pflaster entfernen, neue Stelle wählen, Datum notieren, keine Wärme wie Wärmflasche oder Heizkissen darauf.",
+         "Sofort dokumentieren. Auch ein nicht gegebenes Medikament wird dokumentiert, mit Grund."
+        ]
+       },
+       {
+        "h": "Wenn die Person ablehnt"
+       },
+       {
+        "p": "Jede urteilsfähige Person darf ein Medikament ablehnen. Frag nach dem Grund, zum Beispiel Nebenwirkungen, Angst oder Schluckprobleme, und informiere sie über mögliche Folgen. Respektiere die Entscheidung, dokumentiere sie und melde sie der zuständigen Fachperson. Medikamente nie heimlich ins Essen mischen: Das ist nur in seltenen Ausnahmefällen nach ärztlicher Abklärung zulässig und nie deine Entscheidung."
+       },
+       {
+        "fig": "wirkung",
+        "cap": "Je schneller ein Weg wirkt, desto früher beobachtest du Wirkung und Nebenwirkungen. Beim Pflaster dauert es Stunden bis zur vollen Wirkung."
+       },
+       {
+        "h": "Was du nach der Gabe beobachtest"
+       },
+       {
+        "table": {
+         "head": [
+          "Medikamente",
+          "Beobachten",
+          "Melden, wenn"
+         ],
+         "rows": [
+          [
+           "Opioide, z. B. Oxycodon, Morphin",
+           "Schmerz, Wachheit, Atmung, Stuhlgang, Übelkeit",
+           "sehr schläfrig, Atmung langsam oder flach, seit mehreren Tagen kein Stuhlgang"
+          ],
+          [
+           "Blutverdünner, z. B. Enoxaparin, Rivaroxaban",
+           "Blutungszeichen: Hämatome, Zahnfleisch, Nase, Urin, Stuhl",
+           "Blut im Urin, schwarzer Stuhl, grosse Hämatome, Sturz mit Kopfanprall"
+          ],
+          [
+           "Blutdrucksenker, Diuretika",
+           "Blutdruck, Puls, Schwindel, Ausscheidung, Gewicht",
+           "Schwindel beim Aufstehen, tiefer Blutdruck, starke Gewichtsveränderung"
+          ],
+          [
+           "Insulin, orale Antidiabetika",
+           "Blutzucker, Zeichen der Unterzuckerung, Essmenge",
+           "tiefer Blutzucker, Person isst kaum oder erbricht"
+          ],
+          [
+           "Schlaf- und Beruhigungsmittel",
+           "Wachheit, Gangbild, Orientierung",
+           "Sturz, neue Verwirrtheit, starke Schläfrigkeit am Tag"
+          ],
+          [
+           "Paracetamol",
+           "Schmerz, Gesamtmenge in 24 Stunden",
+           "Maximaldosis erreicht, auch durch Kombipräparate"
+          ]
+         ]
+        }
+       },
+       {
+        "think": "Wähle eine Person, die du gut kennst. Welche ihrer Medikamente beobachtest du nach der Gabe besonders, und worauf genau achtest du?"
+       }
+      ]
+     },
+     {
+      "h": "Dosierungen sicher berechnen",
+      "min": 8,
+      "b": [
+       {
+        "p": "Als FaGe rechnest du meist einfache Mengen: wie viele Milliliter, Tropfen oder Tabletten einer verordneten Dosis entsprechen. Rechne schriftlich, achte auf gleiche Einheiten und mach immer die Probe."
+       },
+       {
+        "fig": "rechnen",
+        "cap": "Die Formel funktioniert für Säfte, Tropfen und Injektionslösungen. Die Einheiten müssen zusammenpassen, also mg mit mg."
+       },
+       {
+        "calc": [
+         {
+          "q": "Verordnet ist Paracetamol 500 mg. Der Sirup enthält 40 mg pro ml. Wie viele ml gibst du?",
+          "a": "500 mg ÷ 40 mg/ml = 12.5 ml. Probe: 12.5 × 40 = 500 mg. Abmessen mit der Oral-Dosierspritze."
+         },
+         {
+          "q": "Metamizol-Tropfen enthalten 500 mg pro ml, laut Packungsbeilage entspricht 1 ml 20 Tropfen. Verordnet sind 250 mg. Wie viele Tropfen?",
+          "a": "250 mg ÷ 500 mg/ml = 0.5 ml. 0.5 ml × 20 Tropfen = 10 Tropfen. Die Tropfenzahl pro ml ist je nach Präparat verschieden: immer die Packungsbeilage prüfen."
+         },
+         {
+          "q": "Verordnet ist Bisoprolol 2.5 mg. Vorhanden sind Tabletten zu 5 mg mit Bruchrille. Was gibst du?",
+          "a": "Eine halbe Tablette. Vorher prüfen, ob die Tablette teilbar ist, und mit einem Tablettenteiler teilen. Die zweite Hälfte nach Betriebsregel aufbewahren oder entsorgen."
+         },
+         {
+          "q": "Verordnet sind 8 IE Insulin mit dem Pen. Was stellst du ein und was machst du vorher?",
+          "a": "Vorher die Funktion prüfen: 2 IE einstellen und nach oben gerichtet abgeben, bis ein Tropfen erscheint. Dann 8 IE einstellen. Insulin ist ein Hochrisikomedikament: Die Kontrolle macht eine diplomierte Pflegefachperson nach Betriebsregel."
+         }
+        ]
+       },
+       {
+        "tip": "Ergibt deine Rechnung 10 Tabletten, 0.05 ml oder 80 ml Sirup, stimmt etwas nicht. Unplausible Ergebnisse nie abgeben: nachrechnen lassen und nachfragen."
+       }
+      ]
+     },
+     {
+      "h": "Wenn ein Fehler passiert",
+      "min": 7,
+      "b": [
+       {
+        "p": "Fehler passieren auch erfahrenen Fachpersonen. Entscheidend ist, wie du reagierst. Das Schweizer-Käse-Modell zeigt: Ein Fehler erreicht die Person erst, wenn mehrere Sicherheitsstufen gleichzeitig Lücken haben. Jeder Sicherheitsschritt, den du sorgfältig machst, schliesst eine Lücke."
+       },
+       {
+        "fig": "kaese",
+        "cap": "Jede Schicht hat Lücken. Sicherheit entsteht, wenn mehrere Schichten zuverlässig prüfen."
+       },
+       {
+        "ol": [
+         "Person sichern und beobachten: Vitalzeichen, Bewusstsein, Befinden.",
+         "Sofort die zuständige Fachperson und die Ärzteschaft informieren: welches Medikament, welche Dosis, wann.",
+         "Anweisungen umsetzen und die Person engmaschig beobachten.",
+         "Sachlich und vollständig dokumentieren.",
+         "Nach Betriebsregel eine CIRS-Meldung erfassen.",
+         "Im Team nachbesprechen: Was hat dazu geführt, was ändern wir?"
+        ]
+       },
+       {
+        "p": "CIRS steht für Critical Incident Reporting System. Die Meldung ist anonym oder vertraulich und dient dem Lernen, nicht der Bestrafung. Auch Beinahe-Fehler, die rechtzeitig bemerkt wurden, sind wertvolle Meldungen, denn sie zeigen Lücken, bevor jemand zu Schaden kommt."
+       },
+       {
+        "think": "Hast du schon einen Beinahe-Fehler erlebt oder beobachtet? Welche Sicherheitsstufe hat ihn abgefangen? Notiere die Situation ohne Namen."
+       }
+      ]
+     },
+     {
+      "h": "Fallarbeit",
+      "min": 10,
+      "b": [
+       {
+        "p": "Bearbeite jeden Fall zuerst selbst, am besten schriftlich. Öffne erst dann den Lösungsvorschlag und vergleiche."
+       },
+       {
+        "cases": [
+         {
+          "t": "Reserve gegen Schmerzen",
+          "s": "Herr B., 78 Jahre, ist nach einer Hüftprothese bei euch. Verordnet sind Oxycodon ret. 10 mg 1-0-1-0. Reserve: Oxycodon 5 mg p.o. bei Schmerz ab NRS 4, Mindestabstand 4 Stunden, höchstens 4 Dosen in 24 Stunden. Um 14 Uhr gibt Herr B. Schmerz 7 von 10 an. Die letzte Reserve bekam er um 11.30 Uhr.",
+          "q": "Darfst du jetzt die Reserve geben? Was tust du?",
+          "a": [
+           "Nein. Der Mindestabstand von 4 Stunden ist erst um 15.30 Uhr erreicht.",
+           "Schmerz genauer erfassen: Ort, Art, neu oder bekannt, Wunde, Lagerung.",
+           "Nichtmedikamentöse Massnahmen anbieten, z. B. Positionierung oder Kälte nach Verordnung.",
+           "Die zuständige Fachperson informieren: Der Schmerz ist trotz Reserve hoch, die Therapie muss vielleicht angepasst werden.",
+           "Bei Opioiden Wachheit, Atmung und Stuhlgang beobachten. Alles dokumentieren."
+          ]
+         },
+         {
+          "t": "Schluckstörung",
+          "s": "Frau K., 71 Jahre, hat nach einem Schlaganfall eine Schluckstörung und erhält pürierte Kost. Verordnet ist Pantoprazol 40 mg, eine magensaftresistente Tablette. Sie kann die Tablette nicht schlucken. Eine Kollegin sagt: «Mörser sie halt und gib sie ins Apfelmus.»",
+          "q": "Wie reagierst du?",
+          "a": [
+           "Nicht mörsern: Ohne die magensaftresistente Schicht wird der Wirkstoff von der Magensäure zerstört.",
+           "Rücksprache mit der zuständigen Fachperson und der Ärzteschaft, Pharmazie nach einer anderen Darreichungsform fragen.",
+           "Logopädie einbeziehen: Wie kann Frau K. Medikamente sicher einnehmen?",
+           "Die Kollegin freundlich auf die Regel hinweisen.",
+           "Dokumentieren, warum das Medikament nicht wie verordnet gegeben wurde."
+          ]
+         },
+         {
+          "t": "Anderer Name im Fach",
+          "s": "Beim Richten für Herrn S. findest du statt «Torem 10 mg» eine Packung «Torasemid Sandoz 10 mg» im Fach. Auf der Verordnung steht Torem.",
+          "q": "Darfst du das Medikament richten? Worauf achtest du?",
+          "a": [
+           "Torasemid Sandoz ist ein Generikum: gleicher Wirkstoff Torasemid, gleiche Stärke, gleiche Form.",
+           "Stimmen Wirkstoff, Stärke und Form überein, richtest du es nach Betriebsregel.",
+           "Prüfen, ob noch eine Packung Torem im Fach liegt: Sonst droht eine doppelte Gabe.",
+           "Bei jeder Abweichung, z. B. andere Stärke oder retard statt normal, nachfragen."
+          ]
+         },
+         {
+          "t": "Verwechslung",
+          "s": "Nach der Abendrunde merkst du, dass du Frau L. die Abendmedikamente von Frau M. aus dem Nachbarbett gegeben hast.",
+          "q": "Was tust du, und in welcher Reihenfolge?",
+          "a": [
+           "Ruhe bewahren und Frau L. beobachten: Vitalzeichen, Bewusstsein, Befinden.",
+           "Sofort die zuständige Fachperson und die Ärzteschaft informieren: welche Medikamente, welche Dosis, wann.",
+           "Anweisungen umsetzen. Frau M. erhält ihre Medikamente nach Rücksprache.",
+           "Ehrlich und sachlich dokumentieren, CIRS-Meldung erfassen. Wie die Person informiert wird, regelt der Betrieb.",
+           "Nachbesprechen: Die Identifikation mit zwei Merkmalen hätte die Verwechslung verhindert."
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "quiz": [
+     [
+      "Auf der Verordnung steht «1-0-1-0». Was bedeutet das?",
+      [
+       "Morgens und abends je eine Einheit",
+       "Einmal täglich 10 mg am Morgen",
+       "Alle 10 Stunden eine Einheit, auch nachts"
+      ],
+      0,
+      "Die Stellen stehen für Morgen, Mittag, Abend und Nacht."
+     ],
+     [
+      "Was fehlt bei der Reserve «Paracetamol 1 g p.o. bei Bedarf»?",
+      [
+       "Der Name des Herstellers, die Packungsgrösse und die Charge",
+       "Indikation, Mindestabstand und Tageshöchstdosis",
+       "Die Farbe und Form der Tablette"
+      ],
+      1,
+      "Ohne diese Angaben weisst du nicht, wann und wie oft du geben darfst."
+     ],
+     [
+      "Eine Verordnung lautet «Insulin 4U». Was ist das Risiko?",
+      [
+       "Keines, U ist eine gängige und sichere Abkürzung für Einheiten",
+       "Das U kann als Null gelesen werden, dann wären es 40 Einheiten",
+       "Das Insulin wirkt langsamer, weil U für «ultralang» steht"
+      ],
+      1,
+      "Richtig ist IE oder Einheiten. Unklare Verordnungen immer klären."
+     ],
+     [
+      "Wann vergleichst du beim Richten die Packung mit der Verordnung?",
+      [
+       "Nur einmal beim Herausnehmen der Packung aus dem Schrank",
+       "Beim Herausnehmen, Richten und Zurückstellen",
+       "Erst direkt bei der Abgabe am Bett"
+      ],
+      1,
+      "Dreimal lesen fängt Verwechslungen ab."
+     ],
+     [
+      "Welche Tablette darfst du nicht mörsern?",
+      [
+       "Eine Tablette mit dem Zusatz «retard»",
+       "Eine Schmelztablette für unter die Zunge",
+       "Jede Tablette mit einer Bruchrille"
+      ],
+      0,
+      "Retardformen geben den Wirkstoff über Stunden ab. Gemörsert wird alles auf einmal frei."
+     ],
+     [
+      "Wann gibst du einen Magenschutz wie Pantoprazol?",
+      [
+       "Zum Abendessen, damit es über Nacht wirkt",
+       "Nüchtern, etwa 30 Minuten vor dem Frühstück",
+       "Nur wenn die Person Magenschmerzen hat"
+      ],
+      1,
+      "Pantoprazol wirkt am besten, wenn es vor der ersten Mahlzeit eingenommen wird."
+     ],
+     [
+      "Eine Person hat ein Fentanylpflaster. Was ist richtig?",
+      [
+       "Bei zu starker Wirkung das Pflaster in der Mitte halbieren und neu kleben",
+       "Altes Pflaster entfernen, neue Stelle wählen, keine Wärme darauf",
+       "Das neue Pflaster direkt auf das alte Pflaster kleben"
+      ],
+      1,
+      "Wärme erhöht die Aufnahme, Pflaster nie zerschneiden."
+     ],
+     [
+      "Eine urteilsfähige Person lehnt ihre Tablette ab. Was tust du?",
+      [
+       "Die Tablette unbemerkt ins Essen mischen, es ist zu ihrem Besten",
+       "Grund erfragen, informieren, Entscheidung respektieren, dokumentieren und melden",
+       "Die Tablette auf dem Nachttisch liegen lassen und später nachfragen"
+      ],
+      1,
+      "Die Person entscheidet selbst. Die Fachperson muss davon wissen."
+     ],
+     [
+      "Womit misst du 12.5 ml Sirup ab?",
+      [
+       "Mit einer Oral-Dosierspritze",
+       "Mit einem gewöhnlichen Esslöffel aus der Küche",
+       "Mit einer Injektionsspritze ohne Nadel"
+      ],
+      0,
+      "Oral-Dosierspritzen verhindern Verwechslungen mit Injektionen und sind genau."
+     ],
+     [
+      "Du bemerkst einen Medikationsfehler. Was ist der erste Schritt?",
+      [
+       "Zuerst die CIRS-Meldung vollständig ausfüllen",
+       "Person beobachten und sofort die zuständige Fachperson informieren",
+       "Abwarten und schauen, ob überhaupt etwas passiert"
+      ],
+      1,
+      "Die Sicherheit der Person kommt zuerst, die Meldung danach."
+     ],
+     [
+      "Wer kontrolliert die Medikamente, die du als FaGe gerichtet hast?",
+      [
+       "Niemand, du bist allein verantwortlich",
+       "Eine diplomierte Pflegefachperson",
+       "Eine andere FaGe"
+      ],
+      1,
+      "Die Kontrolle ist nach Bildungsverordnung Aufgabe der diplomierten Pflegefachperson."
+     ],
+     [
+      "Was bedeutet die Abkürzung «s.c.»?",
+      [
+       "Sublingual, unter die Zunge zergehen lassen",
+       "Subkutan, ins Unterhautfettgewebe",
+       "Als Zäpfchen, rektal verabreicht"
+      ],
+      1,
+      "Subkutane Injektionen gehen ins Unterhautfettgewebe, die Stelle wird gewechselt."
+     ],
+     [
+      "Verordnet sind 250 mg Metamizol. Die Tropfen enthalten 500 mg pro ml, 1 ml entspricht 20 Tropfen. Wie viele Tropfen gibst du?",
+      [
+       "5 Tropfen",
+       "10 Tropfen",
+       "20 Tropfen"
+      ],
+      1,
+      "250 mg ÷ 500 mg/ml = 0.5 ml, das sind 10 Tropfen."
+     ],
+     [
+      "Die Apotheke liefert statt des Originals ein Generikum. Was vergleichst du?",
+      [
+       "Nur den Preis und die Krankenkasse",
+       "Wirkstoff, Stärke und Form",
+       "Nur die Farbe der Packung und der Tablette"
+      ],
+      1,
+      "Stimmen alle drei überein, gibst du es nach Betriebsregel ab. Achte auf doppelte Gabe."
+     ],
+     [
+      "Worauf achtest du nach der Gabe eines Blutverdünners besonders?",
+      [
+       "Auf Blutungszeichen wie Hämatome, Blut im Urin oder schwarzen Stuhl",
+       "Auf die Körpertemperatur und mögliches Fieber",
+       "Auf den Appetit und die Trinkmenge"
+      ],
+      0,
+      "Blutungen sind die wichtigste Nebenwirkung von Antikoagulanzien."
+     ]
+    ],
+    "pass": 12,
+    "time": 15,
+    "notes": [
+     "Wo im Medikationsprozess fühlst du dich sicher, wo unsicher?",
+     "Welche Situation aus deinem Alltag passt zu einem der Fälle? Beschreibe sie ohne Namen.",
+     "Was nimmst du dir für deinen nächsten Dienst konkret vor?"
+    ],
+    "praesenz": [
+     "Besprich mit deiner Berufsbildnerin, deinem Berufsbildner oder einer Fachperson eine Situation, in der du beim Richten oder Verabreichen unsicher warst.",
+     "Kläre auf deiner Station: Welche Medikamente brauchen eine Doppelkontrolle, und wer kontrolliert deine gerichteten Medikamente? Wo findest du die Teilbarkeitsliste?",
+     "Setze dir eines deiner Ziele aus der Reflexion für die nächsten Dienste und überprüfe es danach."
+    ],
+    "src": "Stiftung Patientensicherheit Schweiz, Medikationssicherheit; Swissmedic, Arzneimittelinformation; Betäubungsmittelgesetz BetmG; Bildungsplan Fachfrau, Fachmann Gesundheit EFZ"
+   }
   }
  ]
 }
