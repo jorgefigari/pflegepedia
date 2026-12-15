@@ -1103,6 +1103,33 @@ body.dp-exam > *:not(#dp-exam) { display: none !important; }
   .home .mx-stack .lvd:first-child { margin-left: 0; }
   .home .mx-pulse { width: 46px; height: 46px; border-radius: 15px; left: auto; bottom: auto; right: 4%; top: 2%; }
 }
+/* Handy: ganzer Einstieg auf einem Bildschirm, Video-Handy neben dem Text */
+@media (max-width: 560px) {
+  .home .mx-stage { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kick kick" "h1 h1" "intro vis" "cta vis" "start start" "facts facts"; column-gap: 14px; row-gap: 0; align-items: start; padding: 20px 18px 54px; }
+  .home .mx-copy { display: contents; }
+  .home .mx-kicker { grid-area: kick; justify-self: start; font-size: 12.5px; padding: 6px 12px 6px 9px; }
+  .home .mx-hero h1 { grid-area: h1; font-size: clamp(32px, 9.4vw, 42px); margin-top: 14px; }
+  .home .mx-hero p.intro { grid-area: intro; align-self: end; font-size: 15.5px; line-height: 1.45; margin: 14px 0 0; }
+  .home .mx-cta { grid-area: cta; align-self: start; margin-top: 16px; }
+  .home .mx-btn { min-height: 46px; padding: 0 16px; font-size: 14.5px; gap: 8px; white-space: nowrap; }
+  .home .mx-start { grid-area: start; justify-self: start; margin-top: 14px; padding: 6px 14px 6px 6px; gap: 12px; }
+  .home .mx-start img { width: 56px; height: 42px; }
+  .home .mx-start b { font-size: 16px; }
+  .home .mx-hero .facts { grid-area: facts; margin-top: 12px; gap: 6px; }
+  .home .mx-hero .facts li { font-size: 11.5px; padding: 5px 9px; }
+  .home .mx-hero .facts li:first-child { padding-left: 9px; }
+  .home .mx-hero .facts b { font-size: 11.5px; }
+  .home .mx-hero .mx-visual { grid-area: vis; width: auto; max-width: none; margin: 14px 4px 0 0; padding: 0; align-self: center; }
+  .home .mx-phone { width: clamp(88px, min(100vw - 270px, 27vw + (100svh - 640px) * .2), 150px); border-radius: 22px; padding: 5px; transform: rotate(3deg); box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 26px 40px -18px rgba(0,0,0,.7); }
+  .home .mx-phone::before { top: 10px; width: 34px; height: 9px; margin-left: -17px; }
+  .home .mx-screen { border-radius: 18px; }
+  .home .mx-peeps, .home .mx-pulse { display: none !important; }
+  .home #herobox { margin-top: -34px; }
+}
+@media (max-width: 345px) {
+  .home .mx-stage { grid-template-areas: "kick kick" "h1 h1" "intro vis" "cta cta" "start start" "facts facts"; }
+  .home .mx-hero p.intro { align-self: center; }
+}
 @media (min-width: 901px) and (max-width: 1180px) { .home .mx-pulse { left: 0; } }
 @media (prefers-reduced-motion: reduce) { .home .mx-float { animation: none; } }
 /* unDraw-Szene im Nugget-Kopf */
